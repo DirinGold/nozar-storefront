@@ -69,3 +69,6 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 
 /* ---- AI Studio gallery counter assumes FlexSlider; WoodMart uses its own carousel, so it never updates. Hide it. ---- */
 .nzai-counter { display: none !important; }
+
+/* Add-to-cart fills the row next to the quantity box (WoodMart form.cart is a flex row). */
+.single-product .summary-inner form.cart .single_add_to_cart_button { flex: 1 1 auto; min-height: 44px; }
