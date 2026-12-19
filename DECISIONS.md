@@ -16,5 +16,5 @@
 - Brand assets (logo, photos), founding year, shop address and hours, which trust claims are true.
 - Quantity selector for unique pieces.
 - Accountant confirmation of VAT on اجرت + سود.
-- Two-button row (add-to-cart + try-on) feasibility without changing the Try-On plugin; fallback is stacked buttons.
-- WoodMart built-in sticky add-to-cart with dynamic price (untested).
+- ~~Two-button row feasibility~~ Done: works via wrapper hooks (29/36) in nozar-child, no plugin change. Stacked layout is the fallback when no cart form is shown. See COMPAT-AUDIT.md.
+- ~~WoodMart sticky add-to-cart with dynamic price~~ Tested: price matches. Note it is a second form, not the main one.
