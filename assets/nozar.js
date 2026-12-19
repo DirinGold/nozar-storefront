@@ -58,10 +58,16 @@
 		});
 	}
 
-	// Label only: «سود فروشنده» -> «سود» inside Gold Engine's breakdown (numbers untouched).
+	// Labels only (numbers untouched): «سود فروشنده» -> «سود»; percents from product meta; tax label.
 	function relabel() {
+		var d = document.querySelector('.nz-pcts');
+		var pct = function (v) { return v ? ' (' + fa(parseFloat(v)) + '٪)' : ''; };
 		document.querySelectorAll('.nozar-price-breakdown li > span').forEach(function (el) {
-			if (el.textContent.trim() === 'سود فروشنده') { el.textContent = 'سود'; }
+			if (el.getAttribute('data-nz')) { return; }
+			var t = el.textContent.trim();
+			if (t === 'سود فروشنده' || t === 'سود') { el.textContent = 'سود' + (d ? pct(d.dataset.profit) : ''); el.setAttribute('data-nz', '1'); }
+			else if (t === 'اجرت ساخت' || t === 'اجرت') { el.textContent = 'اجرت ساخت' + (d ? pct(d.dataset.making) : ''); el.setAttribute('data-nz', '1'); }
+			else if (t === 'مالیات') { el.textContent = 'مالیات بر اجرت و سود'; el.setAttribute('data-nz', '1'); }
 		});
 	}
 

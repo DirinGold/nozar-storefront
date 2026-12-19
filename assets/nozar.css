@@ -454,10 +454,10 @@ body.single-product .summary-inner > p.price .woocommerce-Price-currencySymbol {
 body.single-product .summary-inner > .nozar-daily-gold-rate { order: 4; margin: 6px 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; font-size: 12.5px !important; color: var(--pp-muted); }
 body.single-product .summary-inner > .nozar-daily-gold-rate strong { font-weight: 600; color: var(--pp-gold-text); }
 body.single-product .summary-inner > .nozar-rate-warning { order: 4; margin: 12px 0 0; }
-body.single-product .summary-inner > details.nozar-price-breakdown { order: 5; margin: 14px 0 0; padding: 0 14px; background: var(--pp-card); border: 1px solid var(--pp-line); border-radius: 14px; }
-body.single-product .summary-inner > .nz-buy-row { order: 6; margin: 16px 0 0; }
-body.single-product .summary-inner > .woocommerce-product-details__short-description { order: 7; margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--pp-line); font-size: 14px; line-height: 1.95; color: var(--pp-body); }
-body.single-product .summary-inner > .nz-more-btn { order: 8; }
+body.single-product .summary-inner > details.nozar-price-breakdown { order: 7; margin: 14px 0 0; padding: 0 14px; background: var(--pp-card); border: 1px solid var(--pp-line); border-radius: 14px; }
+body.single-product .summary-inner > .nz-buy-row { order: 8; margin: 16px 0 0; }
+body.single-product .summary-inner > .woocommerce-product-details__short-description { order: 5; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--pp-line); font-size: 14px; line-height: 1.95; color: var(--pp-body); }
+body.single-product .summary-inner > .nz-more-btn { order: 6; }
 body.single-product .summary-inner > .product_meta { order: 9; margin: 14px 0 0; font-size: 12.5px; color: var(--pp-muted); }
 body.single-product .summary-inner > .wd-social-icons { order: 10; margin-top: 8px; opacity: .75; }
 body.single-product .product_meta .sku_wrapper { display: none !important; }
@@ -536,3 +536,12 @@ body.single-product .scrollToTop { bottom: calc(84px + env(safe-area-inset-botto
 body.single-product .nz-desc-clamp { max-height: 15.6em; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
 body.single-product .nz-buy-row .wd-wishlist-btn a, body.single-product .nz-buy-row .wd-wishlist-btn a .wd-action-text { color: var(--pp-muted) !important; font-weight: 500; }
 body.single-product .woocommerce-Tabs-panel--description + .nz-more-btn { margin: 6px 0 16px; }
+
+/* ---- 0.10.1 ---- */
+body.single-product .summary-inner > .wd-social-icons, body.single-product .wd-social-icons.social-share { display: none !important; }
+body.single-product .nz-buy-row { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 50px; }
+body.single-product .nz-buy-row:not(:has(.nozar-tryon-cta)) { grid-template-columns: minmax(0, 1fr) 50px; }
+body.single-product .nz-buy-row > .wd-wishlist-btn.wd-wishlist-btn.wd-wishlist-btn { grid-column: -2 / -1 !important; grid-row: 1 !important; margin: 0; }
+body.single-product .nz-buy-row > .wd-wishlist-btn > a { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; padding: 0; border: 1px solid var(--pp-line); border-radius: 12px; background: var(--pp-card); }
+body.single-product .nz-buy-row > .wd-wishlist-btn .wd-action-text { display: none; }
+body.single-product .nz-buy-row > .wd-wishlist-btn .wd-action-icon { font-size: 22px; color: var(--pp-gold-text); }

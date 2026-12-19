@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.10.0' );
+define( 'NOZAR_CHILD_VERSION', '0.10.1' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -92,7 +92,7 @@ function nozar_child_spec_parts( $karat, $weight, $sku = '' ) {
 		$parts[] = nozar_child_fa_digits( (int) $karat ) . ' عیار';
 	}
 	if ( is_numeric( $weight ) && (float) $weight > 0 ) {
-		$parts[] = nozar_child_fa_digits( rtrim( rtrim( number_format( (float) $weight, 3, '.', '' ), '0' ), '.' ) ) . ' گرم';
+		$parts[] = nozar_child_fa_digits( rtrim( rtrim( number_format( (float) $weight, 3, '.', '' ), '0' ), '.' ) ) . ' گرم خالص';
 	}
 	if ( $sku ) {
 		$parts[] = 'کد ' . $sku;
@@ -139,7 +139,7 @@ add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
 			continue;
 		}
 		if ( 'additional_information' === $key ) {
-			$tabs[ $key ]['title'] = 'مشخصات';
+			$tabs[ $key ]['title'] = 'مشخصات و ابعاد';
 		} elseif ( false !== stripos( $tab['title'], 'Shipping' ) ) {
 			$tabs[ $key ]['title'] = 'ارسال';
 		}
@@ -209,3 +209,16 @@ add_shortcode( 'nz_slide', function ( $atts ) {
 	$img = $a['image'] ? '<img src="' . esc_url( $a['image'] ) . '" alt="' . esc_attr( $a['alt'] ) . '" width="1024" height="1024" loading="lazy">' : '<span class="nz-ph">جای عکس</span>';
 	return '<article class="nz-slide"><div class="nz-slide__txt"><' . $tag . ' class="nz-slide__title">' . $t . '</' . $tag . '><p>' . esc_html( $a['text'] ) . '</p></div>' . $img . '</article>';
 } );
+
+// 0.10.1: expose the stored making/profit percents (read-only product meta) so the breakdown labels can show them.
+add_action( 'woocommerce_single_product_summary', function () {
+	global $product;
+	if ( ! $product instanceof WC_Product ) {
+		return;
+	}
+	$m = get_post_meta( $product->get_id(), '_nozar_making_percent', true );
+	$p = get_post_meta( $product->get_id(), '_nozar_profit_percent', true );
+	if ( is_numeric( $m ) || is_numeric( $p ) ) {
+		echo '<span hidden class="nz-pcts" data-making="' . esc_attr( is_numeric( $m ) ? rtrim( rtrim( number_format( (float) $m, 2, '.', '' ), '0' ), '.' ) : '' ) . '" data-profit="' . esc_attr( is_numeric( $p ) ? rtrim( rtrim( number_format( (float) $p, 2, '.', '' ), '0' ), '.' ) : '' ) . '"></span>';
+	}
+}, 24 );
