@@ -453,3 +453,5 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 .nz-actions { display: flex; gap: 14px; align-items: center; }
 .nz-actions button { min-height: 44px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--nz-ink); color: #fff; font-weight: 600; font-family: inherit; }
 .nz-actions a { color: var(--nz-gold-text); font-weight: 600; font-size: 14px; }
+.nz-dots button { width: 6px !important; height: 6px !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; line-height: 0; font-size: 0; box-shadow: none !important; flex: none; }
+.nz-dots button.on { width: 18px !important; }

@@ -229,7 +229,7 @@ add_filter( 'gettext', function ( $translated, $text, $domain ) {
 
 /**
  * 0.9.1: shop filters (WoodMart's sidebar had no widgets). Native <details> panel, plain GET form:
- * min_price/max_price are handled by WooCommerce itself; karat, weight and «قابل پرو» read Gold Engine / Try-On product meta (read-only).
+ * price uses live get_price() (nz_pmin/nz_pmax); karat, weight and «قابل پرو» read Gold Engine / Try-On product meta (read-only).
  */
 function nozar_child_render_filters() {
 	$tax = function_exists( 'is_product_taxonomy' ) && is_product_taxonomy();
