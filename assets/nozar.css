@@ -342,16 +342,8 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 /* ---- 0.8.1: header cleanup. Logo right; menu + cart left (RTL). Builder leftovers hidden. ---- */
 .whb-top-bar, .whb-header .wd-social-icons, .whb-header .wd-header-text { display: none !important; }
 .pa-logo { display: none !important; }
-@media (max-width: 1024px) {
-	.whb-general-header-inner { flex-direction: row; }
-	.whb-general-header-inner .whb-mobile-center { order: 1; flex: 1 1 auto; justify-content: flex-start; }
-	.whb-general-header-inner .whb-mobile-left { order: 2; flex: 0 0 auto; }
-	.whb-general-header-inner .whb-mobile-right { order: 3; flex: 0 0 auto; }
-}
 
 /* ---- 0.8.2: gold-rate strip + card spec line ---- */
-.nz-rate-strip { background: var(--nz-surface-2); color: var(--nz-ink); text-align: center; padding: 8px 12px; font-size: 13px; line-height: 1.6; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nz-rate-strip--placeholder { outline: 1px dashed var(--nz-gold-text); outline-offset: -4px; color: var(--nz-gold-text); }
 .nz-card-spec { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; margin: 2px 0 0; font-size: 12.5px; line-height: 1.7; color: #7A5C30; font-weight: 500; }
 .nz-card-spec span + span::before { content: "·"; margin-inline-end: 8px; }
 
@@ -376,6 +368,48 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 .wd-footer, .wd-footer .wd-copyrights, .footer-container { background-color: #EFE6D8 !important; }
 .nz-hero__link { color: inherit !important; text-decoration: none; }
 .nz-hero__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+
+/* ---- 0.9.0: rate strip like the approved reference (icon, text, divider, gold-brown suffix) ---- */
+.nz-rate-strip { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 6px 12px; background: #EFE3D3; color: var(--nz-ink); font-size: 13.5px; font-weight: 500; line-height: 1.4; white-space: nowrap; overflow: hidden; }
+.nz-rate-strip__icon { flex: none; }
+.nz-rate-strip__sep { flex: none; width: 1px; height: 16px; background: #9C9488; }
+.nz-rate-strip__b { color: var(--nz-gold-text); }
+.nz-rate-strip--placeholder .nz-rate-strip__a { outline: 1px dashed var(--nz-gold-text); outline-offset: 3px; }
+
+/* ---- 0.9.0: header: menu fully right, logo next to it, a text slot on the left (cart lives in the bottom bar) ---- */
 @media (max-width: 1024px) {
-	.whb-general-header-inner .whb-mobile-left, .whb-general-header-inner .whb-mobile-right { justify-content: flex-end; }
+	.whb-general-header-inner .whb-mobile-left { flex: 0 0 auto; justify-content: flex-start; }
+	.whb-general-header-inner .whb-mobile-left .wd-tools-element { margin: 0; }
+	.whb-general-header-inner .whb-mobile-center { flex: 0 0 auto; justify-content: flex-start; margin-inline-start: 4px; }
+	.whb-general-header-inner .whb-mobile-right { flex: 1 1 auto; justify-content: flex-end; font-size: 12.5px; color: var(--nz-muted); }
+	.whb-general-header-inner .whb-mobile-right > * { display: none; }
+	.whb-general-header-inner .whb-mobile-right::before { content: "متن بعداً اضافه می‌شود"; }
+	.whb-general-header { --wd-header-general-height: 52px; }
 }
+
+/* ---- 0.9.0: tighter vertical rhythm ---- */
+.main-page-wrapper { padding-top: 12px !important; padding-bottom: 8px !important; margin-top: 0 !important; }
+.page-id-168 .page-title, .home .page-title { display: none; }
+.nz-home-sec, .nz-hero, .nz-slider, .nz-home-price, .nz-home-tryon { margin-bottom: 20px; }
+.nz-home-sec h2 { margin-bottom: 10px; }
+.nz-cat-tile { min-height: 76px; }
+.nz-home-tryon__txt { padding: 18px 18px 22px; }
+.nz-ph { min-height: 160px; }
+.nz-home-price { padding: 18px; }
+.wd-footer { margin-top: 0; }
+
+/* ---- 0.9.0: hero slider (any number of slides) ---- */
+.nz-slider { position: relative; margin-bottom: 20px; }
+.nz-slider__track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.nz-slider__track::-webkit-scrollbar { display: none; }
+.nz-slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; display: grid; grid-template-columns: 1fr 1fr; min-height: 260px; background: #EFE6D8; border-radius: 16px; overflow: hidden; }
+.nz-slide__txt { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 16px 16px 16px 8px; }
+.nz-slide__title { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 700; color: var(--nz-ink); }
+.nz-slide__txt p { margin: 0; font-size: 13.5px; line-height: 1.9; color: var(--nz-ink-2); }
+.nz-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nz-slide .nz-ph { height: 100%; min-height: 260px; }
+.nz-slide__link { color: inherit !important; text-decoration: none; }
+.nz-slide__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.nz-slider__dots { position: absolute; inset-inline: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.nz-slider__dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(30,29,27,.25); }
+.nz-slider__dots span.is-on { width: 18px; border-radius: 3px; background: #B39260; }

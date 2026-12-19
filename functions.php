@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.8.6' );
+define( 'NOZAR_CHILD_VERSION', '0.9.0' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -166,12 +166,15 @@ add_action( 'wp_body_open', function () {
 		return;
 	}
 	$rate = apply_filters( 'nozar_child_gold_rate_18', null );
+	$icon = '<svg class="nz-rate-strip__icon" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 21l6-8h12l6 8z" fill="#E8C98E" stroke="#B39260" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 13l4-6h10l-2 6" fill="#F3DDB0" stroke="#B39260" stroke-width="1.2" stroke-linejoin="round"/><path d="M4 21h24v4H4z" fill="#D9B574" stroke="#B39260" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 	if ( is_numeric( $rate ) && (float) $rate > 0 ) {
-		$txt = 'طلای ۱۸ عیار · هر گرم ' . nozar_child_fa_digits( number_format( (float) $rate, 0, '.', '٬' ) ) . ' تومان';
-		echo '<div class="nz-rate-strip">' . esc_html( $txt ) . '</div>';
+		$num = esc_html( nozar_child_fa_digits( number_format( (float) $rate, 0, '.', '٬' ) ) );
+		$cls = 'nz-rate-strip';
 	} else {
-		echo '<div class="nz-rate-strip nz-rate-strip--placeholder">طلای ۱۸ عیار · هر گرم [نرخ روز، منبع نرخ لازم است] تومان</div>';
+		$num = '[نرخ روز]';
+		$cls = 'nz-rate-strip nz-rate-strip--placeholder';
 	}
+	echo '<div class="' . esc_attr( $cls ) . '">' . $icon . '<span class="nz-rate-strip__a">نرخ روز طلا: ' . $num . ' تومان</span><span class="nz-rate-strip__sep"></span><span class="nz-rate-strip__b">هر گرم ۱۸ عیار</span></div>';
 }, 1 );
 
 // 0.8.2: «عیار · وزن» under the price on product cards (read-only Gold Engine meta, display only).
@@ -185,3 +188,24 @@ add_action( 'woocommerce_after_shop_loop_item_title', function () {
 		echo '<p class="nz-card-spec"><span>' . implode( '</span><span>', array_map( 'esc_html', $parts ) ) . '</span></p>';
 	}
 }, 11 );
+
+/**
+ * 0.9.0: reusable hero slider section.
+ * [nz_hero_slider] [nz_slide image="URL" title="..." text="..." link="/shop/"] ... [/nz_hero_slider]
+ * Add as many [nz_slide] as needed; swipe + dots, no plugin.
+ */
+add_shortcode( 'nz_hero_slider', function ( $atts, $content = '' ) {
+	$file = get_stylesheet_directory() . '/assets/nozar-slider.js';
+	wp_enqueue_script( 'nozar-child-slider', get_stylesheet_directory_uri() . '/assets/nozar-slider.js', array(), filemtime( $file ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	return '<section class="nz-slider" aria-roledescription="carousel"><div class="nz-slider__track">' . do_shortcode( $content ) . '</div><div class="nz-slider__dots" aria-hidden="true"></div></section>';
+} );
+add_shortcode( 'nz_slide', function ( $atts ) {
+	$a   = shortcode_atts( array( 'image' => '', 'title' => '', 'text' => '', 'link' => '', 'alt' => '', 'tag' => 'h2' ), $atts, 'nz_slide' );
+	$tag = in_array( $a['tag'], array( 'h1', 'h2', 'p' ), true ) ? $a['tag'] : 'h2';
+	$t   = esc_html( $a['title'] );
+	if ( $a['link'] ) {
+		$t = '<a class="nz-slide__link" href="' . esc_url( $a['link'] ) . '">' . $t . '</a>';
+	}
+	$img = $a['image'] ? '<img src="' . esc_url( $a['image'] ) . '" alt="' . esc_attr( $a['alt'] ) . '" width="1024" height="1024" loading="lazy">' : '<span class="nz-ph">جای عکس</span>';
+	return '<article class="nz-slide"><div class="nz-slide__txt"><' . $tag . ' class="nz-slide__title">' . $t . '</' . $tag . '><p>' . esc_html( $a['text'] ) . '</p></div>' . $img . '</article>';
+} );
