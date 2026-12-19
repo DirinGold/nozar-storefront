@@ -1,10 +1,8 @@
 /* Nozar storefront: tokens from README.md. Gold is decorative; gold TEXT uses --nz-gold-text. */
-@font-face {
-	font-family: "Vazirmatn";
-	src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2");
-	font-weight: 100 900;
-	font-display: swap;
-}
+@font-face { font-family: "Vazirmatn FD"; src: url("../fonts/Vazirmatn-FD-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Vazirmatn FD"; src: url("../fonts/Vazirmatn-FD-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Vazirmatn FD"; src: url("../fonts/Vazirmatn-FD-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Vazirmatn FD"; src: url("../fonts/Vazirmatn-FD-Bold.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
 :root {
 	--nz-ivory: #FAF7F2;
 	--nz-surface: #FFFFFF;
@@ -21,10 +19,10 @@ html[lang^="fa"] button,
 html[lang^="fa"] input,
 html[lang^="fa"] select,
 html[lang^="fa"] textarea {
-	font-family: "Vazirmatn", Tahoma, sans-serif;
+	font-family: "Vazirmatn FD", Tahoma, sans-serif;
 }
 /* WoodMart sets its fonts through CSS variables on :root; override them with higher specificity. */
-:root:root { --wd-text-font: "Vazirmatn", Tahoma, sans-serif; --wd-title-font: "Vazirmatn", Tahoma, sans-serif; }
+:root:root { --wd-text-font: "Vazirmatn FD", Tahoma, sans-serif; --wd-title-font: "Vazirmatn FD", Tahoma, sans-serif; }
 body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 
 /* ---- Product page: gold rate box (plugin markup, priority 4) ---- */
@@ -112,7 +110,7 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 
 /* Product cards (shop, categories, related) */
 .wd-product .wd-entities-title a, .wd-product .wd-entities-title { color: var(--nz-ink); }
-.wd-product .price { color: var(--nz-gold-text); font-weight: 600; }
+.wd-product .price { color: var(--nz-ink); font-weight: 600; }
 .wd-product .wd-product-cats { display: none; }           /* hides the placeholder "Uncategorized" */
 .wd-product .add_to_cart_button, .wd-product .wd-add-btn > a { background: var(--nz-ink); border-color: var(--nz-ink); color: #fff; border-radius: 8px; }
 .wd-product .product-element-top { border-radius: 8px; overflow: hidden; }
@@ -213,3 +211,85 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 	border: solid var(--nz-ink); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .2s;
 }
 .single-product details.nozar-price-breakdown[open] > summary::before { transform: rotate(-135deg) translateY(-2px); }
+
+
+/* =====================================================================
+   0.6.0: product page follows design/Product.dc.html (mobile first)
+   ===================================================================== */
+.whb-top-bar { display: none !important; }               /* demo social bar; the boards have a thin gold-rate strip here (needs the rate source) */
+.single-product .wd-toolbar { display: none; }            /* boards: product page has only the sticky buy bar at the bottom */
+
+/* Summary column order: title, spec, short text, price, gold rate, price drawer, buy row */
+.single-product .summary-inner { display: flex; flex-direction: column; }
+.single-product .summary-inner > * { order: 20; }
+.single-product .summary-inner > .single-breadcrumbs-wrapper { display: none; }
+.single-product .summary-inner > .product_title { order: 1; margin: 0 0 4px; font-size: 20px; font-weight: 600; line-height: 1.5; color: var(--nz-ink); }
+.single-product .summary-inner > .nz-spec { order: 2; margin: 0 0 8px; color: var(--nz-muted); font-weight: 400; font-size: 13px; line-height: 1.7; }
+.single-product .summary-inner > .woocommerce-product-details__short-description { order: 3; margin: 0 0 16px; font-size: 14px; line-height: 1.7; color: var(--nz-ink-2); }
+.single-product .summary-inner > p.price { order: 4; margin: 0; font-size: 22px; font-weight: 600; color: var(--nz-ink); }
+.single-product .summary-inner > .nozar-daily-gold-rate, .single-product .summary-inner > .nozar-rate-warning { order: 5; margin: 8px 0 0 !important; }
+.single-product .summary-inner > details.nozar-price-breakdown { order: 6; margin: 12px 0 0; }
+.single-product .summary-inner > .nz-buy-row { order: 7; margin: 16px 0 0; }
+.single-product .summary-inner > .product_meta { order: 8; }
+.single-product .summary-inner > .wd-social-icons { order: 9; }
+.single-product .nz-spec span + span::before { color: var(--nz-border); }
+.single-product .summary .price .woocommerce-Price-currencySymbol { font-size: 14px; font-weight: 400; color: var(--nz-ink-2); }
+.single-product .nozar-daily-gold-rate { background: var(--nz-surface-2) !important; border: 0 !important; border-radius: 8px !important; font-size: 13px !important; padding: 8px 12px !important; }
+.single-product .nozar-daily-gold-rate strong { color: var(--nz-ink); font-weight: 600; }
+.single-product details.nozar-price-breakdown { border-radius: 12px; padding: 0 14px; }
+.single-product details.nozar-price-breakdown > summary { min-height: 48px; padding: 0; font-weight: 600; }
+.single-product details.nozar-price-breakdown ul { padding: 0 0 4px; }
+.single-product details.nozar-price-breakdown li { border-top: 0; padding: 5px 0; font-size: 14px; color: var(--nz-ink-2); }
+.single-product details.nozar-price-breakdown li:last-child { border-top: 1px solid var(--nz-border); font-weight: 600; color: var(--nz-ink); }
+.single-product details.nozar-price-breakdown li:last-child strong { color: var(--nz-ink); }
+
+/* Buy row: unique pieces, so no quantity box; Try-On says only «پرو مجازی» */
+.single-product .quantity { display: none !important; }
+.single-product .nz-buy-row > form.cart .single_add_to_cart_button { min-height: 48px; font-size: 15px; font-weight: 600; }
+.single-product .nz-buy-row > .nozar-tryon-cta .nozar-tryon-open { min-height: 48px; font-size: 0; padding: 0; background: transparent; border: 1px solid var(--nz-gold-text); color: var(--nz-ink); }
+.single-product .nz-buy-row > .nozar-tryon-cta .nozar-tryon-open::after { content: "پرو مجازی"; font-size: 15px; font-weight: 600; }
+.single-product .nz-buy-row .wd-compare-btn { display: none; }
+.single-product .nz-buy-row .wd-wishlist-btn { font-size: 13px; }
+
+/* Gallery: full bleed, counter pill, dots; thumbnails off on mobile */
+.single-product .woocommerce-product-gallery { position: relative; }
+.nz-counter { position: absolute; left: 12px; bottom: 12px; z-index: 9; padding: 0 12px; line-height: 26px; font-size: 12.5px; color: var(--nz-ink-2); background: #fff; border: 1px solid var(--nz-border); border-radius: 999px; pointer-events: none; }
+.nz-dots { display: flex; justify-content: center; gap: 6px; padding: 12px 0 0; }
+.nz-dots span { width: 6px; height: 6px; border-radius: 3px; background: var(--nz-border); transition: width .2s; }
+.nz-dots span.on { width: 18px; background: var(--nz-gold); }
+@media (max-width: 781px) {
+	.single-product .product-image-summary-wrap > .container { padding-inline: 0; }
+	.single-product .product-image-summary-inner { gap: 0; }
+	.single-product .woocommerce-product-gallery { margin: 0; }
+	.single-product .woocommerce-product-gallery__image img { border-radius: 0 !important; }
+	.single-product .wd-gallery-thumb { display: none; }
+	.single-product .summary.entry-summary { padding: 16px 16px 0; }
+}
+@media (min-width: 782px) { .nz-counter, .nz-dots { display: none; } }
+
+/* Tabs as an accordion like the boards */
+.single-product .wd-accordion-item { border-bottom: 1px solid var(--nz-border); }
+.single-product .wd-accordion-title { padding: 14px 0; }
+.single-product .wd-accordion-title .wd-accordion-title-text, .single-product .wd-accordion-title.wd-active .wd-accordion-title-text { font-size: 15px; font-weight: 600; color: var(--nz-ink); }
+.single-product .woocommerce-tabs { margin-top: 24px; }
+
+/* Related products */
+.single-product .related-products h3, .single-product .related-products .title { font-size: 18px; font-weight: 600; color: var(--nz-ink); }
+
+/* Sticky buy bar: «قیمت امروز» + price, and the add button; nothing else */
+.single-product .wd-sticky-btn { background: #fff; border-top: 1px solid var(--nz-border); box-shadow: none; }
+.single-product .wd-sticky-btn-content, .single-product .wd-sticky-btn-actions { display: none !important; }
+.single-product .wd-sticky-btn-container { padding: 10px 16px; }
+.single-product .wd-sticky-btn-cart { display: flex !important; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
+.single-product .wd-sticky-btn-cart .price { order: 1; margin: 0; font-size: 18px; font-weight: 600; color: var(--nz-ink); line-height: 1.4; }
+.single-product .wd-sticky-btn-cart .price::before { content: "قیمت امروز"; display: block; font-size: 12px; font-weight: 400; color: var(--nz-muted); }
+.single-product .wd-sticky-btn-cart form.cart { order: 2; margin: 0; flex: 0 0 auto; }
+.single-product .wd-sticky-btn-cart .single_add_to_cart_button { min-width: 150px; min-height: 48px; font-size: 15px; font-weight: 600; }
+.single-product .wd-sticky-btn-cart form.cart { width: auto !important; max-width: none; display: block; }
+.single-product .wd-sticky-btn-cart .price { display: block !important; flex: 1 1 auto; }
+.single-product .wd-sticky-btn-cart form.cart { flex: 0 0 160px !important; }
+.single-product .wd-sticky-btn-cart .single_add_to_cart_button { width: 100%; min-width: 0; padding-inline: 8px; }
+.wd-product .wd-entities-title, .wd-product .wd-entities-title a { font-size: 14px; font-weight: 500; line-height: 1.6; }
+.wd-product .price { font-size: 14px; }
+.wd-product .price .woocommerce-Price-currencySymbol { font-size: 12px; font-weight: 400; color: var(--nz-ink-2); }
+.single-product .wd-sticky-btn-cart .single_add_to_cart_button { white-space: nowrap; font-size: 14px; }

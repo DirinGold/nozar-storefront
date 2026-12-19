@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.5.1' );
+define( 'NOZAR_CHILD_VERSION', '0.6.0' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -21,10 +21,13 @@ add_action( 'wp_enqueue_scripts', function () {
 
 /** Preload the (self-hosted) Persian font so text does not flash in a fallback face. */
 add_action( 'wp_head', function () {
-	printf(
-		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-		esc_url( get_stylesheet_directory_uri() . '/fonts/Vazirmatn-Variable.woff2' )
-	);
+	foreach ( array( 'Regular', 'SemiBold' ) as $weight ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "
+",
+			esc_url( get_stylesheet_directory_uri() . '/fonts/Vazirmatn-FD-' . $weight . '.woff2' )
+		);
+	}
 }, 1 );
 
 /**
@@ -83,13 +86,16 @@ add_action( 'init', function () {
 function nozar_child_fa_digits( $s ) {
 	return strtr( (string) $s, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹', '.' => '٫' ) );
 }
-function nozar_child_spec_parts( $karat, $weight ) {
+function nozar_child_spec_parts( $karat, $weight, $sku = '' ) {
 	$parts = array();
 	if ( is_numeric( $karat ) && (float) $karat > 0 ) {
 		$parts[] = nozar_child_fa_digits( (int) $karat ) . ' عیار';
 	}
 	if ( is_numeric( $weight ) && (float) $weight > 0 ) {
 		$parts[] = nozar_child_fa_digits( rtrim( rtrim( number_format( (float) $weight, 3, '.', '' ), '0' ), '.' ) ) . ' گرم';
+	}
+	if ( $sku ) {
+		$parts[] = 'کد ' . $sku;
 	}
 	return $parts;
 }
@@ -98,9 +104,53 @@ add_action( 'woocommerce_single_product_summary', function () {
 	if ( ! $product instanceof WC_Product ) {
 		return;
 	}
-	$parts = nozar_child_spec_parts( get_post_meta( $product->get_id(), '_nozar_karat', true ), get_post_meta( $product->get_id(), '_nozar_weight', true ) );
+	$parts = nozar_child_spec_parts( get_post_meta( $product->get_id(), '_nozar_karat', true ), get_post_meta( $product->get_id(), '_nozar_weight', true ), $product->get_sku() );
 	if ( $parts ) {
 		// One span per fact; the separator is CSS, so bidi can not reorder digits around a "·".
 		echo '<p class="nz-spec"><span>' . implode( '</span><span>', array_map( 'esc_html', $parts ) ) . '</span></p>';
 	}
 }, 6 );
+
+/* ---------------------------------------------------------------------------------------------
+ * 0.6.0: follow the design boards (design/Product.dc.html). Display-only filters, no pricing logic.
+ * ------------------------------------------------------------------------------------------- */
+
+// Price text like the boards: «۳۲۷٬۹۳۴٬۶۳۸ تومان» (number, then currency; Arabic thousands separator).
+// Persian digits come from the Vazirmatn FD font, so every price (PHP, blocks, JS) is covered.
+add_filter( 'wc_get_price_thousand_separator', function () {
+	return '٬';
+} );
+add_filter( 'woocommerce_price_format', function () {
+	return '%2$s&nbsp;%1$s';
+} );
+
+// Shorter button label as in the boards.
+add_filter( 'woocommerce_product_single_add_to_cart_text', function () {
+	return 'افزودن به سبد';
+} );
+
+// Related heading and tab names as in the boards.
+add_filter( 'woocommerce_product_related_products_heading', function () {
+	return 'شاید این‌ها را هم دوست داشته باشید';
+} );
+add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
+	foreach ( $tabs as $key => $tab ) {
+		if ( ! isset( $tab['title'] ) ) {
+			continue;
+		}
+		if ( 'additional_information' === $key ) {
+			$tabs[ $key ]['title'] = 'مشخصات';
+		} elseif ( false !== stripos( $tab['title'], 'Shipping' ) ) {
+			$tabs[ $key ]['title'] = 'ارسال';
+		}
+	}
+	return $tabs;
+}, 99 );
+
+// Small script: gallery counter + dots, and the same thousands separator inside the plugin's boxes.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$file = get_stylesheet_directory() . '/assets/nozar.js';
+		wp_enqueue_script( 'nozar-child', get_stylesheet_directory_uri() . '/assets/nozar.js', array(), filemtime( $file ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+}, 1000 );
