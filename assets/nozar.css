@@ -176,3 +176,27 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 /* WoodMart accent buttons (green) -> ink, via its own variables and a direct fallback */
 :root:root { --btn-accented-bgcolor: #1E1D1B; --btn-accented-bgcolor-hover: #4A4640; --btn-accented-color: #fff; --btn-accented-color-hover: #fff; --btn-accented-brd-width: 0px; }
 .wd-add-btn > a, .wd-add-btn a.button, a.button.add_to_cart_button, .btn-color-primary, .wd-btn-accent { background-color: var(--nz-ink) !important; border-color: var(--nz-ink) !important; color: #fff !important; box-shadow: none !important; border-radius: 8px; }
+
+/* =====================================================================
+   0.4.0: new home page sections (page «خانه», classes nz-home-*). Mobile first.
+   ===================================================================== */
+.nz-home-hero, .nz-home-tryon { display: grid; grid-template-columns: 1fr; margin: 0 0 32px; background: var(--nz-surface-2); border-radius: 12px; overflow: hidden; }
+.nz-home-hero img, .nz-home-tryon img { display: block; width: 100%; aspect-ratio: 6 / 5; object-fit: cover; }
+.nz-home-hero__txt, .nz-home-tryon__txt { padding: 24px 20px 28px; }
+.nz-home-hero h1 { margin: 8px 0 12px; font-size: 26px; line-height: 1.5; color: var(--nz-ink); font-weight: 700; }
+.nz-home-hero p, .nz-home-price p { color: var(--nz-ink-2); line-height: 1.9; margin: 0 0 18px; }
+.nz-eyebrow { margin: 0; font-size: 13px; color: var(--nz-gold-text); font-weight: 600; }
+.nz-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px; background: var(--nz-ink); color: #fff !important; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.nz-btn--ghost { background: transparent; color: var(--nz-gold-text) !important; border: 1px solid var(--nz-gold); }
+.nz-home-sec { margin: 0 0 32px; }
+.nz-home-sec h2, .nz-home-tryon h2, .nz-home-price h2 { margin: 0 0 14px; font-size: 20px; color: var(--nz-ink); font-weight: 700; line-height: 1.6; }
+.nz-more { margin: 14px 0 0; text-align: center; }
+.nz-more a { color: var(--nz-gold-text); font-weight: 600; }
+.nz-home-price { margin: 0 0 32px; padding: 24px 20px; border: 1px solid var(--nz-border); border-radius: 12px; background: var(--nz-surface); }
+@media (min-width: 768px) {
+	.nz-home-hero, .nz-home-tryon { grid-template-columns: 1fr 1fr; align-items: center; }
+	.nz-home-hero__txt, .nz-home-tryon__txt { padding: 40px; }
+	.nz-home-hero h1 { font-size: 34px; }
+}
+/* The home page has its own hero: hide the default title/breadcrumb bar (page «خانه», ID 168). */
+.page-id-168 .page-title { display: none; }
