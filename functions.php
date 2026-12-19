@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.9.1' );
+define( 'NOZAR_CHILD_VERSION', '0.9.2' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -231,7 +231,7 @@ add_filter( 'gettext', function ( $translated, $text, $domain ) {
  * 0.9.1: shop filters (WoodMart's sidebar had no widgets). Native <details> panel, plain GET form:
  * min_price/max_price are handled by WooCommerce itself; karat, weight and «قابل پرو» read Gold Engine / Try-On product meta (read-only).
  */
-add_action( 'woocommerce_before_shop_loop', function () {
+function nozar_child_render_filters() {
 	$tax = function_exists( 'is_product_taxonomy' ) && is_product_taxonomy();
 	$url = $tax ? get_term_link( get_queried_object() ) : ( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' ) );
 	if ( is_wp_error( $url ) ) {
@@ -241,7 +241,7 @@ add_action( 'woocommerce_before_shop_loop', function () {
 		return isset( $_GET[ $k ] ) ? sanitize_text_field( wp_unslash( $_GET[ $k ] ) ) : '';
 	};
 	$kar    = isset( $_GET['nz_karat'] ) ? array_map( 'absint', (array) $_GET['nz_karat'] ) : array();
-	$active = $g( 'min_price' ) || $g( 'max_price' ) || $kar || $g( 'nz_wmin' ) || $g( 'nz_wmax' ) || $g( 'nz_tryon' );
+	$active = $g( 'nz_pmin' ) || $g( 'nz_pmax' ) || $kar || $g( 'nz_wmin' ) || $g( 'nz_wmax' ) || $g( 'nz_tryon' );
 	$kids   = $tax ? get_terms( array( 'taxonomy' => 'product_cat', 'parent' => get_queried_object_id(), 'hide_empty' => false ) ) : get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => false, 'exclude' => array( get_option( 'default_product_cat' ) ) ) );
 	echo '<div class="nz-filter-wrap">';
 	if ( $kids && ! is_wp_error( $kids ) ) {
@@ -253,7 +253,7 @@ add_action( 'woocommerce_before_shop_loop', function () {
 	}
 	echo '<details class="nz-filter"' . ( $active ? ' open' : '' ) . '><summary>فیلتر و مرتب‌سازی' . ( $active ? ' <i></i>' : '' ) . '</summary>';
 	echo '<form method="get" action="' . esc_url( $url ) . '">';
-	echo '<fieldset><legend>قیمت (تومان)</legend><div class="nz-row"><input type="number" inputmode="numeric" name="min_price" min="0" placeholder="از" value="' . esc_attr( $g( 'min_price' ) ) . '"><input type="number" inputmode="numeric" name="max_price" min="0" placeholder="تا" value="' . esc_attr( $g( 'max_price' ) ) . '"></div></fieldset>';
+	echo '<fieldset><legend>قیمت (تومان)</legend><div class="nz-row"><input type="number" inputmode="numeric" name="nz_pmin" min="0" placeholder="از" value="' . esc_attr( $g( 'nz_pmin' ) ) . '"><input type="number" inputmode="numeric" name="nz_pmax" min="0" placeholder="تا" value="' . esc_attr( $g( 'nz_pmax' ) ) . '"></div></fieldset>';
 	echo '<fieldset><legend>عیار</legend><div class="nz-row nz-chips">';
 	foreach ( array( 18, 21, 24 ) as $c ) {
 		echo '<label><input type="checkbox" name="nz_karat[]" value="' . $c . '"' . checked( in_array( $c, $kar, true ), true, false ) . '><span>' . esc_html( nozar_child_fa_digits( $c ) ) . ' عیار</span></label>';
@@ -267,7 +267,9 @@ add_action( 'woocommerce_before_shop_loop', function () {
 	}
 	echo '</select></fieldset>';
 	echo '<div class="nz-actions"><button type="submit">اعمال</button><a href="' . esc_url( $url ) . '">پاک کردن</a></div></form></details></div>';
-}, 15 );
+}
+add_action( 'woocommerce_before_shop_loop', 'nozar_child_render_filters', 15 );
+add_action( 'woocommerce_no_products_found', 'nozar_child_render_filters', 5 );
 
 add_action( 'pre_get_posts', function ( $q ) {
 	if ( is_admin() || ! $q->is_main_query() || ! ( $q->is_post_type_archive( 'product' ) || $q->is_tax( array( 'product_cat', 'product_tag' ) ) ) ) {
@@ -289,4 +291,27 @@ add_action( 'pre_get_posts', function ( $q ) {
 	if ( $meta ) {
 		$q->set( 'meta_query', $meta );
 	}
+	// Prices are computed live by Gold Engine, so WooCommerce's price lookup table is not reliable: filter on get_price().
+	$pmin = isset( $_GET['nz_pmin'] ) && '' !== $_GET['nz_pmin'] ? (float) $_GET['nz_pmin'] : null;
+	$pmax = isset( $_GET['nz_pmax'] ) && '' !== $_GET['nz_pmax'] ? (float) $_GET['nz_pmax'] : null;
+	if ( null !== $pmin || null !== $pmax ) {
+		$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => 500, 'no_found_rows' => true, 'meta_query' => $meta ) );
+		$ok  = array();
+		foreach ( $ids as $id ) {
+			$pr = wc_get_product( $id );
+			if ( ! $pr ) {
+				continue;
+			}
+			$v = (float) $pr->get_price();
+			if ( $v > 0 && ( null === $pmin || $v >= $pmin ) && ( null === $pmax || $v <= $pmax ) ) {
+				$ok[] = $id;
+			}
+		}
+		$q->set( 'post__in', $ok ? $ok : array( 0 ) );
+	}
 } );
+
+// 0.9.1: Persian text for WoodMart's empty compare list (the string comes from a theme option, not gettext).
+add_filter( 'the_content', function ( $c ) {
+	return preg_replace( '#(<p class="wd-empty-block-text">)\s*No products added in the compare list.*?(</p>)#s', '$1هنوز محصولی برای مقایسه انتخاب نکرده‌اید. روی «مقایسه» کنار هر محصول بزنید تا اینجا کنار هم ببینید.$2', $c );
+}, 99 );

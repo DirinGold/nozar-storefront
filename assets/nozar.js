@@ -27,9 +27,9 @@
 			d.setAttribute('aria-label', fa(i + 1) + ' / ' + fa(n));
 			(function (idx) {
 				d.addEventListener('click', function () {
-					// WoodMart's own thumbnail strip drives the main carousel; it is only hidden by CSS on mobile.
-					var thumbs = gallery.querySelectorAll('.wd-gallery-thumb .wd-carousel-item');
-					if (thumbs[idx]) { thumbs[idx].click(); }
+					// Use WoodMart's own Swiper instance on the main gallery.
+					var car = wrap.querySelector('.wd-carousel');
+					if (car && car.swiper) { car.swiper.slideTo(idx); }
 				});
 			})(i);
 			dots.appendChild(d);
