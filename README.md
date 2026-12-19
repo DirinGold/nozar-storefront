@@ -6,7 +6,7 @@ Test site: https://test.irnshop.com (never touch the production site from this r
 ## Scope of this repo
 - `design/` — mobile design boards (open the `.dc.html` files in a browser; `canvas.json` holds the board layout).
 - `DECISIONS.md` — decisions made and questions still open.
-- `nozar-child/` — WoodMart child theme (CSS, small template overrides only). Added after the compatibility test is approved.
+- Repo root = WoodMart child theme `nozar-child` (`style.css`, `functions.php`, `assets/`, `fonts/`): CSS and small hooks only. The repo is deployed by Hostinger Git into `wp-content/themes/nozar-child`, so `.htaccess` files block `design/` and `*.md` from the public web.
 
 WoodMart (parent theme) is licensed: **never commit it**. Theme Options live in the database: export them as JSON into `config/` when needed.
 

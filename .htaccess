@@ -1,0 +1,11 @@
+# This repo is deployed straight into wp-content/themes/nozar-child.
+# Keep docs, design boards and metadata off the public web.
+<FilesMatch "\.(md|json|zip|dc\.html)$">
+	<IfModule mod_authz_core.c>
+		Require all denied
+	</IfModule>
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</FilesMatch>
