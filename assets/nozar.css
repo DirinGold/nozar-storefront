@@ -200,3 +200,6 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 }
 /* The home page has its own hero: hide the default title/breadcrumb bar (page «خانه», ID 168). */
 .page-id-168 .page-title { display: none; }
+
+/* «عیار · وزن» line */
+.single-product .nz-spec { margin: 0 0 12px; color: var(--nz-gold-text); font-weight: 600; font-size: 14px; }
