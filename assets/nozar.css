@@ -417,7 +417,7 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 /* ---- 0.9.1: product gallery tidy, clickable dots, SKU once, short description clamp ---- */
 .single-product .sku_wrapper { display: none !important; }
 @media (max-width: 781px) {
-	.single-product .woocommerce-product-gallery { margin: 0; border-radius: 0 0 20px 20px; overflow: hidden; background: var(--nz-surface-2); }
+	.single-product .woocommerce-product-gallery { margin: -14px -15px 0; border-radius: 0 0 20px 20px; overflow: hidden; background: var(--nz-surface-2); }
 	.single-product .main-page-wrapper { padding-top: 0 !important; }
 	.single-product .site-content, .single-product .container { padding-top: 0; }
 	.single-product .product-image-summary-wrap, .single-product .single-product-page { margin-top: 0 !important; }
