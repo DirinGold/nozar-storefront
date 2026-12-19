@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.zip
+node_modules/
+.env
+.env.*
+# WoodMart parent theme and bundled plugins are licensed: never commit them
+woodmart/
+wp-content/
