@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.5.0' );
+define( 'NOZAR_CHILD_VERSION', '0.5.1' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -77,13 +77,13 @@ add_action( 'init', function () {
 } );
 
 /**
- * «عیار · وزن» line under the short description (priority 20 -> 21).
+ * «عیار · وزن» line right under the product title (title is priority 5, price 10).
  * Read-only: uses Gold Engine's product meta _nozar_karat and _nozar_weight; no pricing logic.
  */
 function nozar_child_fa_digits( $s ) {
 	return strtr( (string) $s, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹', '.' => '٫' ) );
 }
-function nozar_child_spec_line( $karat, $weight ) {
+function nozar_child_spec_parts( $karat, $weight ) {
 	$parts = array();
 	if ( is_numeric( $karat ) && (float) $karat > 0 ) {
 		$parts[] = nozar_child_fa_digits( (int) $karat ) . ' عیار';
@@ -91,15 +91,16 @@ function nozar_child_spec_line( $karat, $weight ) {
 	if ( is_numeric( $weight ) && (float) $weight > 0 ) {
 		$parts[] = nozar_child_fa_digits( rtrim( rtrim( number_format( (float) $weight, 3, '.', '' ), '0' ), '.' ) ) . ' گرم';
 	}
-	return implode( ' · ', $parts );
+	return $parts;
 }
 add_action( 'woocommerce_single_product_summary', function () {
 	global $product;
 	if ( ! $product instanceof WC_Product ) {
 		return;
 	}
-	$line = nozar_child_spec_line( get_post_meta( $product->get_id(), '_nozar_karat', true ), get_post_meta( $product->get_id(), '_nozar_weight', true ) );
-	if ( $line ) {
-		echo '<p class="nz-spec">' . esc_html( $line ) . '</p>';
+	$parts = nozar_child_spec_parts( get_post_meta( $product->get_id(), '_nozar_karat', true ), get_post_meta( $product->get_id(), '_nozar_weight', true ) );
+	if ( $parts ) {
+		// One span per fact; the separator is CSS, so bidi can not reorder digits around a "·".
+		echo '<p class="nz-spec"><span>' . implode( '</span><span>', array_map( 'esc_html', $parts ) ) . '</span></p>';
 	}
-}, 21 );
+}, 6 );

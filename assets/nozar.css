@@ -202,4 +202,14 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 .page-id-168 .page-title { display: none; }
 
 /* «عیار · وزن» line */
-.single-product .nz-spec { margin: 0 0 12px; color: var(--nz-gold-text); font-weight: 600; font-size: 14px; }
+.single-product .nz-spec { display: flex; flex-wrap: wrap; gap: 0 8px; margin: -4px 0 12px; color: var(--nz-gold-text); font-weight: 600; font-size: 14px; }
+.single-product .nz-spec span + span::before { content: "·"; margin-inline-end: 8px; }
+
+/* Price drawer: chevron that flips when open */
+.single-product details.nozar-price-breakdown > summary { display: flex; align-items: center; justify-content: space-between; list-style: none; }
+.single-product details.nozar-price-breakdown > summary::-webkit-details-marker { display: none; }
+.single-product details.nozar-price-breakdown > summary::before {
+	content: ""; order: 2; flex: 0 0 auto; width: 8px; height: 8px; margin-inline-start: 12px;
+	border: solid var(--nz-ink); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .2s;
+}
+.single-product details.nozar-price-breakdown[open] > summary::before { transform: rotate(-135deg) translateY(-2px); }
