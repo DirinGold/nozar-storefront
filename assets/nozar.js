@@ -20,7 +20,19 @@
 		var dots = document.createElement('div');
 		dots.className = 'nz-dots';
 		dots.setAttribute('aria-hidden', 'true');
-		for (var i = 0; i < n; i++) { dots.appendChild(document.createElement('span')); }
+		dots.removeAttribute('aria-hidden');
+		for (var i = 0; i < n; i++) {
+			var d = document.createElement('button');
+			d.type = 'button';
+			d.setAttribute('aria-label', 'تصویر ' + fa(i + 1) + ' از ' + fa(n));
+			(function (idx) {
+				d.addEventListener('click', function () {
+					var car = wrap.querySelector('.wd-carousel'); // WoodMart's own Swiper instance
+					if (car && car.swiper) { car.swiper.slideTo(idx); }
+				});
+			})(i);
+			dots.appendChild(d);
+		}
 		gallery.insertAdjacentElement('afterend', dots);
 
 		var update = function () {
@@ -46,6 +58,64 @@
 		});
 	}
 
-	function run() { initGallery(); fixSeparators(); }
+	// Label only: «سود فروشنده» -> «سود» inside Gold Engine's breakdown (numbers untouched).
+	function relabel() {
+		document.querySelectorAll('.nozar-price-breakdown li > span').forEach(function (el) {
+			if (el.textContent.trim() === 'سود فروشنده') { el.textContent = 'سود'; }
+		});
+	}
+
+	// Short description: two lines, the rest behind a toggle.
+	function initShortDesc() {
+		var box = document.querySelector('.summary-inner > .woocommerce-product-details__short-description');
+		if (!box || box.hasAttribute('data-nz')) { return; }
+		box.setAttribute('data-nz', '1');
+		box.classList.add('nz-clamp');
+		if (box.scrollHeight <= box.clientHeight + 2) { box.classList.remove('nz-clamp'); return; }
+		if (!box.id) { box.id = 'nz-short-desc'; }
+		var btn = document.createElement('button');
+		btn.type = 'button';
+		btn.className = 'nz-more-btn';
+		btn.setAttribute('aria-controls', box.id);
+		btn.setAttribute('aria-expanded', 'false');
+		btn.textContent = 'ادامهٔ توضیحات';
+		btn.addEventListener('click', function () {
+			var open = !box.classList.toggle('nz-clamp');
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			btn.textContent = open ? 'بستن' : 'ادامهٔ توضیحات';
+		});
+		box.insertAdjacentElement('afterend', btn);
+	}
+
+	// Long description: about eight lines, then a toggle (no wall of text on mobile).
+	function initLongDesc() {
+		document.querySelectorAll('.woocommerce-Tabs-panel--description').forEach(function (panel) {
+			if (panel.hasAttribute('data-nz') || panel.scrollHeight < 400) { return; }
+			panel.setAttribute('data-nz', '1');
+			panel.classList.add('nz-desc-clamp');
+			var btn = document.createElement('button');
+			btn.type = 'button';
+			btn.className = 'nz-more-btn';
+			btn.setAttribute('aria-expanded', 'false');
+			btn.textContent = 'خواندن همهٔ توضیحات';
+			btn.addEventListener('click', function () {
+				var open = !panel.classList.toggle('nz-desc-clamp');
+				btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+				btn.textContent = open ? 'بستن' : 'خواندن همهٔ توضیحات';
+			});
+			panel.insertAdjacentElement('afterend', btn);
+		});
+	}
+
+	function run() {
+		initGallery(); relabel(); initShortDesc(); fixSeparators();
+		// WoodMart opens the first accordion item by script, so measure after load and after each toggle.
+		initLongDesc();
+		if (document.readyState !== 'complete') { window.addEventListener('load', initLongDesc); }
+		setTimeout(initLongDesc, 1200);
+		document.addEventListener('click', function (e) {
+			if (e.target.closest && e.target.closest('.wd-accordion-title, .wd-nav-tabs a, .wc-tabs a')) { setTimeout(initLongDesc, 350); }
+		});
+	}
 	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }
 })();
