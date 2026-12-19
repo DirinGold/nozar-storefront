@@ -91,7 +91,7 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 .single-product .woocommerce-product-gallery__image img { aspect-ratio: 6 / 5; object-fit: cover; width: 100%; }
 
 /* ---- Brand colours: replace WoodMart green; price in ink, links in gold text ---- */
-:root:root { --wd-primary-color: #7A5C30; --wd-link-color: #7A5C30; --wd-link-color-hover: #1E1D1B; }
+:root:root { --wd-primary-color: #8A6A3B; --wd-link-color: #8A6A3B; --wd-link-color-hover: #1E1D1B; }
 .single-product .summary .price { color: var(--nz-ink); }
 
 /* =====================================================================
@@ -417,7 +417,10 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 /* ---- 0.9.1: product gallery tidy, clickable dots, SKU once, short description clamp ---- */
 .single-product .sku_wrapper { display: none !important; }
 @media (max-width: 781px) {
-	.single-product .woocommerce-product-gallery { margin: 0 12px; border-radius: 16px; overflow: hidden; background: var(--nz-surface-2); }
+	.single-product .woocommerce-product-gallery { margin: 0; border-radius: 0 0 20px 20px; overflow: hidden; background: var(--nz-surface-2); }
+	.single-product .main-page-wrapper { padding-top: 0 !important; }
+	.single-product .site-content, .single-product .container { padding-top: 0; }
+	.single-product .product-image-summary-wrap, .single-product .single-product-page { margin-top: 0 !important; }
 	.single-product .woocommerce-product-gallery__image img { border-radius: 0 !important; aspect-ratio: 1 / 1; }
 	.single-product .wd-show-product-gallery-wrap { transform: scale(.7); transform-origin: 100% 100%; }
 	.nz-counter { left: 10px; bottom: 10px; background: rgba(251,248,243,.92); }
@@ -455,3 +458,5 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 .nz-actions a { color: var(--nz-gold-text); font-weight: 600; font-size: 14px; }
 .nz-dots button { width: 6px !important; height: 6px !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; line-height: 0; font-size: 0; box-shadow: none !important; flex: none; }
 .nz-dots button.on { width: 18px !important; }
+
+.nz-more-btn { color: #7A5C30 !important; }
