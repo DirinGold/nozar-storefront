@@ -84,6 +84,11 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 /* No Try-On button for this product: the cart form takes the whole row. */
 .single-product .nz-buy-row:not(:has(.nozar-tryon-cta)) { grid-template-columns: minmax(0, 1fr); }
 
+/* Gold Engine hides the cart form when the online gold rate is unavailable: Try-On / wishlist stack full width. */
+.single-product .nz-buy-row:not(:has(form.cart)) { grid-template-columns: minmax(0, 1fr); }
+.single-product .nz-buy-row:not(:has(form.cart)) > .nozar-tryon-cta { grid-column: 1; grid-row: auto; }
+.single-product .nozar-rate-warning { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--nz-border); border-radius: 8px; background: var(--nz-surface-2); color: var(--nz-ink-2); font-size: 13px; }
+
 /* ---- Gallery 6:5 ---- */
 .single-product .woocommerce-product-gallery__image img { aspect-ratio: 6 / 5; object-fit: cover; width: 100%; }
 
