@@ -148,3 +148,31 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 .single-product details.nozar-price-breakdown > summary { font-size: 0; }
 .single-product details.nozar-price-breakdown > summary::after { content: "نحوه‌ی محاسبه‌ی قیمت"; font-size: 14px; }
 .page-title .wd-nav-product-cat a, .page-title .wd-nav a, .page-title .wd-nav-opener, .page-title .wd-nav-opener a { color: var(--nz-ink) !important; }
+
+/* =====================================================================
+   0.3.1: fix white text in light title bar; remove demo branding placeholders
+   ===================================================================== */
+.page-title.color-scheme-light,
+.page-title.color-scheme-light a,
+.page-title.color-scheme-light span,
+.page-title.color-scheme-light .wd-action-text,
+.page-title.color-scheme-light .nav-link-text,
+.page-title.color-scheme-light .wd-checkout-steps a,
+.page-title.color-scheme-light .woocommerce-breadcrumb { color: var(--nz-ink) !important; }
+.page-title.color-scheme-light .nav-link-count { color: var(--nz-muted) !important; }
+.page-title .wd-checkout-steps .step-active a, .page-title .wd-checkout-steps .step-active span { color: var(--nz-gold-text) !important; font-weight: 600; }
+
+/* Logo placeholder: text wordmark instead of the WoodMart demo SVG, until the real logo is supplied.
+   Replace by uploading the real logo in Theme Options > Header > Logo and deleting this block. */
+.wd-logo.wd-main-logo img { display: none; }
+.wd-logo.wd-main-logo::after { content: "نوزر"; font-size: 28px; font-weight: 800; color: var(--nz-ink); letter-spacing: 0; }
+
+/* Footer: no WoodMart/ThemeForest credit and no demo payment icons (Visa/PayPal etc.). */
+.wd-copyrights .wd-col-start { font-size: 0; }
+.wd-copyrights .wd-col-start::after { content: "تمامی حقوق برای نوزر محفوظ است."; font-size: 13px; color: var(--nz-muted); }
+.wd-copyrights .wd-col-end img { display: none; }
+.wd-copyrights { background: var(--nz-surface-2); border-top: 1px solid var(--nz-border); }
+
+/* WoodMart accent buttons (green) -> ink, via its own variables and a direct fallback */
+:root:root { --btn-accented-bgcolor: #1E1D1B; --btn-accented-bgcolor-hover: #4A4640; --btn-accented-color: #fff; --btn-accented-color-hover: #fff; --btn-accented-brd-width: 0px; }
+.wd-add-btn > a, .wd-add-btn a.button, a.button.add_to_cart_button, .btn-color-primary, .wd-btn-accent { background-color: var(--nz-ink) !important; border-color: var(--nz-ink) !important; color: #fff !important; box-shadow: none !important; border-radius: 8px; }
