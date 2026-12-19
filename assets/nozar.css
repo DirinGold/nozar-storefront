@@ -348,3 +348,9 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 	.whb-general-header-inner .whb-mobile-left { order: 2; flex: 0 0 auto; }
 	.whb-general-header-inner .whb-mobile-right { order: 3; flex: 0 0 auto; }
 }
+
+/* ---- 0.8.2: gold-rate strip + card spec line ---- */
+.nz-rate-strip { background: var(--nz-surface-2); color: var(--nz-ink); text-align: center; padding: 8px 12px; font-size: 13px; line-height: 1.6; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nz-rate-strip--placeholder { outline: 1px dashed var(--nz-gold-text); outline-offset: -4px; color: var(--nz-gold-text); }
+.nz-card-spec { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; margin: 2px 0 0; font-size: 12.5px; line-height: 1.7; color: #7A5C30; font-weight: 500; }
+.nz-card-spec span + span::before { content: "·"; margin-inline-end: 8px; }

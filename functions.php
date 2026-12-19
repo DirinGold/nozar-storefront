@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.8.1' );
+define( 'NOZAR_CHILD_VERSION', '0.8.2' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -154,3 +154,34 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_script( 'nozar-child', get_stylesheet_directory_uri() . '/assets/nozar.js', array(), filemtime( $file ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 }, 1000 );
+
+/**
+ * 0.8.2: gold-rate strip (home, shop, category pages).
+ * The number must come from Gold Engine. No public function/option of the plugin is known to this theme, so the
+ * value is read through a filter: add_filter( 'nozar_child_gold_rate_18', fn() => <toman per gram> ) from a
+ * Gold Engine accessor. Without it a clearly marked placeholder is printed. Nothing is computed or hardcoded here.
+ */
+add_action( 'wp_body_open', function () {
+	if ( ! ( is_front_page() || ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) ) ) {
+		return;
+	}
+	$rate = apply_filters( 'nozar_child_gold_rate_18', null );
+	if ( is_numeric( $rate ) && (float) $rate > 0 ) {
+		$txt = 'طلای ۱۸ عیار · هر گرم ' . nozar_child_fa_digits( number_format( (float) $rate, 0, '.', '٬' ) ) . ' تومان';
+		echo '<div class="nz-rate-strip">' . esc_html( $txt ) . '</div>';
+	} else {
+		echo '<div class="nz-rate-strip nz-rate-strip--placeholder">طلای ۱۸ عیار · هر گرم [نرخ روز، منبع نرخ لازم است] تومان</div>';
+	}
+}, 1 );
+
+// 0.8.2: «عیار · وزن» under the price on product cards (read-only Gold Engine meta, display only).
+add_action( 'woocommerce_after_shop_loop_item_title', function () {
+	global $product;
+	if ( ! $product instanceof WC_Product ) {
+		return;
+	}
+	$parts = nozar_child_spec_parts( get_post_meta( $product->get_id(), '_nozar_karat', true ), get_post_meta( $product->get_id(), '_nozar_weight', true ) );
+	if ( $parts ) {
+		echo '<p class="nz-card-spec"><span>' . implode( '</span><span>', array_map( 'esc_html', $parts ) ) . '</span></p>';
+	}
+}, 11 );
