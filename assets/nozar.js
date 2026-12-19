@@ -20,7 +20,20 @@
 		var dots = document.createElement('div');
 		dots.className = 'nz-dots';
 		dots.setAttribute('aria-hidden', 'true');
-		for (var i = 0; i < n; i++) { dots.appendChild(document.createElement('span')); }
+		dots.removeAttribute('aria-hidden');
+		for (var i = 0; i < n; i++) {
+			var d = document.createElement('button');
+			d.type = 'button';
+			d.setAttribute('aria-label', fa(i + 1) + ' / ' + fa(n));
+			(function (idx) {
+				d.addEventListener('click', function () {
+					// WoodMart's own thumbnail strip drives the main carousel; it is only hidden by CSS on mobile.
+					var thumbs = gallery.querySelectorAll('.wd-gallery-thumb .wd-carousel-item');
+					if (thumbs[idx]) { thumbs[idx].click(); }
+				});
+			})(i);
+			dots.appendChild(d);
+		}
 		gallery.insertAdjacentElement('afterend', dots);
 
 		var update = function () {
@@ -46,6 +59,27 @@
 		});
 	}
 
-	function run() { initGallery(); fixSeparators(); }
+	// Short description: two lines, the rest behind a toggle.
+	function initShortDesc() {
+		var box = document.querySelector('.woocommerce-product-details__short-description');
+		if (!box || box.getAttribute('data-nz-clamp')) { return; }
+		box.setAttribute('data-nz-clamp', '1');
+		box.classList.add('nz-clamp');
+		var lh = parseFloat(getComputedStyle(box).lineHeight) || 24;
+		if (box.scrollHeight <= lh * 2 + 4) { box.classList.remove('nz-clamp'); return; }
+		var btn = document.createElement('button');
+		btn.type = 'button';
+		btn.className = 'nz-more-btn';
+		btn.setAttribute('aria-expanded', 'false');
+		btn.textContent = 'ادامهٔ توضیحات';
+		btn.addEventListener('click', function () {
+			var open = box.classList.toggle('nz-clamp') === false;
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			btn.textContent = open ? 'بستن' : 'ادامهٔ توضیحات';
+		});
+		box.insertAdjacentElement('afterend', btn);
+	}
+
+	function run() { initGallery(); initShortDesc(); fixSeparators(); }
 	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }
 })();
