@@ -338,3 +338,13 @@ body, .website-wrapper, .wd-page-content, .main-page-wrapper { background-color:
 input[type=text], input[type=email], input[type=tel], input[type=number], input[type=search], input[type=password], textarea, select { background-color: #FFFFFF; border-color: var(--nz-border); }
 .wd-product, .wc-block-cart, .wc-block-checkout, .wc-block-components-sidebar { background-color: transparent; }
 .nz-home-price, .nz-cat-tile { background: var(--nz-surface); }
+
+/* ---- 0.8.1: header cleanup. Logo right; menu + cart left (RTL). Builder leftovers hidden. ---- */
+.whb-top-bar, .whb-header .wd-social-icons, .whb-header .wd-header-text { display: none !important; }
+.pa-logo { display: none !important; }
+@media (max-width: 1024px) {
+	.whb-general-header-inner { flex-direction: row; }
+	.whb-general-header-inner .whb-mobile-center { order: 1; flex: 1 1 auto; justify-content: flex-start; }
+	.whb-general-header-inner .whb-mobile-left { order: 2; flex: 0 0 auto; }
+	.whb-general-header-inner .whb-mobile-right { order: 3; flex: 0 0 auto; }
+}
