@@ -356,7 +356,7 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 .nz-card-spec span + span::before { content: "·"; margin-inline-end: 8px; }
 
 /* ---- 0.8.3: home page (Brand board order: hero, categories, try-on, featured) ---- */
-.nz-hero { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 280px; margin: 0 0 32px; background: var(--nz-surface-2); border-radius: 12px; overflow: hidden; color: var(--nz-ink); text-decoration: none; }
+.nz-hero { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; min-height: 280px; margin: 0 0 32px; background: var(--nz-surface-2); border-radius: 12px; overflow: hidden; color: var(--nz-ink); text-decoration: none; }
 .nz-hero__txt { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 20px 18px; }
 .nz-hero h1 { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 700; color: var(--nz-ink); }
 .nz-hero p { margin: 0; font-size: 13.5px; line-height: 1.9; color: var(--nz-ink-2); }
@@ -370,3 +370,12 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 .nz-home-featured .nz-eyebrow { margin-bottom: 4px; }
 .nz-home-featured .wd-product .wd-buttons, .nz-home-featured .wd-product .wd-action-btn, .nz-home-featured .wd-product .wd-add-btn, .nz-home-featured .wd-product .wd-hover-base .wd-bottom-actions { display: none !important; }
 .nz-home-price { background: var(--nz-surface-2); border: 0; }
+
+/* ---- 0.8.5: WoodMart sets these backgrounds with its own rules; layer them explicitly ---- */
+.whb-header .whb-general-header, .whb-header .whb-header-bottom, .whb-header .whb-row.whb-general-header { background-color: #FBF8F3 !important; }
+.wd-footer, .wd-footer .wd-copyrights, .footer-container { background-color: #EFE6D8 !important; }
+.nz-hero__link { color: inherit !important; text-decoration: none; }
+.nz-hero__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+@media (max-width: 1024px) {
+	.whb-general-header-inner .whb-mobile-left, .whb-general-header-inner .whb-mobile-right { justify-content: flex-end; }
+}
