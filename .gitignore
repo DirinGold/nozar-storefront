@@ -7,3 +7,6 @@ node_modules/
 # WoodMart parent theme and bundled plugins are licensed: never commit them
 woodmart/
 wp-content/
+
+# built theme zips are not committed; deploy is via Hostinger Git
+dist/*.zip

@@ -18,3 +18,10 @@
 - Accountant confirmation of VAT on اجرت + سود.
 - ~~Two-button row feasibility~~ Done: works via wrapper hooks (29/36) in nozar-child, no plugin change. Stacked layout is the fallback when no cart form is shown. See COMPAT-AUDIT.md.
 - ~~WoodMart sticky add-to-cart with dynamic price~~ Tested: price matches. Note it is a second form, not the main one.
+
+## Decisions added in 0.8.x
+- **Do not enable WoodMart Layout Builder for products.** The classic single-product template fires `woocommerce_single_product_summary`, on which the Gold Engine rate notice (4), price breakdown (25) and Try-On button (35) depend. Layout Builder for products would remove those hooks.
+- **Cart and checkout are WooCommerce block-based pages** (`wc-block-cart`, `wc-block-checkout`); style them via CSS and block variables, not classic templates.
+- Colour layering (sitewide, via WoodMart variables): page `#F7F1E8`, alternating sections `#EFE6D8`, cards/header `#FBF8F3`, borders `#E3D8C6`, ink `#1E1D1B`. Pure `#FFFFFF` only on form fields and the add-to-cart button text. Gold text `#7A5C30`; `#B39260` is decorative only.
+- Gold-rate strip reads the rate through the filter `nozar_child_gold_rate_18`; the theme never computes or hardcodes a rate. Until Gold Engine exposes an accessor, a marked placeholder is shown.
+- Built zips are no longer committed (`dist/*.zip` ignored); deploy is via Hostinger Git.
