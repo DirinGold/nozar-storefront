@@ -354,3 +354,19 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 .nz-rate-strip--placeholder { outline: 1px dashed var(--nz-gold-text); outline-offset: -4px; color: var(--nz-gold-text); }
 .nz-card-spec { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; margin: 2px 0 0; font-size: 12.5px; line-height: 1.7; color: #7A5C30; font-weight: 500; }
 .nz-card-spec span + span::before { content: "·"; margin-inline-end: 8px; }
+
+/* ---- 0.8.3: home page (Brand board order: hero, categories, try-on, featured) ---- */
+.nz-hero { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 280px; margin: 0 0 32px; background: var(--nz-surface-2); border-radius: 12px; overflow: hidden; color: var(--nz-ink); text-decoration: none; }
+.nz-hero__txt { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 20px 18px; }
+.nz-hero h1 { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 700; color: var(--nz-ink); }
+.nz-hero p { margin: 0; font-size: 13.5px; line-height: 1.9; color: var(--nz-ink-2); }
+.nz-hero img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; display: block; }
+.nz-cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.nz-cat-tile { display: flex; align-items: center; justify-content: center; min-height: 104px; background: var(--nz-surface-2) !important; border: 1px solid var(--nz-border); border-radius: 12px; color: var(--nz-ink); font-size: 16px; font-weight: 600; text-decoration: none; }
+.nz-home-tryon { background: var(--nz-surface-2); }
+.nz-ph { display: flex; align-items: center; justify-content: center; min-height: 220px; padding: 16px; background: #E3D8C6; border-bottom: 1px dashed var(--nz-gold-text); color: var(--nz-ink-2); font-size: 13px; text-align: center; }
+.nz-btn--gold { background: #B39260; color: #1E1D1B !important; border: 0; }
+.nz-home-featured { text-align: center; }
+.nz-home-featured .nz-eyebrow { margin-bottom: 4px; }
+.nz-home-featured .wd-product .wd-buttons, .nz-home-featured .wd-product .wd-action-btn, .nz-home-featured .wd-product .wd-add-btn, .nz-home-featured .wd-product .wd-hover-base .wd-bottom-actions { display: none !important; }
+.nz-home-price { background: var(--nz-surface-2); border: 0; }
