@@ -4,15 +4,15 @@
 @font-face { font-family: "Vazirmatn FD"; src: url("../fonts/Vazirmatn-FD-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Vazirmatn FD"; src: url("../fonts/Vazirmatn-FD-Bold.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
 :root {
-	--nz-ivory: #FAF7F2;
-	--nz-surface: #FFFFFF;
-	--nz-surface-2: #F3EEE6;
-	--nz-border: #E6DFD3;
+	--nz-ivory: #F7F1E8;
+	--nz-surface: #FBF8F3;
+	--nz-surface-2: #EFE6D8;
+	--nz-border: #E3D8C6;
 	--nz-ink: #1E1D1B;
 	--nz-ink-2: #4A4640;
 	--nz-muted: #77716A;
 	--nz-gold: #B39260;
-	--nz-gold-text: #8A6A3B;
+	--nz-gold-text: #7A5C30;
 }
 html[lang^="fa"] body,
 html[lang^="fa"] button,
@@ -91,7 +91,7 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 .single-product .woocommerce-product-gallery__image img { aspect-ratio: 6 / 5; object-fit: cover; width: 100%; }
 
 /* ---- Brand colours: replace WoodMart green; price in ink, links in gold text ---- */
-:root:root { --wd-primary-color: #8A6A3B; --wd-link-color: #8A6A3B; --wd-link-color-hover: #1E1D1B; }
+:root:root { --wd-primary-color: #7A5C30; --wd-link-color: #7A5C30; --wd-link-color-hover: #1E1D1B; }
 .single-product .summary .price { color: var(--nz-ink); }
 
 /* =====================================================================
@@ -253,7 +253,7 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 
 /* Gallery: full bleed, counter pill, dots; thumbnails off on mobile */
 .single-product .woocommerce-product-gallery { position: relative; }
-.nz-counter { position: absolute; left: 12px; bottom: 12px; z-index: 9; padding: 0 12px; line-height: 26px; font-size: 12.5px; color: var(--nz-ink-2); background: #fff; border: 1px solid var(--nz-border); border-radius: 999px; pointer-events: none; }
+.nz-counter { position: absolute; left: 12px; bottom: 12px; z-index: 9; padding: 0 12px; line-height: 26px; font-size: 12.5px; color: var(--nz-ink-2); background: var(--nz-surface); border: 1px solid var(--nz-border); border-radius: 999px; pointer-events: none; }
 .nz-dots { display: flex; justify-content: center; gap: 6px; padding: 12px 0 0; }
 .nz-dots span { width: 6px; height: 6px; border-radius: 3px; background: var(--nz-border); transition: width .2s; }
 .nz-dots span.on { width: 18px; background: var(--nz-gold); }
@@ -277,7 +277,7 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 .single-product .related-products h3, .single-product .related-products .title { font-size: 18px; font-weight: 600; color: var(--nz-ink); }
 
 /* Sticky buy bar: «قیمت امروز» + price, and the add button; nothing else */
-.single-product .wd-sticky-btn { background: #fff; border-top: 1px solid var(--nz-border); box-shadow: none; }
+.single-product .wd-sticky-btn { background: var(--nz-surface); border-top: 1px solid var(--nz-border); box-shadow: none; }
 .single-product .wd-sticky-btn-content, .single-product .wd-sticky-btn-actions { display: none !important; }
 .single-product .wd-sticky-btn-container { padding: 10px 16px; }
 .single-product .wd-sticky-btn-cart { display: flex !important; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
@@ -314,3 +314,27 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 .nz-checks li{position:relative;padding:6px 30px 6px 0;font-weight:500}
 .nz-checks li::before{content:"";position:absolute;right:0;top:12px;width:12px;height:7px;border-right:2px solid #B39260;border-bottom:2px solid #B39260;transform:rotate(45deg) scale(.9)}
 .nz-tryon-note{font-size:12.5px;color:var(--nz-muted);line-height:1.8}
+
+/* ---- 0.8.0: colour layering. Page #F7F1E8, alternating sections #EFE6D8, cards/header #FBF8F3, borders #E3D8C6.
+   Pure white stays only on form fields and the add-to-cart button text. Done through WoodMart variables. ---- */
+:root:root {
+	--wd-main-bgcolor: #F7F1E8;
+	--bgcolor-white: #FBF8F3;
+	--bgcolor-gray-100: #EFE6D8;
+	--bgcolor-gray-200: #EFE6D8;
+	--bgcolor-gray-300: #E3D8C6;
+	--brdcolor-gray-200: #E3D8C6;
+	--brdcolor-gray-300: #E3D8C6;
+	--brdcolor-gray-400: #E3D8C6;
+	--wd-form-bg: #FFFFFF;
+	--wd-form-brd-color: #E3D8C6;
+	--wd-form-brd-color-focus: #B39260;
+}
+body, .website-wrapper, .wd-page-content, .main-page-wrapper { background-color: #F7F1E8; }
+.whb-header .whb-row, .whb-header .whb-main-header { background-color: #FBF8F3; }
+.whb-header { border-bottom: 1px solid var(--nz-border); box-shadow: none; }
+.wd-toolbar, .wd-sticky-btn { background-color: #FBF8F3; }
+.wd-toolbar { border-top: 1px solid var(--nz-border); }
+input[type=text], input[type=email], input[type=tel], input[type=number], input[type=search], input[type=password], textarea, select { background-color: #FFFFFF; border-color: var(--nz-border); }
+.wd-product, .wc-block-cart, .wc-block-checkout, .wc-block-components-sidebar { background-color: transparent; }
+.nz-home-price, .nz-cat-tile { background: var(--nz-surface); }
