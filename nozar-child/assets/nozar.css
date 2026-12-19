@@ -23,6 +23,8 @@ html[lang^="fa"] select,
 html[lang^="fa"] textarea {
 	font-family: "Vazirmatn", Tahoma, sans-serif;
 }
+/* WoodMart sets its fonts through CSS variables on :root; override them with higher specificity. */
+:root:root { --wd-text-font: "Vazirmatn", Tahoma, sans-serif; --wd-title-font: "Vazirmatn", Tahoma, sans-serif; }
 body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 
 /* ---- Product page: gold rate box (plugin markup, priority 4) ---- */

@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.1.0' );
+define( 'NOZAR_CHILD_VERSION', '0.1.1' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -31,7 +31,7 @@ add_action( 'wp_head', function () {
  * Speed: Slider Revolution and WPBakery assets are not used on product, cart and checkout pages.
  * Set the NOZAR_KEEP_BUILDER_ASSETS constant (wp-config.php) to true to turn this off if something breaks.
  */
-add_action( 'wp_enqueue_scripts', function () {
+$nozar_drop_builder_assets = function () {
 	if ( defined( 'NOZAR_KEEP_BUILDER_ASSETS' ) && NOZAR_KEEP_BUILDER_ASSETS ) {
 		return;
 	}
@@ -42,4 +42,8 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_dequeue_style( $handle );
 		wp_dequeue_script( $handle );
 	}
-}, 100 );
+};
+// WoodMart re-enqueues js_composer_front late, so run again right before printing.
+add_action( 'wp_enqueue_scripts', $nozar_drop_builder_assets, 100 );
+add_action( 'wp_print_styles', $nozar_drop_builder_assets, 100 );
+add_action( 'wp_print_scripts', $nozar_drop_builder_assets, 100 );
