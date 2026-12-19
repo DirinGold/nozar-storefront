@@ -95,3 +95,56 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 /* ---- Brand colours: replace WoodMart green; price in ink, links in gold text ---- */
 :root:root { --wd-primary-color: #8A6A3B; --wd-link-color: #8A6A3B; --wd-link-color-hover: #1E1D1B; }
 .single-product .summary .price { color: var(--nz-ink); }
+
+/* =====================================================================
+   0.3.0: site-wide brand pass (header bar, shop cards, cart/checkout, product details)
+   ===================================================================== */
+.website-wrapper { background: var(--nz-ivory); }
+
+/* Header top bar: ink instead of WoodMart green */
+.whb-top-bar { background-color: var(--nz-ink) !important; }
+.whb-top-bar, .whb-top-bar a, .whb-top-bar .wd-social-icons a { color: var(--nz-ivory); }
+
+/* Page title bar (shop, cart, account): light, not the black demo bar */
+.page-title.page-title-default { background: var(--nz-surface-2) !important; border-bottom: 1px solid var(--nz-border); }
+.page-title .title, .page-title .entry-title, .page-title .wd-breadcrumbs, .page-title .wd-breadcrumbs a { color: var(--nz-ink) !important; }
+.page-title .title { font-size: 24px; font-weight: 600; }
+
+/* Product cards (shop, categories, related) */
+.wd-product .wd-entities-title a, .wd-product .wd-entities-title { color: var(--nz-ink); }
+.wd-product .price { color: var(--nz-gold-text); font-weight: 600; }
+.wd-product .wd-product-cats { display: none; }           /* hides the placeholder "Uncategorized" */
+.wd-product .add_to_cart_button, .wd-product .wd-add-btn > a { background: var(--nz-ink); border-color: var(--nz-ink); color: #fff; border-radius: 8px; }
+.wd-product .product-element-top { border-radius: 8px; overflow: hidden; }
+
+/* Buttons everywhere: ink, 8px radius */
+.btn, .button, button.btn, .wd-btn, .wc-block-components-button:not(.is-link) {
+	border-radius: 8px;
+}
+.wc-block-components-button:not(.is-link),
+.wc-block-cart__submit-button,
+.wc-block-components-checkout-place-order-button {
+	background: var(--nz-ink) !important; color: #fff !important; border-color: var(--nz-ink) !important;
+}
+.wd-sticky-btn .single_add_to_cart_button { background: var(--nz-ink); border-color: var(--nz-ink); color: #fff; }
+.wd-sticky-btn .price { color: var(--nz-ink); font-weight: 600; }
+
+/* Cart & checkout blocks: ivory surfaces, thin borders */
+.wc-block-cart, .wc-block-checkout { color: var(--nz-ink-2); }
+.wc-block-components-sidebar, .wc-block-components-totals-wrapper, .wc-block-components-panel {
+	border-color: var(--nz-border) !important;
+}
+.wc-block-components-order-summary, .wc-block-cart__sidebar, .wc-block-checkout__sidebar {
+	background: var(--nz-surface); border-radius: 12px;
+}
+.wc-block-components-text-input input, .wc-block-components-select select, .wc-block-components-textarea {
+	border-color: var(--nz-border); border-radius: 8px;
+}
+
+/* Product page: gold-rate box shows only «قیمت روز طلا: x تومان» (hide the per-gram suffix span) */
+.single-product .nozar-daily-gold-rate > span:last-child { display: none; }
+
+/* Product page: price drawer title «نحوه‌ی محاسبه‌ی قیمت» (plugin says «جزئیات محاسبه قیمت») */
+.single-product details.nozar-price-breakdown > summary { font-size: 0; }
+.single-product details.nozar-price-breakdown > summary::after { content: "نحوه‌ی محاسبه‌ی قیمت"; font-size: 14px; }
+.page-title .wd-nav-product-cat a, .page-title .wd-nav a, .page-title .wd-nav-opener, .page-title .wd-nav-opener a { color: var(--nz-ink) !important; }
