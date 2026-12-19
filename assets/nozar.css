@@ -72,3 +72,21 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 
 /* Add-to-cart fills the row next to the quantity box (WoodMart form.cart is a flex row). */
 .single-product .summary-inner form.cart .single_add_to_cart_button { flex: 1 1 auto; min-height: 44px; }
+
+/* ---- Buy row 60/40 (wrapper added in functions.php) ---- */
+.single-product .nz-buy-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 8px; align-items: stretch; margin: 12px 0; }
+.single-product .nz-buy-row > form.cart { grid-column: 1; grid-row: 1; margin: 0; display: flex; gap: 6px; flex-wrap: nowrap; }
+.single-product .nz-buy-row > form.cart .quantity { flex: 0 0 auto; width: 84px; margin: 0; }
+.single-product .nz-buy-row > form.cart .single_add_to_cart_button { flex: 1 1 0; min-width: 0; padding-inline: 6px; font-size: 13px; white-space: normal; line-height: 1.3; }
+.single-product .nz-buy-row > .nozar-tryon-cta { grid-column: 2; grid-row: 1; margin: 0; }
+.single-product .nz-buy-row > .nozar-tryon-cta .nozar-tryon-open { height: 100%; padding: 4px 6px; font-size: 12px; line-height: 1.35; white-space: normal; }
+.single-product .nz-buy-row > :not(form.cart):not(.nozar-tryon-cta) { grid-column: 1 / -1; grid-row: auto; }
+/* No Try-On button for this product: the cart form takes the whole row. */
+.single-product .nz-buy-row:not(:has(.nozar-tryon-cta)) { grid-template-columns: minmax(0, 1fr); }
+
+/* ---- Gallery 6:5 ---- */
+.single-product .woocommerce-product-gallery__image img { aspect-ratio: 6 / 5; object-fit: cover; width: 100%; }
+
+/* ---- Brand colours: replace WoodMart green; price in ink, links in gold text ---- */
+:root:root { --wd-primary-color: #8A6A3B; --wd-link-color: #8A6A3B; --wd-link-color-hover: #1E1D1B; }
+.single-product .summary .price { color: var(--nz-ink); }

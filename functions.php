@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.1.3' );
+define( 'NOZAR_CHILD_VERSION', '0.2.0' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -47,3 +47,23 @@ $nozar_drop_builder_assets = function () {
 add_action( 'wp_enqueue_scripts', $nozar_drop_builder_assets, 100 );
 add_action( 'wp_print_styles', $nozar_drop_builder_assets, 100 );
 add_action( 'wp_print_scripts', $nozar_drop_builder_assets, 100 );
+
+/**
+ * Buy row: add-to-cart (about 60%) + Try-On (about 40%) side by side, without touching the Try-On plugin.
+ * We only open a wrapper right before the cart form (priority 30) and close it right after the Try-On
+ * button (priority 35). Simple products only: variable products keep the stacked layout.
+ */
+$nozar_buy_row_applies = function () {
+	global $product;
+	return function_exists( 'is_product' ) && is_product() && $product instanceof WC_Product && $product->is_type( 'simple' );
+};
+add_action( 'woocommerce_single_product_summary', function () use ( $nozar_buy_row_applies ) {
+	if ( $nozar_buy_row_applies() ) {
+		echo '<div class="nz-buy-row">';
+	}
+}, 29 );
+add_action( 'woocommerce_single_product_summary', function () use ( $nozar_buy_row_applies ) {
+	if ( $nozar_buy_row_applies() ) {
+		echo '</div>';
+	}
+}, 36 );
