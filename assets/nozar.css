@@ -91,7 +91,7 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 .single-product .woocommerce-product-gallery__image img { aspect-ratio: 6 / 5; object-fit: cover; width: 100%; }
 
 /* ---- Brand colours: replace WoodMart green; price in ink, links in gold text ---- */
-:root:root { --wd-primary-color: #8A6A3B; --wd-link-color: #8A6A3B; --wd-link-color-hover: #1E1D1B; }
+:root:root { --wd-primary-color: #7A5C30; --wd-link-color: #7A5C30; --wd-link-color-hover: #1E1D1B; }
 .single-product .summary .price { color: var(--nz-ink); }
 
 /* =====================================================================
@@ -255,8 +255,8 @@ body { background-color: var(--nz-ivory); color: var(--nz-ink-2); }
 .single-product .woocommerce-product-gallery { position: relative; }
 .nz-counter { position: absolute; left: 12px; bottom: 12px; z-index: 9; padding: 0 12px; line-height: 26px; font-size: 12.5px; color: var(--nz-ink-2); background: var(--nz-surface); border: 1px solid var(--nz-border); border-radius: 999px; pointer-events: none; }
 .nz-dots { display: flex; justify-content: center; gap: 6px; padding: 12px 0 0; }
-
-
+.nz-dots span { width: 6px; height: 6px; border-radius: 3px; background: var(--nz-border); transition: width .2s; }
+.nz-dots span.on { width: 18px; background: var(--nz-gold); }
 @media (max-width: 781px) {
 	.single-product .product-image-summary-wrap > .container { padding-inline: 0; }
 	.single-product .product-image-summary-inner { gap: 0; }
@@ -413,50 +413,3 @@ input[type=text], input[type=email], input[type=tel], input[type=number], input[
 .nz-slider__dots { position: absolute; inset-inline: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
 .nz-slider__dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(30,29,27,.25); }
 .nz-slider__dots span.is-on { width: 18px; border-radius: 3px; background: #B39260; }
-
-/* ---- 0.9.1: product gallery tidy, clickable dots, SKU once, short description clamp ---- */
-.single-product .sku_wrapper { display: none !important; }
-@media (max-width: 781px) {
-	.single-product .woocommerce-product-gallery { margin: -14px -15px 0; border-radius: 0 0 20px 20px; overflow: hidden; background: var(--nz-surface-2); }
-	.single-product .main-page-wrapper { padding-top: 0 !important; }
-	.single-product .site-content, .single-product .container { padding-top: 0; }
-	.single-product .product-image-summary-wrap, .single-product .single-product-page { margin-top: 0 !important; }
-	.single-product .woocommerce-product-gallery__image img { border-radius: 0 !important; aspect-ratio: 1 / 1; }
-	.single-product .wd-show-product-gallery-wrap { transform: scale(.7); transform-origin: 100% 100%; }
-	.nz-counter { left: 10px; bottom: 10px; background: rgba(251,248,243,.92); }
-}
-.nz-dots { gap: 8px; }
-.nz-dots button { width: 6px; appearance: none; border: 0; padding: 0; min-width: 6px; height: 6px; border-radius: 3px; background: #D9CDB8; transition: width .2s; cursor: pointer; position: relative; }
-.nz-dots button::after { content: ""; position: absolute; inset: -12px -5px; }
-.nz-dots button.on { width: 18px; background: var(--nz-gold); }
-.single-product .nz-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.nz-more-btn { appearance: none; background: none; border: 0; padding: 4px 0; margin: 0 0 8px; color: var(--nz-gold-text); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-
-/* ---- 0.9.1: shop filter panel ---- */
-.wd-show-sidebar-btn { display: none !important; }
-.nz-filter-wrap { margin: 0 0 14px; }
-.nz-subcats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
-.nz-subcats::-webkit-scrollbar { display: none; }
-.nz-subcats a { flex: none; padding: 8px 16px; border: 1px solid var(--nz-border); border-radius: 999px; background: var(--nz-surface); color: var(--nz-ink); font-size: 13.5px; font-weight: 500; text-decoration: none; }
-.nz-filter { border: 1px solid var(--nz-border); border-radius: 12px; background: var(--nz-surface); }
-.nz-filter summary { display: flex; align-items: center; gap: 8px; list-style: none; padding: 12px 16px; font-weight: 600; font-size: 14.5px; color: var(--nz-ink); cursor: pointer; }
-.nz-filter summary::-webkit-details-marker { display: none; }
-.nz-filter summary::after { content: ""; margin-inline-start: auto; width: 8px; height: 8px; border-right: 2px solid var(--nz-ink-2); border-bottom: 2px solid var(--nz-ink-2); transform: rotate(45deg); }
-.nz-filter[open] summary::after { transform: rotate(-135deg); }
-.nz-filter summary i { width: 8px; height: 8px; border-radius: 50%; background: var(--nz-gold); }
-.nz-filter form { padding: 0 16px 16px; display: grid; gap: 14px; }
-.nz-filter fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.nz-filter legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--nz-ink-2); }
-.nz-filter .nz-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.nz-filter input[type=number], .nz-filter select { flex: 1; min-width: 0; height: 42px; border-radius: 8px; }
-.nz-chips label { cursor: pointer; }
-.nz-chips input { position: absolute; opacity: 0; pointer-events: none; }
-.nz-chips span { display: inline-block; padding: 8px 16px; border: 1px solid var(--nz-border); border-radius: 999px; font-size: 13.5px; background: var(--nz-ivory); }
-.nz-chips input:checked + span { background: var(--nz-ink); border-color: var(--nz-ink); color: #FBF8F3; }
-.nz-actions { display: flex; gap: 14px; align-items: center; }
-.nz-actions button { min-height: 44px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--nz-ink); color: #fff; font-weight: 600; font-family: inherit; }
-.nz-actions a { color: var(--nz-gold-text); font-weight: 600; font-size: 14px; }
-.nz-dots button { width: 6px !important; height: 6px !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; line-height: 0; font-size: 0; box-shadow: none !important; flex: none; }
-.nz-dots button.on { width: 18px !important; }
-
-.nz-more-btn { color: #7A5C30 !important; }
