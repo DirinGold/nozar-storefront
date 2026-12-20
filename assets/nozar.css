@@ -980,3 +980,33 @@ body .nozar-to__gcard{border-radius:14px !important;background:#fff}
 body .nozar-to .nozar-to__aiopts select,body .nozar-to .nozar-to__aiopts textarea{border:1px solid #E3D8C6 !important;border-radius:12px !important;background:#fff !important;font-family:inherit;padding:10px !important}
 body .nozar-to .nozar-to__ai img{border-radius:16px !important}
 body .nozar-to a.nozar-to__dl{color:#7A5C30;font-weight:600}
+
+/* 0.13.7 assistant panel (Nozar AI Assistant markup; plugin untouched) */
+.nza-root .nza-panel{border-radius:22px 22px 0 0 !important;border:1px solid #E3D8C6 !important;background:#FBF8F3 !important;box-shadow:0 -10px 40px rgba(30,20,10,.22) !important;font-family:inherit}
+@media(min-width:600px){.nza-root .nza-panel{border-radius:22px !important;width:392px !important;box-shadow:0 18px 60px rgba(30,20,10,.28) !important}}
+.nza-root .nza-head{padding:14px 16px !important;background:#fff !important;border-bottom:1px solid #E3D8C6 !important;align-items:center !important;gap:10px}
+.nza-root .nza-title{font-size:16px !important;font-weight:600;color:#1E1D1B}
+.nza-root .nza-sub{font-size:12px !important;color:#77716A !important}
+.nza-root .nza-head-tools{gap:8px !important}
+.nza-root .nza-close,.nza-root .nza-reset{width:40px !important;height:40px !important;padding:0 !important;border-radius:50% !important;border:1px solid #E3D8C6 !important;background:#FBF8F3 !important;color:#1E1D1B !important;font-size:22px !important;display:inline-flex !important;align-items:center;justify-content:center;line-height:1;box-shadow:none !important}
+.nza-root .nza-reset{font-size:18px !important;color:#77716A !important}
+.nza-root .nza-list{padding:16px !important;gap:12px !important;background:#FBF8F3}
+.nza-root .nza-msg{max-width:86% !important;padding:10px 14px !important;font-size:14.5px;line-height:1.85;border-radius:18px !important}
+.nza-root .nza-bot{background:#F3EDE2 !important;color:#1E1D1B !important;align-self:flex-end !important;border-end-end-radius:6px !important;border-end-start-radius:18px !important}
+.nza-root .nza-user{background:#1E1D1B !important;color:#fff !important;align-self:flex-start !important;border-end-start-radius:6px !important;border-end-end-radius:18px !important}
+.nza-root .nza-typing{color:#77716A !important}
+.nza-root .nza-error{background:#FFF6F3 !important;border:1px solid #F0CFC7 !important;border-radius:14px !important;margin:0 16px 10px !important}
+.nza-root .nza-retry{background:#fff !important;border:1px solid #E3D8C6 !important;border-radius:999px !important;padding:6px 14px !important;text-decoration:none !important;color:#1E1D1B !important;font-weight:600;min-height:36px !important}
+.nza-root .nza-chips{padding:0 16px 10px !important}
+.nza-root .nza-chip{background:#fff !important;border:1px solid #D9CBB2 !important;border-radius:999px !important;padding:8px 14px !important;font-size:13px !important;min-height:38px !important;color:#1E1D1B !important}
+.nza-root .nza-form{padding:12px 14px !important;background:#fff !important;border-top:1px solid #E3D8C6 !important;gap:10px !important;align-items:center !important}
+.nza-root textarea.nza-input{border:1px solid #E3D8C6 !important;border-radius:22px !important;background:#FBF8F3 !important;padding:10px 16px !important;height:46px !important;font-family:inherit !important}
+.nza-root textarea.nza-input:focus{border-color:#7A5C30 !important;outline:0;box-shadow:0 0 0 3px rgba(122,92,48,.14) !important}
+.nza-root .nza-send{width:auto !important;min-width:64px;height:46px !important;border-radius:999px !important;background:#1E1D1B !important;color:#fff !important;padding:0 20px !important;font-weight:600}
+.nza-root .nza-send:disabled{background:#CFC6B6 !important;color:#fff !important;opacity:1 !important}
+.nza-root .nza-foot{background:#fff !important;padding:4px 14px 12px !important}
+.nza-root .nza-human,.nza-root .nza-phone{display:inline-flex;align-items:center;min-height:36px;color:#7A5C30 !important;font-weight:600;font-size:13px}
+.nza-root .nza-card{border-radius:14px !important;border-color:#E3D8C6 !important}
+.nza-root .nza-cart-btn{border-radius:999px !important;min-height:36px;background:#1E1D1B !important}
+.nza-root .nza-cart-btn.nza-done{background:#7A5C30 !important}
+.nza-root textarea.nza-input{resize:none !important}
