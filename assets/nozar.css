@@ -1007,6 +1007,10 @@ body .nozar-to a.nozar-to__dl{color:#7A5C30;font-weight:600}
 .nza-root .nza-foot{background:#fff !important;padding:4px 14px 12px !important}
 .nza-root .nza-human,.nza-root .nza-phone{display:inline-flex;align-items:center;min-height:36px;color:#7A5C30 !important;font-weight:600;font-size:13px}
 .nza-root .nza-card{border-radius:14px !important;border-color:#E3D8C6 !important}
-.nza-root .nza-cart-btn{border-radius:999px !important;min-height:36px;background:#1E1D1B !important}
-.nza-root .nza-cart-btn.nza-done{background:#7A5C30 !important}
+.nza-root .nza-cart-btn{border-radius:999px !important;min-height:36px;background:#7A5C30 !important;color:#fff !important;border:0 !important}
+.nza-root .nza-cart-btn.nza-done{background:#F3EDE2 !important;color:#7A5C30 !important;border:1px solid #D9CBB2 !important}
+.nza-root .nza-cart-btn.nza-opt{background:#fff !important;color:#1E1D1B !important;border:1px solid #D9CBB2 !important}
 .nza-root textarea.nza-input{resize:none !important}
+
+/* 0.13.8 product cards everywhere (try-on page, related, etc.): no hover cart/compare/quick-view/wishlist overlay, same as the shop */
+.wd-product .wd-add-btn,.wd-product .wrapp-swatches,.wd-product .wd-compare-btn,.wd-product .wd-quick-view-btn,.wd-product .wd-wishlist-btn,.wd-product .wd-buttons{display:none !important}
