@@ -20,6 +20,10 @@
 	var tw = doc.querySelector('.wd-page-title .wd-title-wrapp');
 	if (crumb && tw) { tw.parentNode.insertBefore(crumb, tw); }
 
+	/* ---- filter button joins the title row (same row as the H1) ---- */
+	var fw = doc.querySelector('.nz-fwrap');
+	if (fw && tw) { tw.classList.add('nz-title-row'); tw.appendChild(fw); }
+
 	/* ---- bottom sheets ---- */
 	var openEl = null, lastBtn = null;
 	function openSheet(name, btn) {

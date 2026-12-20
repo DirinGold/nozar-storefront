@@ -216,7 +216,6 @@ add_action( 'woocommerce_archive_description', function () {
 	$ob    = nozar_child_orderby();
 	$base  = nozar_child_archive_url();
 
-	echo '<div class="nz-arch-head"><p class="nz-arch-count">' . esc_html( nozar_child_fa_digits( $total ) ) . ' محصول</p></div>';
 
 	if ( $kids ) {
 		echo '<ul class="nz-subcats">';
@@ -234,7 +233,6 @@ add_action( 'woocommerce_archive_description', function () {
 			echo '<span class="nz-subcat__name">' . esc_html( $k->name ) . '</span></a></li>';
 		}
 		echo '</ul>';
-		echo '<h2 class="nz-arch-sub">همه‌ی محصولات ' . esc_html( $term->name ) . '</h2>';
 	}
 
 	// Active filter chips.
@@ -274,19 +272,11 @@ add_action( 'woocommerce_archive_description', function () {
 	$karats = nozar_child_karat_values();
 	$n_act  = count( $chips );
 
-	echo '<div class="nz-tools" data-nz-tools><button type="button" class="nz-tools__btn" data-nz-open="sort"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg><span>مرتب‌سازی</span></button>';
-	echo '<button type="button" class="nz-tools__btn" data-nz-open="filter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>فیلتر</span>' . ( $n_act ? '<b class="nz-tools__n">' . esc_html( nozar_child_fa_digits( $n_act ) ) . '</b>' : '' ) . '</button></div>';
+	// Filter button (script moves it into the title row; works in place without script).
+	echo '<div class="nz-fwrap"><button type="button" class="nz-fbtn" data-nz-open="filter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>فیلترها</span>' . ( $n_act ? '<b class="nz-tools__n">' . esc_html( nozar_child_fa_digits( $n_act ) ) . '</b>' : '' ) . '</button></div>';
 
-	if ( $chips ) {
-		echo '<div class="nz-chips">';
-		foreach ( $chips as $c ) {
-			echo '<a class="nz-chip" href="' . esc_url( $c[1] ) . '">' . esc_html( $c[0] ) . ' <span aria-hidden="true">×</span><span class="screen-reader-text">حذف</span></a>';
-		}
-		echo '<a class="nz-chip nz-chip--clear" href="' . esc_url( 'menu_order' !== $ob ? add_query_arg( 'orderby', $ob, $base ) : $base ) . '">پاک کردن همه</a></div>';
-	}
-
-	// Sheets (bottom sheets on mobile).
-	echo '<div class="nz-sheet" id="nz-sheet-sort" role="dialog" aria-modal="true" aria-labelledby="nz-sheet-sort-t" hidden><div class="nz-sheet__panel"><div class="nz-sheet__head"><h2 id="nz-sheet-sort-t">مرتب‌سازی</h2><button type="button" class="nz-sheet__x" data-nz-close aria-label="بستن">×</button></div><ul class="nz-sort">';
+	// Sort: one horizontal row of links, count at the end.
+	echo '<div class="nz-sortbar"><span class="nz-sortbar__l">مرتب‌سازی:</span><nav class="nz-sortbar__chips" aria-label="مرتب‌سازی">';
 	foreach ( $sorts as $key => $label ) {
 		$args = array();
 		foreach ( array( 'nz_wmin', 'nz_wmax', 'nz_pmin', 'nz_pmax' ) as $k ) {
@@ -300,10 +290,19 @@ add_action( 'woocommerce_archive_description', function () {
 		if ( 'menu_order' !== $key ) {
 			$args['orderby'] = $key;
 		}
-		echo '<li><a href="' . esc_url( add_query_arg( $args, $base ) ) . '"' . ( $key === $ob ? ' class="is-on" aria-current="true"' : '' ) . '>' . esc_html( $label ) . '</a></li>';
+		echo '<a class="nz-sortchip' . ( $key === $ob ? ' is-on' : '' ) . '" href="' . esc_url( add_query_arg( $args, $base ) ) . '"' . ( $key === $ob ? ' aria-current="true"' : '' ) . '>' . esc_html( $label ) . '</a>';
 	}
-	echo '</ul></div></div>';
+	echo '</nav><span class="nz-arch-count">' . esc_html( nozar_child_fa_digits( $total ) ) . ' محصول</span></div>';
 
+	if ( $chips ) {
+		echo '<div class="nz-chips">';
+		foreach ( $chips as $c ) {
+			echo '<a class="nz-chip" href="' . esc_url( $c[1] ) . '">' . esc_html( $c[0] ) . ' <span aria-hidden="true">×</span><span class="screen-reader-text">حذف</span></a>';
+		}
+		echo '<a class="nz-chip nz-chip--clear" href="' . esc_url( 'menu_order' !== $ob ? add_query_arg( 'orderby', $ob, $base ) : $base ) . '">پاک کردن همه</a></div>';
+	}
+
+	// Filter sheet (bottom sheet on mobile).
 	echo '<div class="nz-sheet" id="nz-sheet-filter" role="dialog" aria-modal="true" aria-labelledby="nz-sheet-filter-t" hidden><div class="nz-sheet__panel"><div class="nz-sheet__head"><h2 id="nz-sheet-filter-t">فیلتر</h2><button type="button" class="nz-sheet__x" data-nz-close aria-label="بستن">×</button></div>';
 	echo '<form class="nz-filter" method="get" action="' . esc_url( $base ) . '" data-nz-filter>';
 	if ( 'menu_order' !== $ob ) {
