@@ -925,3 +925,4 @@ body.home main#main-content{padding-top:0 !important}
 .wc-blocks-components-select__container,.wc-blocks-components-select__select{border-radius:12px !important;border-color:#E3D8C6 !important;background:#fff !important}
 .wp-block-woocommerce-checkout-order-summary-block,.wp-block-woocommerce-cart-order-summary-block,.wc-block-components-sidebar .wc-block-components-panel{border-radius:16px !important;border-color:#E3D8C6 !important;overflow:hidden}
 .wc-block-components-shipping-rates-control__no-results-notice,.wc-block-components-notice-banner.is-info{border-radius:12px !important}
+@media(max-width:1024px){.nz-spec__cat a{min-height:36px;display:inline-flex !important;align-items:center}.wd-empty-mini-cart a{min-height:44px !important;display:inline-flex !important;align-items:center;justify-content:center}}
