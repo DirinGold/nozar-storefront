@@ -41,7 +41,26 @@
 		var open = bubble && bubble.offsetParent !== null && getComputedStyle(bubble).visibility !== 'hidden';
 		document.documentElement.classList.toggle('nz-asst-bubble-on', !!open);
 	}
-	function run() { tab(); asst(); }
+	/* «گالری پرو» in the account: tag each photo card (photo + caption + delete button) by structure so CSS can lay them out as a grid. */
+	function gallery() {
+		if (location.pathname.indexOf('try-on-gallery') < 0) return;
+		var main = document.querySelector('.dashboard_main') || document.body;
+		var imgs = main.querySelectorAll('img');
+		for (var i = 0; i < imgs.length; i++) {
+			var n = imgs[i], card = null;
+			if (n.closest('.nz-gi')) continue;
+			while (n.parentElement && n.parentElement !== main) {
+				n = n.parentElement;
+				if (n.querySelectorAll('img').length > 1) break;
+				if (n.querySelector('button,a[href*="delete"],input[type=submit]') ) card = n;
+			}
+			if (card) {
+				card.classList.add('nz-gi');
+				if (card.parentElement) card.parentElement.classList.add('nz-gg');
+			}
+		}
+	}
+	function run() { tab(); asst(); gallery(); }
 	var t = null;
 	new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 150); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();

@@ -797,3 +797,13 @@ html.nz-asst-bubble-on .nz-asst-pill{display:none !important}
 .nz-asst-bubble{border-radius:18px !important;background:#FBF8F3 !important;border:1px solid #E3D8C6 !important;box-shadow:0 8px 28px rgba(30,29,27,.14) !important;color:#1E1D1B !important;font-family:inherit !important;font-size:14px !important;line-height:1.8 !important;padding:12px 14px !important;margin-bottom:84px !important}
 .nz-asst-bubble :is(div,span,p,button){background:transparent !important;font-family:inherit !important}
 .nz-asst-bubble button{color:#77716A !important;border:0 !important;box-shadow:none !important}
+
+/* 0.12.7 try-on gallery (account) */
+.nz-gg{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media(min-width:900px){.nz-gg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nz-gi{margin:0 !important;padding:8px;background:#FBF8F3;border:1px solid #E3D8C6;border-radius:16px;display:flex !important;flex-direction:column;gap:8px;min-width:0}
+.nz-gi img{width:100% !important;height:auto !important;aspect-ratio:3/4;object-fit:cover;border-radius:12px !important;display:block}
+.nz-gi :is(p,figcaption,span,h3,h4){margin:0;font-size:13px;line-height:1.7;color:#1E1D1B}
+.nz-gi :is(button,input[type=submit],a[href*=delete]){align-self:stretch;width:100% !important;height:auto !important;min-height:38px;padding:6px 10px !important;border-radius:999px !important;background:transparent !important;border:1px solid #E3D8C6 !important;color:#77716A !important;font:600 13px/1.4 inherit;box-shadow:none !important;text-align:center;white-space:nowrap}
+.nz-gi :is(button,input[type=submit]):hover{color:#B3261E !important;border-color:#B3261E !important}
+.nz-tab-label{display:block}
