@@ -792,16 +792,20 @@ body.plus-myaccount .dashboard_sidebar__container .btn_toggle__sidebar i{display
 body.plus-myaccount .wd-toolbar{display:none !important}
 body.plus-myaccount{padding-bottom:0 !important}
 
-/* 0.12.7 try-on gallery (account) */
-.nz-gg{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-@media(min-width:900px){.nz-gg{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.nz-gi{margin:0 !important;padding:8px;background:#FBF8F3;border:1px solid #E3D8C6;border-radius:16px;display:flex !important;flex-direction:column;gap:8px;min-width:0}
-.nz-gi img{width:100% !important;height:auto !important;aspect-ratio:3/4;object-fit:cover;border-radius:12px !important;display:block}
-.nz-gi :is(p,figcaption,span,h3,h4){margin:0;font-size:13px;line-height:1.7;color:#1E1D1B}
-.nz-gi :is(button,input[type=submit],a[href*=delete]){align-self:stretch;width:100% !important;height:auto !important;min-height:38px;padding:6px 10px !important;border-radius:999px !important;background:transparent !important;border:1px solid #E3D8C6 !important;color:#77716A !important;font:600 13px/1.4 inherit;box-shadow:none !important;text-align:center;white-space:nowrap}
-.nz-gi :is(button,input[type=submit]):hover{color:#B3261E !important;border-color:#B3261E !important}
-.nz-tab-label{display:block}
-
+/* 0.12.9 try-on gallery (account), markup from the Try-On plugin: .nozar-gal > figure > img + figcaption + form > button */
+.dashboard_main p:has(+ .nozar-gal){margin:0 0 14px;padding:10px 14px;background:#F3EDE2;border-radius:12px;font-size:13px;line-height:1.9;color:#77716A}
+.dashboard_main .nozar-gal{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;align-items:start}
+@media(min-width:900px){.dashboard_main .nozar-gal{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
+.nozar-gal figure{display:flex !important;flex-direction:column;gap:8px;padding:8px !important;background:#FBF8F3;border:1px solid #E3D8C6;border-radius:16px;min-width:0;margin:0 !important}
+.nozar-gal img{aspect-ratio:4/5;object-fit:cover;border-radius:12px !important}
+.nozar-gal figcaption{margin:0 !important;font-size:13px !important;line-height:1.7;min-height:44px;color:#77716A}
+.nozar-gal figcaption a{color:#1E1D1B;font-weight:600;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nozar-gal form{margin:0 !important}
+.nozar-gal .button,.dashboard_main .nozar-gal ~ form .button{display:block;width:100%;min-height:38px;padding:6px 12px !important;border-radius:999px !important;background:transparent !important;border:1px solid #E3D8C6 !important;color:#77716A !important;font-size:13px !important;font-weight:600;line-height:1.4;box-shadow:none !important;text-align:center;white-space:nowrap}
+.nozar-gal .button:hover{color:#B3261E !important;border-color:#B3261E !important}
+.dashboard_main .nozar-gal ~ form{margin-top:20px;text-align:center}
+.dashboard_main .nozar-gal ~ form .button{display:inline-block;width:auto;padding:6px 20px !important}
+.dashboard_main .nozar-gal ~ p{text-align:center;margin-top:16px}
 /* 0.12.8 assistant (plugin classes), cedar test background on the gold-rate strip */
 .nza-root{--nza-ink:#1E1D1B;--nza-gold:#7A5C30;--nza-ivory:#FBF8F3;--nza-line:#E3D8C6;--nza-bot:#F3EDE2;font-family:inherit !important}
 @media(max-width:1024px){.nza-root{inset-block-end:calc(84px + env(safe-area-inset-bottom)) !important;inset-inline-start:12px !important}}
