@@ -876,3 +876,16 @@ body.home main#main-content{padding-top:0 !important}
 .nz-h-gift__i{display:flex;flex:none;width:52px;height:52px;border-radius:14px;background:#F3EDE2;align-items:center;justify-content:center;font-size:24px}
 .nz-h-gift b{display:block;font-size:15px;color:#1E1D1B}.nz-h-gift div span{font-size:12.5px;color:#77716A}
 @media(min-width:768px){.nz-h-sec>h2,.nz-h-sec>.nz-h-sub,.nz-h-sec>.nz-h-eyebrow{text-align:center}.nz-h-trust{max-width:760px;margin-inline:auto}.nz-h-chips{justify-content:center}.nz-h-hero h1{font-size:40px}}
+
+/* 0.13.1 occasion tiles: drawn cards (no stock photos) */
+.nz-h-occ img{display:none}
+.nz-h-occ:after{background:none !important}
+.nz-h-occ:nth-child(1){background:radial-gradient(circle at 70% 25%,rgba(232,201,142,.28),transparent 55%),linear-gradient(160deg,#5A3E2A,#2A1F18)}
+.nz-h-occ:nth-child(1)::before{content:"";position:absolute;inset:0 0 34px 0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F3E6D0%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 50h40M16 50V36h32v14M16 42c5 4 11-4 16 0s11-4 16 0M32 36V26M32 14c3 4 3 6 0 9-3-3-3-5 0-9z%22/%3E%3C/svg%3E") center/46% no-repeat;opacity:.9}
+.nz-h-occ:nth-child(2){background:radial-gradient(circle at 70% 25%,rgba(232,201,142,.28),transparent 55%),linear-gradient(160deg,#7A4B3A,#3A2620)}
+.nz-h-occ:nth-child(2)::before{content:"";position:absolute;inset:0 0 34px 0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F3E6D0%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M32 52S10 38 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 14-22 28-22 28z%22/%3E%3C/svg%3E") center/46% no-repeat;opacity:.9}
+.nz-h-occ:nth-child(3){background:radial-gradient(circle at 70% 25%,rgba(232,201,142,.28),transparent 55%),linear-gradient(160deg,#6B5030,#2A1F18)}
+.nz-h-occ:nth-child(3)::before{content:"";position:absolute;inset:0 0 34px 0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F3E6D0%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2232%22 cy=%2240%22 r=%2213%22/%3E%3Cpath d=%22M26 18l6-8 6 8-6 6z%22/%3E%3Cpath d=%22M26 18h12%22/%3E%3C/svg%3E") center/46% no-repeat;opacity:.9}
+.nz-h-occ:nth-child(4){background:radial-gradient(circle at 70% 25%,rgba(232,201,142,.28),transparent 55%),linear-gradient(160deg,#4F4332,#241A14)}
+.nz-h-occ:nth-child(4)::before{content:"";position:absolute;inset:0 0 34px 0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F3E6D0%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%2212%22 y=%2226%22 width=%2240%22 height=%2226%22 rx=%222%22/%3E%3Cpath d=%22M10 26h44v-8H10zM32 18v34M32 18c-6-8-14-6-12-1s12 1 12 1zM32 18c6-8 14-6 12-1s-12 1-12 1z%22/%3E%3C/svg%3E") center/46% no-repeat;opacity:.9}
+.nz-h-occ span{text-shadow:none;color:#F3E6D0}
