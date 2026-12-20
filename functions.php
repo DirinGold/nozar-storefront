@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.10.2' );
+define( 'NOZAR_CHILD_VERSION', '0.10.3' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -111,15 +111,23 @@ add_action( 'woocommerce_single_product_summary', function () {
 		// Category moves here (linked) so the separate «دسته» meta block can go.
 		$terms = get_the_terms( $product->get_id(), 'product_cat' );
 		if ( $terms && ! is_wp_error( $terms ) ) {
-			$links = array();
+			$tops = array();
 			foreach ( $terms as $t ) {
-				$l = get_term_link( $t );
+				$ids = get_ancestors( $t->term_id, 'product_cat' );
+				$top = $ids ? get_term( end( $ids ), 'product_cat' ) : $t;
+				if ( $top && ! is_wp_error( $top ) ) {
+					$tops[ $top->term_id ] = $top;
+				}
+			}
+			$links = array();
+			foreach ( $tops as $top ) {
+				$l = get_term_link( $top );
 				if ( ! is_wp_error( $l ) ) {
-					$links[] = '<a href="' . esc_url( $l ) . '">' . esc_html( $t->name ) . '</a>';
+					$links[] = '<a href="' . esc_url( $l ) . '">' . esc_html( $top->name ) . '</a>';
 				}
 			}
 			if ( $links ) {
-				$html .= '<span class="nz-spec__cat">دسته: ' . implode( '، ', $links ) . '</span>';
+				$html .= '<span class="nz-spec__cat">' . implode( '، ', $links ) . '</span>';
 			}
 		}
 		echo '<p class="nz-spec">' . $html . '</p>';
