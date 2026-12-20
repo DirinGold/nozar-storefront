@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.10.4' );
+define( 'NOZAR_CHILD_VERSION', '0.10.5' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -113,8 +113,12 @@ add_action( 'woocommerce_single_product_summary', function () {
 		if ( $terms && ! is_wp_error( $terms ) ) {
 			$tops = array();
 			foreach ( $terms as $t ) {
-				$ids = get_ancestors( $t->term_id, 'product_cat' );
-				$top = $ids ? get_term( end( $ids ), 'product_cat' ) : $t;
+				// Product type = second level of the tree (طلا زنانه > گوشواره طلا زنانه > …); a top-level term is used as is.
+				$chain = array_reverse( get_ancestors( $t->term_id, 'product_cat' ) );
+				$top   = isset( $chain[0] ) ? get_term( $chain[0], 'product_cat' ) : $t;
+				if ( $chain ) {
+					$top = get_term( isset( $chain[1] ) ? $chain[1] : $t->term_id, 'product_cat' );
+				}
 				if ( $top && ! is_wp_error( $top ) ) {
 					$tops[ $top->term_id ] = $top;
 				}
