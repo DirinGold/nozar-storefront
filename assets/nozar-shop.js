@@ -4,13 +4,15 @@
 	var doc = document;
 	var root = doc.documentElement;
 
-	/* ---- sticky offset = height of the sticky header ---- */
+	/* ---- sticky offset = bottom edge of the header while it is visible, 0 when WoodMart hides it ---- */
+	var hdr = doc.querySelector('.whb-header'), tick = false;
 	function headerH() {
-		var h = doc.querySelector('.whb-header .whb-sticky-row, .whb-header .whb-general-header');
-		var v = h ? h.getBoundingClientRect().height : 62;
-		root.style.setProperty('--nz-hh', Math.round(Math.min(Math.max(v, 48), 80)) + 'px');
+		tick = false;
+		var v = hdr ? hdr.getBoundingClientRect().bottom : 0;
+		root.style.setProperty('--nz-hh', Math.round(Math.min(Math.max(v, 0), 90)) + 'px');
 	}
 	headerH();
+	window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(headerH); } }, { passive: true });
 	window.addEventListener('resize', headerH);
 
 	/* ---- one breadcrumb line above the H1 (moves WoodMart/Rank Math's own element; nothing duplicated) ---- */

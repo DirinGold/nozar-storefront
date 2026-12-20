@@ -85,6 +85,11 @@ add_action( 'pre_get_posts', function ( $q ) {
 add_filter( 'woocommerce_get_catalog_ordering_args', function ( $args ) {
 	$ob = isset( $_GET['orderby'] ) ? sanitize_text_field( wp_unslash( $_GET['orderby'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	if ( in_array( $ob, array( 'price', 'price-desc', 'rating' ), true ) ) {
+		// WooCommerce has already hooked its lookup-table price/rating ordering; take it off again.
+		$wcq = WC()->query;
+		remove_filter( 'posts_clauses', array( $wcq, 'order_by_price_asc_post_clauses' ) );
+		remove_filter( 'posts_clauses', array( $wcq, 'order_by_price_desc_post_clauses' ) );
+		remove_filter( 'posts_clauses', array( $wcq, 'order_by_rating_post_clauses' ) );
 		return array( 'orderby' => array( 'menu_order' => 'ASC', 'title' => 'ASC' ), 'order' => 'ASC', 'meta_key' => '' );
 	}
 	return $args;
