@@ -926,3 +926,29 @@ body.home main#main-content{padding-top:0 !important}
 .wp-block-woocommerce-checkout-order-summary-block,.wp-block-woocommerce-cart-order-summary-block,.wc-block-components-sidebar .wc-block-components-panel{border-radius:16px !important;border-color:#E3D8C6 !important;overflow:hidden}
 .wc-block-components-shipping-rates-control__no-results-notice,.wc-block-components-notice-banner.is-info{border-radius:12px !important}
 @media(max-width:1024px){.nz-spec__cat a{min-height:36px;display:inline-flex !important;align-items:center}.wd-empty-mini-cart a{min-height:44px !important;display:inline-flex !important;align-items:center;justify-content:center}}
+
+/* 0.13.5 virtual try-on page (page «پرو مجازی») */
+body.page-id-208 .wd-page-title{display:none !important}
+.nz-tp-hero{position:relative;min-height:380px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;margin:0 calc(50% - 50vw) !important}
+.nz-tp-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nz-tp-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,10,.1) 20%,rgba(30,20,10,.86) 100%)}
+.nz-tp-hero__t{position:relative;z-index:2;padding:24px 20px 28px;max-width:640px;margin-inline:auto;width:100%}
+.nz-tp-hero h1{margin:0 0 8px;color:#fff;font-size:28px;line-height:1.5;font-weight:600}
+.nz-tp-hero p{color:#fff}.nz-tp-hero__t>p:not(.nz-h-eyebrow){font-size:14.5px;opacity:.93;margin:0 0 16px}
+.nz-tp-sec{padding:34px 0 0}.nz-tp-sec h2{margin:0 0 6px;font-size:20px;font-weight:600}
+.nz-tp-eyebrow{margin:0 0 2px;font-size:12px;font-weight:700;color:#8A6A3B}.nz-tp-sub{margin:0 0 14px;font-size:13px;color:#77716A}
+.nz-tp-steps{display:grid;gap:10px;margin-top:14px}
+.nz-tp-step{position:relative;padding:14px 64px 14px 16px;background:#FBF8F3;border:1px solid #E3D8C6;border-radius:16px}
+.nz-tp-step span{position:absolute;inset-inline-start:auto;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#1E1D1B;color:#F3E6D0;display:flex;align-items:center;justify-content:center;font-weight:600}
+.nz-tp-step strong{display:block;font-size:15px;color:#1E1D1B}.nz-tp-step p{margin:2px 0 0;font-size:13px;color:#77716A}
+.nz-tp-tips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.nz-tp-tips div{padding:14px 12px;background:#F3EDE2;border-radius:14px;font-size:13px;line-height:1.7}
+.nz-tp-tips i{display:flex;width:34px;height:34px;margin-bottom:6px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-style:normal;color:#7A5C30;font-size:16px}
+.nz-tp-privacy{margin-top:34px;padding:22px 18px;background:#2A1F18;color:#F3E6D0;border-radius:20px}
+.nz-tp-privacy h2{margin:0 0 10px;color:#F3E6D0;font-size:19px}.nz-tp-privacy .nz-tp-eyebrow{color:#E8C98E}
+.nz-tp-privacy ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nz-tp-privacy li{position:relative;padding-inline-start:26px;font-size:14px}
+.nz-tp-privacy li:before{content:"✓";position:absolute;inset-inline-start:0;color:#E8C98E;font-weight:700}
+.nz-tryon-note{margin:20px 0 0;font-size:12.5px;color:#77716A;line-height:1.9}
+@media(min-width:768px){.nz-tp-steps{grid-template-columns:repeat(3,1fr)}.nz-tp-step{padding:64px 16px 16px;text-align:center}.nz-tp-step span{right:50%;transform:translateX(50%);top:16px}.nz-tp-tips{grid-template-columns:repeat(4,1fr)}.nz-tp-hero{min-height:440px}.nz-tp-hero h1{font-size:38px}.nz-tp-sec>h2,.nz-tp-sec>.nz-tp-eyebrow,.nz-tp-sec>.nz-tp-sub{text-align:center}.nz-tp-privacy{max-width:720px;margin-inline:auto}}
+@media(min-width:1025px){#tryon-products .wd-products{--wd-col-lg:4 !important;--wd-gap-lg:16px !important}.nz-tp-hero{min-height:420px}}

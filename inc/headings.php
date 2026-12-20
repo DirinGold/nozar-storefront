@@ -14,10 +14,12 @@ function nozar_child_fix_h1( $html, $is_front, $fallback_title ) {
 	}
 	$n = preg_match_all( '/<h1[\s>]/i', $html, $m );
 	if ( $n > 1 ) {
-		if ( $is_front ) {
-			$html = preg_replace_callback( '/<h1(\s[^>]*class="[^"]*\bentry-title\b[^"]*"[^>]*)>(.*?)<\/h1>/is', function ( $x ) {
-				return '<div' . $x[1] . '>' . $x[2] . '</div>';
-			}, $html, 1 );
+		// Demote the theme's page-title h1 when the content brings its own headline; else demote the later h1s.
+		$changed = preg_replace_callback( '/<h1(\s[^>]*class="[^"]*\bentry-title\b[^"]*"[^>]*)>(.*?)<\/h1>/is', function ( $x ) {
+			return '<div' . $x[1] . '>' . $x[2] . '</div>';
+		}, $html, 1, $cnt );
+		if ( $cnt ) {
+			$html = $changed;
 		} else {
 			$i    = 0;
 			$html = preg_replace_callback( '/<(\/?)h1(?=[\s>])/i', function ( $x ) use ( &$i ) {

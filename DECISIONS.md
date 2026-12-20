@@ -45,3 +45,6 @@
 - The dark section lists the four price parts without percentages: the real split is computed by Gold Engine on the product page, so no number is invented on the home page.
 - Occasion photos reuse product photos until real ones exist. Header does not overlay the hero (WoodMart header is kept as it is).
 - Gold-rate strip made compact (32px high, 20px icon, same font size).
+
+## 0.13.5: virtual try-on page
+- Page «پرو مجازی» (id 208) content replaced (`design/tryon-page-0.13.5.html`): hero with photo, 3 step cards, try-on products (shortcode), photo tips, privacy card. Theme page title hidden on this page (`body.page-id-208`); our own h1 is the only h1 (`inc/headings.php` now demotes the theme's `entry-title` h1 whenever a page has two).
