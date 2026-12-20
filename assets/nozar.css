@@ -783,3 +783,17 @@ html body.plus-myaccount .pa-page { grid-template-columns: minmax(0, 1fr); }
 .nz-addons__card{display:flex;align-items:center;gap:8px;font-size:14px}.nz-addons__card em{font-style:normal;color:#7A5C30}
 .nz-addons__note textarea{width:100%;margin-top:8px;padding:10px;border:1px solid #E3D8C6;border-radius:12px !important;background:#fff;font-family:inherit;font-size:14px}
 .nz-addons__note small{color:#77716A;font-size:12px}
+
+/* 0.12.6 account panel tab, no bottom bar on account, assistant */
+body.plus-myaccount .dashboard_sidebar__container .btn_toggle__sidebar{width:42px;height:auto;min-height:96px;flex-direction:column;gap:6px;padding:10px 0;cursor:pointer}
+body.plus-myaccount .dashboard_sidebar__container .btn_toggle__sidebar .fa-ellipsis-vertical-advanced,
+body.plus-myaccount .dashboard_sidebar__container .btn_toggle__sidebar i{display:none !important}
+.nz-tab-label{writing-mode:vertical-rl;text-orientation:mixed;font-size:14px;font-weight:700;letter-spacing:.5px;color:#7A5C30;line-height:1}
+body.plus-myaccount .wd-toolbar{display:none !important}
+body.plus-myaccount{padding-bottom:0 !important}
+
+html.nz-asst-bubble-on .nz-asst-pill{display:none !important}
+.nz-asst-pill{border-radius:999px !important;background:#F3EDE2 !important;border:1px solid #E3D8C6 !important;color:#1E1D1B !important;font-weight:600 !important;font-family:inherit !important;padding:8px 14px !important;box-shadow:none !important}
+.nz-asst-bubble{border-radius:18px !important;background:#FBF8F3 !important;border:1px solid #E3D8C6 !important;box-shadow:0 8px 28px rgba(30,29,27,.14) !important;color:#1E1D1B !important;font-family:inherit !important;font-size:14px !important;line-height:1.8 !important;padding:12px 14px !important;margin-bottom:84px !important}
+.nz-asst-bubble :is(div,span,p,button){background:transparent !important;font-family:inherit !important}
+.nz-asst-bubble button{color:#77716A !important;border:0 !important;box-shadow:none !important}

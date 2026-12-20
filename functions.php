@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.12.5' );
+define( 'NOZAR_CHILD_VERSION', '0.12.6' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -314,3 +314,8 @@ add_action( 'woocommerce_single_product_summary', function () {
 /** Shop and category pages (0.11.0). */
 require_once get_stylesheet_directory() . '/inc/shop.php';
 require_once get_stylesheet_directory() . '/inc/addons.php';
+
+add_action( 'wp_enqueue_scripts', function () {
+	$file = get_stylesheet_directory() . '/assets/nozar-ui.js';
+	wp_enqueue_script( 'nozar-child-ui', get_stylesheet_directory_uri() . '/assets/nozar-ui.js', array(), filemtime( $file ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+}, 20 );
