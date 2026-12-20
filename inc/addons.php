@@ -80,7 +80,7 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 20 );
 
 /* Card message: saved in the WooCommerce session through the Store API's own extension channel (nonce handled by WooCommerce). */
-add_action( 'woocommerce_blocks_loaded', function () {
+add_action( 'init', function () {
 	if ( function_exists( 'woocommerce_store_api_register_update_callback' ) ) {
 		woocommerce_store_api_register_update_callback( array(
 			'namespace' => 'nozar-addons',
@@ -95,7 +95,7 @@ add_action( 'woocommerce_blocks_loaded', function () {
 			},
 		) );
 	}
-} );
+}, 20 );
 
 /** Copy the message onto the order when the card is part of it. */
 function nozar_child_save_card_note( $order ) {
