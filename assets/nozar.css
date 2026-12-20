@@ -792,12 +792,6 @@ body.plus-myaccount .dashboard_sidebar__container .btn_toggle__sidebar i{display
 body.plus-myaccount .wd-toolbar{display:none !important}
 body.plus-myaccount{padding-bottom:0 !important}
 
-html.nz-asst-bubble-on .nz-asst-pill{display:none !important}
-.nz-asst-pill{border-radius:999px !important;background:#F3EDE2 !important;border:1px solid #E3D8C6 !important;color:#1E1D1B !important;font-weight:600 !important;font-family:inherit !important;padding:8px 14px !important;box-shadow:none !important}
-.nz-asst-bubble{border-radius:18px !important;background:#FBF8F3 !important;border:1px solid #E3D8C6 !important;box-shadow:0 8px 28px rgba(30,29,27,.14) !important;color:#1E1D1B !important;font-family:inherit !important;font-size:14px !important;line-height:1.8 !important;padding:12px 14px !important;margin-bottom:84px !important}
-.nz-asst-bubble :is(div,span,p,button){background:transparent !important;font-family:inherit !important}
-.nz-asst-bubble button{color:#77716A !important;border:0 !important;box-shadow:none !important}
-
 /* 0.12.7 try-on gallery (account) */
 .nz-gg{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 @media(min-width:900px){.nz-gg{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -807,3 +801,21 @@ html.nz-asst-bubble-on .nz-asst-pill{display:none !important}
 .nz-gi :is(button,input[type=submit],a[href*=delete]){align-self:stretch;width:100% !important;height:auto !important;min-height:38px;padding:6px 10px !important;border-radius:999px !important;background:transparent !important;border:1px solid #E3D8C6 !important;color:#77716A !important;font:600 13px/1.4 inherit;box-shadow:none !important;text-align:center;white-space:nowrap}
 .nz-gi :is(button,input[type=submit]):hover{color:#B3261E !important;border-color:#B3261E !important}
 .nz-tab-label{display:block}
+
+/* 0.12.8 assistant (plugin classes), cedar test background on the gold-rate strip */
+.nza-root{--nza-ink:#1E1D1B;--nza-gold:#7A5C30;--nza-ivory:#FBF8F3;--nza-line:#E3D8C6;--nza-bot:#F3EDE2;font-family:inherit !important}
+@media(max-width:1024px){.nza-root{inset-block-end:calc(84px + env(safe-area-inset-bottom)) !important;inset-inline-start:12px !important}}
+.nza-fab{background:#FBF8F3 !important;color:#1E1D1B !important;border:1px solid #E3D8C6 !important;border-radius:999px !important;padding:9px 16px 9px 14px !important;font-weight:600;font-size:14px;box-shadow:0 6px 18px rgba(30,29,27,.14) !important}
+.nza-fab-dot{width:9px !important;height:9px !important;background:#B8964E !important;box-shadow:0 0 0 4px rgba(184,150,78,.2)}
+.nza-root:has(.nza-bubble:not([hidden])) .nza-fab{display:none !important}
+.nza-bubble{background:#FBF8F3 !important;border:1px solid #E3D8C6 !important;border-radius:18px !important;max-width:min(270px,calc(100vw - 32px)) !important;padding:12px 14px !important;margin-bottom:0 !important;box-shadow:0 10px 28px rgba(30,29,27,.16) !important}
+.nza-bubble-text{font-size:14px !important;line-height:1.8;font-weight:500;color:#1E1D1B !important;background:transparent !important;border:0 !important;box-shadow:none !important}
+.nza-bubble-close{color:#77716A !important;background:transparent !important;border:0 !important;box-shadow:none !important}
+.nza-panel{border-radius:20px 20px 0 0 !important}
+.nza-head{background:#FBF8F3 !important}
+.nza-send{background:#1E1D1B !important;border-radius:12px !important}
+.nza-user{background:#1E1D1B !important}
+.nza-chip{background:#FBF8F3 !important;border-color:#E3D8C6 !important}
+
+.nz-rate-strip{background:#6B4A33 !important;color:#F3E6D0 !important}
+.nz-rate-strip *{color:inherit}
