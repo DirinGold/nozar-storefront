@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.12.2' );
+define( 'NOZAR_CHILD_VERSION', '0.12.3' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -188,6 +188,67 @@ add_action( 'wp_enqueue_scripts', function () {
  * value is read through a filter: add_filter( 'nozar_child_gold_rate_18', fn() => <toman per gram> ) from a
  * Gold Engine accessor. Without it a clearly marked placeholder is printed. Nothing is computed or hardcoded here.
  */
+/**
+ * 0.12.3: read the 18k gram rate from Gold Engine itself, without touching its code and without knowing its internals.
+ * Gold Engine prints «قیمت روز طلا: X تومان / هر گرم طلای ۱۸ عیار» on the product page (woocommerce_single_product_summary,
+ * priority 4). We run the callbacks other plugins registered on that exact hook/priority for an 18k product, capture
+ * what they print and take the number from it. Nothing is computed or stored here except a 60 s cache of what was read.
+ * If the plugin prints nothing (rate unavailable, fail-closed) there is no number and the strip shows its placeholder.
+ */
+function nozar_child_read_gold_rate_18() {
+	$cached = get_transient( 'nz_rate18' );
+	if ( false !== $cached ) {
+		return $cached ? (float) $cached : null;
+	}
+	$value = null;
+	global $wp_filter, $product, $post;
+	$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids', 'meta_key' => '_nozar_karat', 'meta_value' => '18', 'no_found_rows' => true ) );
+	if ( $ids && isset( $wp_filter['woocommerce_single_product_summary'] ) && isset( $wp_filter['woocommerce_single_product_summary']->callbacks[4] ) ) {
+		$saved_product = $product;
+		$saved_post    = $post;
+		$post          = get_post( $ids[0] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		setup_postdata( $post );
+		$product = wc_get_product( $ids[0] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		foreach ( $wp_filter['woocommerce_single_product_summary']->callbacks[4] as $cb ) {
+			$fn = $cb['function'];
+			try {
+				$ref  = is_array( $fn ) ? new ReflectionMethod( $fn[0], $fn[1] ) : new ReflectionFunction( $fn );
+				$file = str_replace( '\\', '/', (string) $ref->getFileName() );
+			} catch ( Throwable $e ) {
+				continue;
+			}
+			if ( false !== strpos( $file, '/plugins/woocommerce/' ) || false !== strpos( $file, '/themes/' ) ) {
+				continue; // only other plugins' callbacks (Gold Engine), never WooCommerce / WoodMart / this theme
+			}
+			ob_start();
+			try {
+				call_user_func( $fn );
+			} catch ( Throwable $e ) {
+				ob_end_clean();
+				continue;
+			}
+			$html = ob_get_clean();
+			$text = strtr( wp_strip_all_tags( $html ), array( '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9', '٬' => ',' ) );
+			if ( false !== strpos( $text, 'قیمت روز طلا' ) && false !== strpos( $text, '18' ) && preg_match( '/(\d[\d,]{5,})\s*تومان/u', $text, $m ) ) {
+				$value = (float) str_replace( ',', '', $m[1] );
+				break;
+			}
+		}
+		$product = $saved_product; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		$post    = $saved_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		if ( $saved_post instanceof WP_Post ) {
+			setup_postdata( $saved_post );
+		} else {
+			wp_reset_postdata();
+		}
+	}
+	set_transient( 'nz_rate18', $value ? $value : 0, $value ? 60 : 30 );
+	return $value;
+}
+add_filter( 'nozar_child_gold_rate_18', function ( $v ) {
+	return null === $v ? nozar_child_read_gold_rate_18() : $v;
+}, 5 );
+
 add_action( 'wp_body_open', function () {
 	if ( ! ( is_front_page() || ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) ) ) {
 		return;

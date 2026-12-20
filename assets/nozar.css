@@ -713,3 +713,58 @@ body.nz-archive .wd-product .product-wrapper, body.nz-archive .wd-product .wd-pr
 body.nz-archive .wd-product .wd-product-card-bg { display: none; }
 body.nz-archive .wd-product .wd-product-thumb, body.nz-archive .wd-product .product-element-top { border-radius: 12px; }
 body.nz-archive .wd-product .product-element-bottom, body.nz-archive .wd-product .product-information { padding: 0 4px; }
+
+/* =====================================================================================
+   0.12.3: login / my-account (woodmart-plus). Brand layer on top of the plugin's own variables.
+   Plugin hardcodes some colours, so selectors are scoped to .pa-page / body.plus-myaccount and use !important.
+   Colour *settings* of the plugin still exist; these rules make the brand palette win either way.
+   ===================================================================================== */
+.pa-page, .pa-page .pa, .pa {
+	--pa-accent: #7A5C30 !important; --pa-c1: #F7F1E8 !important; --pa-c2: #EFE6D8 !important;
+	--pa-text: #1E1D1B !important; --pa-ink: #1E1D1B !important; --pa-muted: #77716A !important; --pa-line: #E3D8C6 !important; --pa-soft: #EFE6D8 !important; --pa-radius: 14px !important;
+	--plus_dashboard_font: "Vazirmatn FD" !important;
+}
+body.plus-myaccount { --main-color: #7A5C30 !important; --primary-color: #7A5C30 !important; --blue-3: #7A5C30 !important; --plus_dashboard_font: "Vazirmatn FD" !important; background-color: var(--nz-ivory); }
+html body.plus-myaccount .pa-page { background: #F7F1E8 !important; color: #1E1D1B !important; font-family: "Vazirmatn FD", Tahoma, sans-serif !important; }
+.pa-page .pa-card-layout, .pa-page .pa-card { background: #FBF8F3 !important; border: 1px solid #E3D8C6 !important; border-radius: 22px !important; box-shadow: none !important; }
+.pa-page .pa-card-layout { width: min(100%, 520px); margin-inline: auto; padding: 8px 8px 20px; min-height: 0; }
+.pa-page .pa.pa--card.pa-in-page .pa-card { background: transparent !important; border: 0 !important; }
+.pa-page .pa-form-side { padding: 16px 20px 8px !important; }
+.pa-page .pa-auth-top { display: flex; justify-content: center; padding: 22px 20px 4px; }
+.pa-page .pa-auth-brand { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pa-page .pa-auth-logo { display: none !important; }
+.pa-page .pa-auth-brand strong { font-size: 0 !important; line-height: 1; }
+.pa-page .pa-auth-brand strong::after { content: "نوزر"; font-size: 30px; font-weight: 800; color: #1E1D1B; letter-spacing: -.01em; }
+.pa-page .pa-title { color: #1E1D1B !important; font-size: 21px !important; font-weight: 700 !important; }
+.pa-page :is(.pa-sub, .pa-lead) { color: #77716A !important; font-size: 13.5px !important; }
+.pa-page .pa-head-icon { background-color: #EFE6D8 !important; color: #7A5C30 !important; }
+.pa-page .pa-field input, .pa-page .pa-input { height: 56px !important; border: 1px solid #E3D8C6 !important; border-radius: 12px !important; background: #FFFFFF !important; color: #1E1D1B !important; font-family: "Vazirmatn FD", Tahoma, sans-serif !important; box-shadow: none !important; }
+.pa-page .pa-field input:focus { border-color: #7A5C30 !important; }
+.pa-page .pa-field > label { color: #77716A !important; font-family: "Vazirmatn FD", Tahoma, sans-serif !important; }
+.pa-page .pa-field .plus-ico { color: #B39260 !important; }
+.pa-page .submit-btn.pa-btn { height: 54px !important; border: 0 !important; border-radius: 12px !important; background: #1E1D1B !important; background-image: none !important; color: #FFFFFF !important; box-shadow: none !important; font-family: "Vazirmatn FD", Tahoma, sans-serif !important; font-size: 15px !important; font-weight: 700 !important; }
+.pa-page .submit-btn.pa-btn:hover { background: #2C2A27 !important; }
+.pa-page .pa-links :is(.pa-chip, .show_password), .pa-page .back_to_start.pa-back { color: #7A5C30 !important; border-radius: 10px !important; background: transparent !important; }
+.pa-page .pa-terms, .pa-page .pa-terms a { color: #77716A !important; font-size: 12px !important; }
+.pa-page .pa-terms .plus-ico { color: #B39260 !important; }
+.pa-page .pa-otp-input { border-color: #E3D8C6 !important; border-radius: 12px !important; background: #fff !important; color: #1E1D1B !important; }
+.pa-page .pa-resend, .pa-page .pa-resend * { color: #77716A !important; }
+.pa-page .pa-alert { border-radius: 12px !important; }
+.pa-page .pa-progress li::before { background: #E3D8C6 !important; }
+
+/* dashboard (logged in) — palette via the plugin's variables + generic Woo account markup */
+body.plus-myaccount { --black-10: #E3D8C6; --gray-200: #4A4640; --gray-204: #77716A; --text-primary: #1E1D1B; --text-secondary: #77716A; }
+body.plus-myaccount .dashboard_container { max-width: 760px; padding-inline: 16px; }
+body.plus-myaccount .dashboard_main { color: #4A4640; }
+body.plus-myaccount .dashboard_main :is(h1, h2, h3, h4) { color: #1E1D1B; }
+body.plus-myaccount .dashboard_main a:not(.button):not(.btn) { color: #7A5C30; }
+body.plus-myaccount .woocommerce-MyAccount-content, body.plus-myaccount .dashboard_main > section, body.plus-myaccount .dashboard_main .woocommerce-Address, body.plus-myaccount .woocommerce-orders-table { background: #FBF8F3; border: 1px solid #E3D8C6; border-radius: 16px; box-shadow: none; }
+body.plus-myaccount .dashboard_main :is(input[type=text], input[type=email], input[type=tel], input[type=password], select, textarea) { min-height: 48px; border: 1px solid #E3D8C6; border-radius: 12px; background: #fff; color: #1E1D1B; font-family: "Vazirmatn FD", Tahoma, sans-serif; box-shadow: none; }
+body.plus-myaccount .dashboard_main :is(button, .button, input[type=submit]):not(.pa-eye) { min-height: 48px; border: 0; border-radius: 12px; background: #1E1D1B; color: #fff; font-family: "Vazirmatn FD", Tahoma, sans-serif; font-weight: 700; box-shadow: none; }
+body.plus-myaccount .dashboard_main table { border-collapse: separate; border-spacing: 0; }
+body.plus-myaccount .dashboard_main th { color: #77716A; font-weight: 600; }
+body.plus-myaccount .dashboard_main :is(td, th) { border-color: #E3D8C6; }
+.pa-page .pa-auth-top, .pa-page .pa-form-side, .pa-page .pa-card-layout > * { background: transparent !important; }
+html body.plus-myaccount .pa-page { display: grid !important; place-items: center; }
+html body.plus-myaccount .pa-page { grid-template-columns: minmax(0, 1fr); }
+.pa-page .pa-card-layout { width: 100% !important; max-width: 520px; }
