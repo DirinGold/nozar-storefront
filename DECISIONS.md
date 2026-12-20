@@ -39,3 +39,9 @@
 - Supersedes the 0.11.0 note: price sort, price filter and discount sort are back, computed from the **live** `get_price()` (Gold Engine) for those requests only; WordPress then gets an ordered `post__in`. Cost grows with the number of products in the current result set (fine for hundreds; add a short transient if the catalogue gets large).
 - Sorts offered: پیش‌فرض، ارزان‌ترین، گران‌ترین، پرفروش‌ترین (WooCommerce total_sales), بیشترین تخفیف (regular vs live price, only when the product is on sale), محبوب‌ترین (WooCommerce average rating).
 - Every list puts in-stock products first.
+
+## 0.13.0: home page redesign (mockup approved by owner)
+- Page «خانه» (id 168) content is replaced with static sections (`design/home-0.13.0.html`): full-width hero, trust row, arched category photos, dark «قیمت شفاف» section, featured products (WooCommerce shortcode), occasions, budget chips (link to the shop price filter `pmin/pmax`, million toman), try-on, gift note. CSS is `.nz-h-*` in `assets/nozar.css`. Old slider shortcode and `.nz-home-*` CSS stay in the theme but are unused.
+- The dark section lists the four price parts without percentages: the real split is computed by Gold Engine on the product page, so no number is invented on the home page.
+- Occasion photos reuse product photos until real ones exist. Header does not overlay the hero (WoodMart header is kept as it is).
+- Gold-rate strip made compact (32px high, 20px icon, same font size).
