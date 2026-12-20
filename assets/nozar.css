@@ -768,3 +768,18 @@ body.plus-myaccount .dashboard_main :is(td, th) { border-color: #E3D8C6; }
 html body.plus-myaccount .pa-page { display: grid !important; place-items: center; }
 html body.plus-myaccount .pa-page { grid-template-columns: minmax(0, 1fr); }
 .pa-page .pa-card-layout { width: 100% !important; max-width: 520px; }
+
+/* 0.12.4 gift add-ons on cart */
+.nz-addons{margin:20px 0 0;padding:16px;background:#FBF8F3;border:1px solid #E3D8C6;border-radius:16px}
+.nz-addons__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.nz-addons__head strong{font-size:16px;color:#1E1D1B}.nz-addons__head span{font-size:12px;color:#77716A}
+.nz-addons__label{margin:12px 0 8px;font-size:13px;color:#77716A}
+.nz-addons__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.nz-addon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;background:#fff;border:1px solid #E3D8C6 !important;border-radius:14px !important;cursor:pointer;text-align:center;font-family:inherit}
+.nz-addon img,.nz-addon__ph{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#F3EDE2}
+.nz-addon b{font-size:13px;font-weight:600;color:#1E1D1B}.nz-addon em{font-style:normal;font-size:12px;color:#7A5C30}
+.nz-addon u{text-decoration:none;font-size:12px;color:#fff;background:#1E1D1B;border-radius:999px;padding:3px 12px;margin-top:2px}
+.nz-addon.is-on{border-color:#7A5C30 !important;box-shadow:0 0 0 1px #7A5C30}.nz-addon.is-on u{background:#7A5C30}
+.nz-addons__card{display:flex;align-items:center;gap:8px;font-size:14px}.nz-addons__card em{font-style:normal;color:#7A5C30}
+.nz-addons__note textarea{width:100%;margin-top:8px;padding:10px;border:1px solid #E3D8C6;border-radius:12px !important;background:#fff;font-family:inherit;font-size:14px}
+.nz-addons__note small{color:#77716A;font-size:12px}
