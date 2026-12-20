@@ -707,3 +707,9 @@ body.nz-archive .wd-page-title .nz-title-row .entry-title { flex: 1 1 auto; widt
 .nz-sortchip.is-on::before { content: "✓"; font-size: 13px; }
 .nz-sortbar .nz-arch-count { flex: none; margin: 0; font-size: 13px; color: var(--nz-muted); white-space: nowrap; }
 @media (min-width: 782px) { .nz-subcats { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } }
+
+/* ---- 0.12.2: each product sits in its own framed card ---- */
+body.nz-archive .wd-product .product-wrapper, body.nz-archive .wd-product .wd-product-wrapper { height: 100%; padding: 8px 8px 10px; background: var(--nz-surface) !important; border: 1px solid var(--nz-border); border-radius: 16px; overflow: hidden; box-shadow: none; }
+body.nz-archive .wd-product .wd-product-card-bg { display: none; }
+body.nz-archive .wd-product .wd-product-thumb, body.nz-archive .wd-product .product-element-top { border-radius: 12px; }
+body.nz-archive .wd-product .product-element-bottom, body.nz-archive .wd-product .product-information { padding: 0 4px; }
