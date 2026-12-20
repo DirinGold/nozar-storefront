@@ -545,3 +545,7 @@ body.single-product .nz-buy-row > .wd-wishlist-btn.wd-wishlist-btn.wd-wishlist-b
 body.single-product .nz-buy-row > .wd-wishlist-btn > a { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; padding: 0; border: 1px solid var(--pp-line); border-radius: 12px; background: var(--pp-card); }
 body.single-product .nz-buy-row > .wd-wishlist-btn .wd-action-text { display: none; }
 body.single-product .nz-buy-row > .wd-wishlist-btn .wd-action-icon { font-size: 22px; color: var(--pp-gold-text); }
+
+/* ---- 0.10.2: category chip in spec row, meta block removed ---- */
+body.single-product .summary-inner > .product_meta { display: none !important; }
+body.single-product .nz-spec .nz-spec__cat a { color: var(--pp-gold-text); text-decoration: none; }

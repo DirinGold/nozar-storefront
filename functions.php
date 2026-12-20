@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.10.1' );
+define( 'NOZAR_CHILD_VERSION', '0.10.2' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -107,7 +107,22 @@ add_action( 'woocommerce_single_product_summary', function () {
 	$parts = nozar_child_spec_parts( get_post_meta( $product->get_id(), '_nozar_karat', true ), get_post_meta( $product->get_id(), '_nozar_weight', true ), $product->get_sku() );
 	if ( $parts ) {
 		// One span per fact; the separator is CSS, so bidi can not reorder digits around a "·".
-		echo '<p class="nz-spec"><span>' . implode( '</span><span>', array_map( 'esc_html', $parts ) ) . '</span></p>';
+		$html = '<span>' . implode( '</span><span>', array_map( 'esc_html', $parts ) ) . '</span>';
+		// Category moves here (linked) so the separate «دسته» meta block can go.
+		$terms = get_the_terms( $product->get_id(), 'product_cat' );
+		if ( $terms && ! is_wp_error( $terms ) ) {
+			$links = array();
+			foreach ( $terms as $t ) {
+				$l = get_term_link( $t );
+				if ( ! is_wp_error( $l ) ) {
+					$links[] = '<a href="' . esc_url( $l ) . '">' . esc_html( $t->name ) . '</a>';
+				}
+			}
+			if ( $links ) {
+				$html .= '<span class="nz-spec__cat">دسته: ' . implode( '، ', $links ) . '</span>';
+			}
+		}
+		echo '<p class="nz-spec">' . $html . '</p>';
 	}
 }, 6 );
 
