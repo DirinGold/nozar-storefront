@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.10.5' );
+define( 'NOZAR_CHILD_VERSION', '0.11.0' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -249,3 +249,6 @@ add_action( 'woocommerce_single_product_summary', function () {
 		echo '<span hidden class="nz-pcts" data-making="' . esc_attr( is_numeric( $m ) ? rtrim( rtrim( number_format( (float) $m, 2, '.', '' ), '0' ), '.' ) : '' ) . '" data-profit="' . esc_attr( is_numeric( $p ) ? rtrim( rtrim( number_format( (float) $p, 2, '.', '' ), '0' ), '.' ) : '' ) . '"></span>';
 	}
 }, 24 );
+
+/** Shop and category pages (0.11.0). */
+require_once get_stylesheet_directory() . '/inc/shop.php';

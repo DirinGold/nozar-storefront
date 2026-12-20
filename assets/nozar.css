@@ -568,3 +568,126 @@ body.single-product .nz-spec .nz-spec__cat a { color: var(--pp-gold-text); text-
 	body.single-product .wd-gallery-thumb .wd-carousel-item.wd-thumb-active img { outline: 2px solid var(--pp-gold); outline-offset: -2px; }
 }
 body.single-product:not(:has(.wd-gallery-thumb .wd-carousel-item:nth-child(2))) .wd-gallery-thumb { display: none !important; }
+
+/* =====================================================================================
+   0.11.0: shop and category pages (body.nz-archive). Tokens as everywhere else.
+   ===================================================================================== */
+/* -- minimal header: the single H1 stays (WoodMart's), banner/background/category nav go -- */
+body.nz-archive .wd-page-title { background: none !important; min-height: 0; padding: 16px 0 0; text-align: start; border: 0; }
+body.nz-archive .wd-page-title-bg, body.nz-archive .wd-btn-show-cat, body.nz-archive .wd-nav-product-cat, body.nz-archive .wd-back-btn { display: none !important; }
+body.nz-archive .wd-page-title .container { padding-inline: 16px; }
+body.nz-archive .wd-page-title .wd-title-wrapp { margin: 0; justify-content: flex-start; }
+body.nz-archive .wd-page-title .entry-title { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 700; color: var(--nz-ink); text-align: start !important; }
+body.nz-archive .wd-page-title .container, body.nz-archive .wd-page-title .wd-title-wrapp { text-align: start !important; justify-content: flex-start !important; }
+body.nz-archive .wd-page-title .wd-breadcrumbs { margin: 0 0 6px; }
+body.nz-archive .wd-content-layout { padding-block: 0 24px; }
+body.nz-archive .wd-content-area { width: 100%; }
+body.nz-archive .wd-sidebar, body.nz-archive .sidebar-container, body.nz-archive .wd-show-sidebar-btn { display: none !important; }
+/* toolbar of WoodMart: only the breadcrumb stays */
+body.nz-archive .shop-loop-head { margin: 0; padding: 0; }
+body.nz-archive .shop-loop-head .wd-shop-tools { margin: 0; padding: 0; }
+body.nz-archive .shop-loop-head .wd-shop-tools + .wd-shop-tools,
+body.nz-archive .woocommerce-result-count,
+body.nz-archive .wd-products-per-page,
+body.nz-archive .wd-products-shop-view,
+body.nz-archive .woocommerce-ordering { display: none !important; }
+body.nz-archive .wd-breadcrumbs, body.nz-archive .rank-math-breadcrumb { font-size: 12.5px; line-height: 1.6; color: var(--nz-muted); margin: 0 0 4px; }
+body.nz-archive .wd-breadcrumbs a, body.nz-archive .rank-math-breadcrumb a { color: var(--nz-muted); }
+body.nz-archive .wd-breadcrumbs .wd-last { color: var(--nz-ink-2); }
+.nz-arch-head { margin: 0 0 12px; }
+.nz-arch-count { margin: 0; font-size: 13px; color: var(--nz-muted); }
+
+/* -- subcategory tiles -- */
+.nz-subcats { list-style: none; margin: 8px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nz-subcats li { margin: 0; }
+.nz-subcat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 84px; padding: 14px 10px; background: var(--nz-surface-2); border-radius: 14px; color: var(--nz-ink); text-align: center; text-decoration: none; }
+.nz-subcat.has-img { justify-content: flex-start; padding: 10px 10px 14px; }
+.nz-subcat__img { display: block; width: 100%; aspect-ratio: 1 / 1; }
+.nz-subcat__img img { width: 100%; height: 100%; object-fit: contain; padding: 8%; display: block; }
+.nz-subcat__name { font-size: 14px; font-weight: 600; line-height: 1.6; }
+.nz-arch-sub { margin: 4px 0 10px; font-size: 16px; font-weight: 700; color: var(--nz-ink); }
+
+/* -- sticky tools bar -- */
+.nz-tools { position: sticky; top: var(--nz-hh, 62px); z-index: 30; display: flex; gap: 8px; margin: 0 -16px 12px; padding: 8px 16px; background: var(--nz-ivory); border-bottom: 1px solid var(--nz-border); }
+.nz-tools__btn { appearance: none; flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--nz-border) !important; border-radius: 12px; background: var(--nz-surface) !important; text-transform: none; color: var(--nz-ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: none; }
+.nz-tools__n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--nz-gold-text); color: #fff; font-size: 11px; font-weight: 700; }
+.nz-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.nz-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--nz-border); border-radius: 999px; background: var(--nz-surface); color: var(--nz-ink-2); font-size: 13px; text-decoration: none; }
+.nz-chip--clear { border-color: transparent; background: none; color: var(--nz-gold-text); font-weight: 600; }
+
+/* -- bottom sheets -- */
+html.nz-lock { overflow: hidden; }
+.nz-sheet { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: flex-end; background: rgba(30, 29, 27, 0); transition: background .2s; }
+.nz-sheet[hidden] { display: none; }
+.nz-sheet.is-open { background: rgba(30, 29, 27, .45); }
+.nz-sheet__panel { width: 100%; max-height: 85vh; overflow: auto; padding: 8px 16px calc(20px + env(safe-area-inset-bottom)); background: var(--nz-surface); border-radius: 20px 20px 0 0; transform: translateY(100%); transition: transform .2s ease-out; }
+.nz-sheet.is-open .nz-sheet__panel { transform: none; }
+.nz-sheet__head { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 12px; }
+.nz-sheet__head h2 { margin: 0; font-size: 17px; font-weight: 700; color: var(--nz-ink); }
+.nz-sheet__x { appearance: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--nz-surface-2); color: var(--nz-ink); font-size: 22px; line-height: 1; cursor: pointer; box-shadow: none; }
+.nz-sort { list-style: none; margin: 0; padding: 0; }
+.nz-sort li { margin: 0; border-top: 1px solid var(--nz-border); }
+.nz-sort a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; color: var(--nz-ink); font-size: 15px; text-decoration: none; }
+.nz-sort a.is-on { font-weight: 700; color: var(--nz-gold-text); }
+.nz-sort a.is-on::after { content: "✓"; }
+.nz-filter fieldset { margin: 0 0 18px; padding: 0; border: 0; }
+.nz-filter legend { padding: 0; margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--nz-ink); }
+.nz-filter__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nz-filter__row label { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; border: 1px solid var(--nz-border); border-radius: 12px; background: #fff; }
+.nz-filter__row label span { color: var(--nz-muted); font-size: 13px; }
+.nz-filter__row input { flex: 1; min-width: 0; height: 44px; border: 0; background: none; box-shadow: none; font-size: 16px; color: var(--nz-ink); text-align: start; padding: 0; }
+.nz-filter__opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.nz-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.nz-opt span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--nz-border); border-radius: 12px; background: #fff; font-size: 14px; color: var(--nz-ink); }
+.nz-opt input:checked + span { border-color: var(--nz-gold-text); background: var(--nz-surface-2); font-weight: 700; }
+.nz-filter__actions { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 8px; }
+.nz-btn-ink, .nz-btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.nz-btn-ink { border: 0; background: var(--nz-ink) !important; color: #fff !important; }
+.nz-btn-line { border: 1px solid var(--nz-border); background: transparent; color: var(--nz-ink); }
+
+/* -- product cards (same as home): cream square image, 2-line name, price, عیار · وزن -- */
+body.nz-archive .wd-products { --wd-col-gap: 10px; }
+body.nz-archive .wd-product .wd-product-thumb, body.nz-archive .wd-product .product-element-top { background: var(--nz-surface-2); border-radius: 14px; overflow: hidden; }
+body.nz-archive .wd-product .wd-product-img-link img, body.nz-archive .wd-product .product-image-link img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: var(--nz-surface-2); }
+body.nz-archive .wd-product .wd-product-img-hover { display: none; }
+body.nz-archive .wd-product .wd-product-cats,
+body.nz-archive .wd-product .wrapp-swatches,
+body.nz-archive .wd-product .wd-compare-btn,
+body.nz-archive .wd-product .wd-wishlist-btn,
+body.nz-archive .wd-product .wd-quick-view-btn,
+body.nz-archive .wd-product .wrap-quickview-button,
+body.nz-archive .wd-product .wd-add-btn,
+body.nz-archive .wd-product .wd-bottom-actions,
+body.nz-archive .wd-product .wd-buttons { display: none !important; }
+body.nz-archive .wd-product .wd-entities-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 8px 0 4px; font-size: 14px; line-height: 1.7; font-weight: 600; color: var(--nz-ink); }
+
+/* -- load more, hidden-but-crawlable pagination -- */
+.nz-pag-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nz-loadmore { appearance: none; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 320px; min-height: 50px; margin: 20px auto 0; border: 1px solid var(--nz-border); border-radius: 12px; background: var(--nz-surface); color: var(--nz-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: none; }
+.nz-loadmore:disabled { opacity: .6; }
+
+/* -- empty state -- */
+.nz-empty { margin: 24px 0; padding: 32px 20px; text-align: center; background: var(--nz-surface); border: 1px solid var(--nz-border); border-radius: 16px; }
+.nz-empty__t { margin: 0 0 16px; font-size: 15px; color: var(--nz-ink-2); }
+
+/* -- long description below the grid -- */
+.nz-cat-desc { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--nz-border); font-size: 14px; line-height: 2; color: var(--nz-ink-2); }
+.nz-cat-desc h2, .nz-cat-desc h3 { font-size: 16px; color: var(--nz-ink); margin: 12px 0 6px; }
+.nz-cat-desc.is-clamped:not(.is-open) .nz-cat-desc__body { max-height: 6em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.nz-cat-desc .nz-more-btn { appearance: none; min-height: 40px; padding: 0; background: none !important; border: 0; box-shadow: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--nz-gold-text) !important; cursor: pointer; }
+/* WoodMart squares every button/input: restore radii inside the new blocks */
+body.nz-archive .wd-page-title .wd-title-wrapp { display: block !important; width: 100%; }
+body.nz-archive .wd-page-title .entry-title { display: block; width: 100%; }
+body.nz-archive .wd-page-title .wd-breadcrumbs, body.nz-archive .wd-page-title .woocommerce-breadcrumb { display: flex; flex-wrap: wrap; justify-content: flex-start !important; text-align: start !important; width: 100%; }
+.nz-tools__btn, .nz-btn-ink, .nz-btn-line, .nz-loadmore { border-radius: 12px !important; }
+.nz-sheet__x { border-radius: 50% !important; }
+.nz-chip { border-radius: 999px !important; }
+.nz-filter__row input[type=number] { border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+.nz-filter__row label, .nz-opt span { border-radius: 12px !important; }
+.nz-btn-ink { text-transform: none; }
+/* empty archive: WoodMart's mustard notice and extra search box give way to our message */
+body.nz-archive .wd-content-area .woocommerce-info,
+body.nz-archive .wd-content-area .woocommerce-no-products-found,
+body.nz-archive .wd-content-area > .searchform,
+body.nz-archive .wd-content-area > form.woocommerce-product-search,
+body.nz-archive .wd-content-area .wd-search-form { display: none !important; }

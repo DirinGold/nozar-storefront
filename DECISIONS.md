@@ -25,3 +25,12 @@
 - Colour layering (sitewide, via WoodMart variables): page `#F7F1E8`, alternating sections `#EFE6D8`, cards/header `#FBF8F3`, borders `#E3D8C6`, ink `#1E1D1B`. Pure `#FFFFFF` only on form fields and the add-to-cart button text. Gold text `#7A5C30`; `#B39260` is decorative only.
 - Gold-rate strip reads the rate through the filter `nozar_child_gold_rate_18`; the theme never computes or hardcodes a rate. Until Gold Engine exposes an accessor, a marked placeholder is shown.
 - Built zips are no longer committed (`dist/*.zip` ignored); deploy is via Hostinger Git.
+
+## Decisions added in 0.11.0 (shop and category pages)
+- **Price sort and price filter are not offered.** Tested on all 6 products: `?orderby=price` returned 29.6M, 53.6M, 7.4M, 328.9M, 32.5M, 131.5M (should ascend). Gold Engine prices are computed live; WooCommerce sorts on stored lookup prices. Direct `orderby=price|price-desc|rating` URLs fall back to the default order. Revisit if Gold Engine ever writes a stored price.
+- Filters are server-side in the child theme (`inc/shop.php`): weight range on WooCommerce `_weight`, عیار on Gold Engine `_nozar_karat` (shown only when more than one value exists). Read-only; no Gold Engine code touched.
+- «قابل پرو» filter/badge NOT built: `_nozar_tryon_approved` is "no" on every product, including 96 and 103 where the Try-On button does render, so that meta does not decide it. Needs the plugin's real rule.
+- «کم‌اجرت» filter NOT built: no definition (threshold) exists; `_nozar_making_percent` is queryable once the owner names a threshold, or the top-level category «طلا کم اجرت» can be used.
+- Load-more is a small script in the child theme (`assets/nozar-shop.js`): WoodMart's built-in load-more is a Theme Settings option that cannot be set or previewed from here. Real `/page/N/` links stay in the HTML (visually hidden) for crawlers.
+- Archives get a canonical to the clean category/shop URL (Rank Math emitted none on archives); our tag is added only if no canonical is already in `<head>`.
+- Category description (term description) is shown below the grid, collapsed; `<h1>` inside it is demoted to `<h2>`.
