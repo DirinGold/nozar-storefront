@@ -34,3 +34,8 @@
 - Load-more is a small script in the child theme (`assets/nozar-shop.js`): WoodMart's built-in load-more is a Theme Settings option that cannot be set or previewed from here. Real `/page/N/` links stay in the HTML (visually hidden) for crawlers.
 - Archives get a canonical to the clean category/shop URL (Rank Math emitted none on archives); our tag is added only if no canonical is already in `<head>`.
 - Category description (term description) is shown below the grid, collapsed; `<h1>` inside it is demoted to `<h2>`.
+
+## Decisions added in 0.12.0 (owner asked for price filter and the sorts back)
+- Supersedes the 0.11.0 note: price sort, price filter and discount sort are back, computed from the **live** `get_price()` (Gold Engine) for those requests only; WordPress then gets an ordered `post__in`. Cost grows with the number of products in the current result set (fine for hundreds; add a short transient if the catalogue gets large).
+- Sorts offered: پیش‌فرض، ارزان‌ترین، گران‌ترین، پرفروش‌ترین (WooCommerce total_sales), بیشترین تخفیف (regular vs live price, only when the product is on sale), محبوب‌ترین (WooCommerce average rating).
+- Every list puts in-stock products first.

@@ -38,12 +38,17 @@ function nozar_child_archive_children() {
 
 /** Active filter values, sanitised. */
 function nozar_child_active_filters() {
-	$f = array( 'wmin' => '', 'wmax' => '', 'karat' => array() );
+	$f = array( 'wmin' => '', 'wmax' => '', 'pmin' => '', 'pmax' => '', 'karat' => array() );
 	if ( isset( $_GET['nz_wmin'] ) && is_numeric( wp_unslash( $_GET['nz_wmin'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		$f['wmin'] = (float) wp_unslash( $_GET['nz_wmin'] ); // phpcs:ignore WordPress.Security.NonceVerification
 	}
 	if ( isset( $_GET['nz_wmax'] ) && is_numeric( wp_unslash( $_GET['nz_wmax'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		$f['wmax'] = (float) wp_unslash( $_GET['nz_wmax'] ); // phpcs:ignore WordPress.Security.NonceVerification
+	}
+	foreach ( array( 'pmin', 'pmax' ) as $k ) { // price in million toman
+		if ( isset( $_GET[ 'nz_' . $k ] ) && is_numeric( wp_unslash( $_GET[ 'nz_' . $k ] ) ) && (float) wp_unslash( $_GET[ 'nz_' . $k ] ) >= 0 ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$f[ $k ] = (float) wp_unslash( $_GET[ 'nz_' . $k ] ); // phpcs:ignore WordPress.Security.NonceVerification
+		}
 	}
 	if ( ! empty( $_GET['nz_karat'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		$f['karat'] = array_values( array_filter( array_map( 'absint', (array) wp_unslash( $_GET['nz_karat'] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
@@ -81,19 +86,102 @@ add_action( 'pre_get_posts', function ( $q ) {
 	}
 } );
 
-/* Price sort is wrong while prices are live: fall back to the default order if someone types the URL. */
+/** Allowed sort keys (default = in-stock first, then the shop's own order). */
+function nozar_child_sorts() {
+	return array(
+		'menu_order' => 'پیش‌فرض',
+		'price'      => 'ارزان‌ترین',
+		'price-desc' => 'گران‌ترین',
+		'popularity' => 'پرفروش‌ترین',
+		'discount'   => 'بیشترین تخفیف',
+		'rating'     => 'محبوب‌ترین',
+	);
+}
+function nozar_child_orderby() {
+	$ob = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	return array_key_exists( $ob, nozar_child_sorts() ) ? $ob : 'menu_order';
+}
+function nozar_child_is_main_archive_query( $q ) {
+	return ! is_admin() && $q->is_main_query() && ( $q->is_post_type_archive( 'product' ) || $q->is_tax( array( 'product_cat', 'product_tag' ) ) );
+}
+
+/*
+ * Price sort / price filter / discount sort: Gold Engine computes prices live, WooCommerce's stored lookup prices disagree
+ * (tested: wrong order). So for these requests only, read the live price of every product in the result set, filter/sort
+ * here and hand WordPress an ordered post__in list. Other requests are untouched.
+ */
 add_filter( 'woocommerce_get_catalog_ordering_args', function ( $args ) {
-	$ob = isset( $_GET['orderby'] ) ? sanitize_text_field( wp_unslash( $_GET['orderby'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	if ( in_array( $ob, array( 'price', 'price-desc', 'rating' ), true ) ) {
-		// WooCommerce has already hooked its lookup-table price/rating ordering; take it off again.
+	if ( in_array( nozar_child_orderby(), array( 'price', 'price-desc' ), true ) ) {
 		$wcq = WC()->query;
 		remove_filter( 'posts_clauses', array( $wcq, 'order_by_price_asc_post_clauses' ) );
 		remove_filter( 'posts_clauses', array( $wcq, 'order_by_price_desc_post_clauses' ) );
-		remove_filter( 'posts_clauses', array( $wcq, 'order_by_rating_post_clauses' ) );
-		return array( 'orderby' => array( 'menu_order' => 'ASC', 'title' => 'ASC' ), 'order' => 'ASC', 'meta_key' => '' );
 	}
 	return $args;
 }, 20 );
+
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( ! nozar_child_is_main_archive_query( $q ) ) {
+		return;
+	}
+	$f  = nozar_child_active_filters();
+	$ob = nozar_child_orderby();
+	if ( ! in_array( $ob, array( 'price', 'price-desc', 'discount' ), true ) && '' === $f['pmin'] && '' === $f['pmax'] ) {
+		return;
+	}
+	$args                  = $q->query_vars;
+	$args['fields']        = 'ids';
+	$args['nopaging']      = true;
+	$args['posts_per_page'] = -1;
+	$args['paged']         = 1;
+	$args['no_found_rows'] = true;
+	$ids  = ( new WP_Query( $args ) )->posts;
+	$rows = array();
+	foreach ( $ids as $i => $id ) {
+		$p = wc_get_product( $id );
+		if ( ! $p ) {
+			continue;
+		}
+		$price = (float) $p->get_price();
+		if ( '' !== $f['pmin'] && $price < $f['pmin'] * 1000000 ) {
+			continue;
+		}
+		if ( '' !== $f['pmax'] && $price > $f['pmax'] * 1000000 ) {
+			continue;
+		}
+		$reg  = (float) $p->get_regular_price();
+		$disc = ( $p->is_on_sale() && $reg > 0 ) ? ( $reg - $price ) / $reg : 0;
+		$rows[] = array( 'id' => (int) $id, 'i' => $i, 'p' => $price, 'd' => $disc, 'o' => $p->is_in_stock() ? 0 : 1 );
+	}
+	usort( $rows, function ( $a, $b ) use ( $ob ) {
+		if ( $a['o'] !== $b['o'] ) {
+			return $a['o'] <=> $b['o'];
+		}
+		if ( 'price' === $ob && $a['p'] !== $b['p'] ) {
+			return $a['p'] <=> $b['p'];
+		}
+		if ( 'price-desc' === $ob && $a['p'] !== $b['p'] ) {
+			return $b['p'] <=> $a['p'];
+		}
+		if ( 'discount' === $ob && $a['d'] !== $b['d'] ) {
+			return $b['d'] <=> $a['d'];
+		}
+		return $a['i'] <=> $b['i'];
+	} );
+	$q->set( 'post__in', $rows ? wp_list_pluck( $rows, 'id' ) : array( 0 ) );
+	$q->set( 'orderby', 'post__in' );
+	$q->set( 'meta_key', '' );
+}, 30 );
+
+/* In-stock products first in every list that WordPress sorts itself (the live-price path sorts stock itself). */
+add_filter( 'posts_clauses', function ( $c, $q ) {
+	if ( ! nozar_child_is_main_archive_query( $q ) || 'post__in' === $q->get( 'orderby' ) ) {
+		return $c;
+	}
+	global $wpdb;
+	$c['join']   .= " LEFT JOIN {$wpdb->postmeta} nzss ON ({$wpdb->posts}.ID = nzss.post_id AND nzss.meta_key = '_stock_status')";
+	$c['orderby'] = "(nzss.meta_value = 'outofstock') ASC" . ( trim( (string) $c['orderby'] ) ? ', ' . $c['orderby'] : '' );
+	return $c;
+}, 30, 2 );
 
 /* ---- Body classes ---- */
 add_filter( 'body_class', function ( $c ) {
@@ -125,8 +213,7 @@ add_action( 'woocommerce_archive_description', function () {
 	$term  = nozar_child_archive_term();
 	$kids  = nozar_child_archive_children();
 	$f     = nozar_child_active_filters();
-	$ob    = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	$ob    = in_array( $ob, array( 'date', 'popularity' ), true ) ? $ob : 'menu_order';
+	$ob    = nozar_child_orderby();
 	$base  = nozar_child_archive_url();
 
 	echo '<div class="nz-arch-head"><p class="nz-arch-count">' . esc_html( nozar_child_fa_digits( $total ) ) . ' محصول</p></div>';
@@ -154,7 +241,7 @@ add_action( 'woocommerce_archive_description', function () {
 	$chips = array();
 	$mk    = function ( $drop ) use ( $base, $ob ) {
 		$args = array();
-		foreach ( array( 'nz_wmin', 'nz_wmax' ) as $k ) {
+		foreach ( array( 'nz_wmin', 'nz_wmax', 'nz_pmin', 'nz_pmax' ) as $k ) {
 			if ( $k !== $drop && isset( $_GET[ $k ] ) && '' !== $_GET[ $k ] ) { // phpcs:ignore WordPress.Security.NonceVerification
 				$args[ $k ] = sanitize_text_field( wp_unslash( $_GET[ $k ] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 			}
@@ -167,6 +254,12 @@ add_action( 'woocommerce_archive_description', function () {
 		}
 		return add_query_arg( $args, $base );
 	};
+	if ( '' !== $f['pmin'] ) {
+		$chips[] = array( 'از ' . nozar_child_fa_digits( $f['pmin'] ) . ' میلیون تومان', $mk( 'nz_pmin' ) );
+	}
+	if ( '' !== $f['pmax'] ) {
+		$chips[] = array( 'تا ' . nozar_child_fa_digits( $f['pmax'] ) . ' میلیون تومان', $mk( 'nz_pmax' ) );
+	}
 	if ( '' !== $f['wmin'] ) {
 		$chips[] = array( 'از ' . nozar_child_fa_digits( $f['wmin'] ) . ' گرم', $mk( 'nz_wmin' ) );
 	}
@@ -177,7 +270,7 @@ add_action( 'woocommerce_archive_description', function () {
 		$chips[] = array( nozar_child_fa_digits( implode( '، ', $f['karat'] ) ) . ' عیار', $mk( 'nz_karat' ) );
 	}
 
-	$sorts  = array( 'menu_order' => 'پیش‌فرض', 'date' => 'جدیدترین', 'popularity' => 'محبوب‌ترین' );
+	$sorts  = nozar_child_sorts();
 	$karats = nozar_child_karat_values();
 	$n_act  = count( $chips );
 
@@ -196,7 +289,7 @@ add_action( 'woocommerce_archive_description', function () {
 	echo '<div class="nz-sheet" id="nz-sheet-sort" role="dialog" aria-modal="true" aria-labelledby="nz-sheet-sort-t" hidden><div class="nz-sheet__panel"><div class="nz-sheet__head"><h2 id="nz-sheet-sort-t">مرتب‌سازی</h2><button type="button" class="nz-sheet__x" data-nz-close aria-label="بستن">×</button></div><ul class="nz-sort">';
 	foreach ( $sorts as $key => $label ) {
 		$args = array();
-		foreach ( array( 'nz_wmin', 'nz_wmax' ) as $k ) {
+		foreach ( array( 'nz_wmin', 'nz_wmax', 'nz_pmin', 'nz_pmax' ) as $k ) {
 			if ( isset( $_GET[ $k ] ) && '' !== $_GET[ $k ] ) { // phpcs:ignore WordPress.Security.NonceVerification
 				$args[ $k ] = sanitize_text_field( wp_unslash( $_GET[ $k ] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 			}
@@ -216,6 +309,7 @@ add_action( 'woocommerce_archive_description', function () {
 	if ( 'menu_order' !== $ob ) {
 		echo '<input type="hidden" name="orderby" value="' . esc_attr( $ob ) . '">';
 	}
+	echo '<fieldset><legend>قیمت (میلیون تومان)</legend><div class="nz-filter__row"><label><span>از</span><input type="number" name="nz_pmin" inputmode="decimal" step="0.1" min="0" value="' . esc_attr( '' !== $f['pmin'] ? $f['pmin'] : '' ) . '"></label><label><span>تا</span><input type="number" name="nz_pmax" inputmode="decimal" step="0.1" min="0" value="' . esc_attr( '' !== $f['pmax'] ? $f['pmax'] : '' ) . '"></label></div></fieldset>';
 	echo '<fieldset><legend>وزن (گرم)</legend><div class="nz-filter__row"><label><span>از</span><input type="number" name="nz_wmin" inputmode="decimal" step="0.01" min="0" value="' . esc_attr( '' !== $f['wmin'] ? $f['wmin'] : '' ) . '"></label><label><span>تا</span><input type="number" name="nz_wmax" inputmode="decimal" step="0.01" min="0" value="' . esc_attr( '' !== $f['wmax'] ? $f['wmax'] : '' ) . '"></label></div></fieldset>';
 	if ( count( $karats ) > 1 ) {
 		echo '<fieldset><legend>عیار</legend><div class="nz-filter__opts">';
@@ -233,7 +327,7 @@ add_action( 'woocommerce_no_products_found', function () {
 		return;
 	}
 	$f        = nozar_child_active_filters();
-	$filtered = ( '' !== $f['wmin'] || '' !== $f['wmax'] || $f['karat'] );
+	$filtered = ( '' !== $f['wmin'] || '' !== $f['wmax'] || '' !== $f['pmin'] || '' !== $f['pmax'] || $f['karat'] );
 	echo '<div class="nz-empty"><p class="nz-empty__t">' . ( $filtered ? 'محصولی با این فیلترها پیدا نشد.' : 'هنوز محصولی در این دسته نیست.' ) . '</p>';
 	if ( $filtered ) {
 		echo '<a class="nz-btn-ink" href="' . esc_url( nozar_child_archive_url() ) . '">حذف فیلترها</a>';
