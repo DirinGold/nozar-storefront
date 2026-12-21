@@ -262,7 +262,8 @@ add_action( 'woocommerce_single_product_summary', function () {
 }, 7 );
 
 add_action( 'woocommerce_before_add_to_cart_button', function () {
-	if ( ! nozar_child_is_kids_product() || ! function_exists( 'nozar_child_addons' ) ) {
+	static $printed = false;
+	if ( $printed || ! nozar_child_is_kids_product() || ! function_exists( 'nozar_child_addons' ) ) {
 		return;
 	}
 	$boxes = array_values( array_filter( nozar_child_addons(), function ( $a ) { return 'box' === $a['type']; } ) );
@@ -270,6 +271,7 @@ add_action( 'woocommerce_before_add_to_cart_button', function () {
 	if ( ! $boxes && ! $card ) {
 		return;
 	}
+	$printed = true;
 	echo '<fieldset class="nz-kd-gift"><legend>هدیه می‌دهید؟</legend>';
 	if ( $boxes ) {
 		echo '<label class="nz-kd-gopt"><input type="radio" name="nz_gift_box" value="0" checked><span>بدون جعبه</span></label>';
