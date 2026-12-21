@@ -1074,3 +1074,4 @@ body .nozar-to a.nozar-to__dl{color:#7A5C30;font-weight:600}
 .nz-kd-cats{grid-template-columns:repeat(3,1fr)}.nz-kd-cat--baby{grid-column:auto;flex-direction:column;align-items:stretch;justify-content:space-between;min-height:124px}
 .nz-kd-occs{grid-template-columns:repeat(6,1fr)}.nz-kd-trust{max-width:640px}
 }
+.nz-kd-cats+.nz-kd-box{margin-top:14px}
