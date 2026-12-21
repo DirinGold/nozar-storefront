@@ -1075,3 +1075,10 @@ body .nozar-to a.nozar-to__dl{color:#7A5C30;font-weight:600}
 .nz-kd-occs{grid-template-columns:repeat(6,1fr)}.nz-kd-trust{max-width:640px}
 }
 .nz-kd-cats+.nz-kd-box{margin-top:14px}
+
+/* 0.15.2 kids: sub-category tiles become one scrolling row of chips */
+.nz-kids:not(.nz-kids--root) .nz-subcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:0 0 2px}
+.nz-kids:not(.nz-kids--root) .nz-subcats::-webkit-scrollbar{display:none}
+.nz-kids:not(.nz-kids--root) .nz-subcats li{flex:none}
+.nz-kids:not(.nz-kids--root) .nz-subcat{flex-direction:row;min-height:40px;padding:0 15px;border:1px solid var(--nz-border);border-radius:999px;background:#fff;font-size:12.5px;white-space:nowrap}
+.nz-kids:not(.nz-kids--root) .nz-subcat__img{display:none}
