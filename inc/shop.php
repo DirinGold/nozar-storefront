@@ -84,7 +84,30 @@ add_action( 'pre_get_posts', function ( $q ) {
 	if ( $meta ) {
 		$q->set( 'meta_query', $meta );
 	}
+	// Taxonomy filters (age, occasion: inc/kids.php).
+	$tax = array();
+	foreach ( nozar_child_tax_filters() as $param => $tx ) {
+		$v = nozar_child_tax_filter_value( $param );
+		if ( $v && taxonomy_exists( $tx ) ) {
+			$tax[] = array( 'taxonomy' => $tx, 'field' => 'slug', 'terms' => array( $v ) );
+		}
+	}
+	if ( $tax ) {
+		$q->set( 'tax_query', array_merge( (array) $q->get( 'tax_query' ), $tax ) );
+	}
 } );
+
+/** URL parameter => taxonomy, for single-choice taxonomy filters. */
+function nozar_child_tax_filters() {
+	return apply_filters( 'nozar_child_tax_filters', array() );
+}
+function nozar_child_tax_filter_value( $param ) {
+	return isset( $_GET[ $param ] ) ? sanitize_title( wp_unslash( $_GET[ $param ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+}
+/** Scalar URL parameters kept when sorting or removing one filter. */
+function nozar_child_keep_keys() {
+	return array_merge( array( 'nz_wmin', 'nz_wmax', 'nz_pmin', 'nz_pmax' ), array_keys( nozar_child_tax_filters() ) );
+}
 
 /** Allowed sort keys (default = in-stock first, then the shop's own order). */
 function nozar_child_sorts() {
@@ -239,7 +262,7 @@ add_action( 'woocommerce_archive_description', function () {
 	$chips = array();
 	$mk    = function ( $drop ) use ( $base, $ob ) {
 		$args = array();
-		foreach ( array( 'nz_wmin', 'nz_wmax', 'nz_pmin', 'nz_pmax' ) as $k ) {
+		foreach ( nozar_child_keep_keys() as $k ) {
 			if ( $k !== $drop && isset( $_GET[ $k ] ) && '' !== $_GET[ $k ] ) { // phpcs:ignore WordPress.Security.NonceVerification
 				$args[ $k ] = sanitize_text_field( wp_unslash( $_GET[ $k ] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 			}
@@ -267,6 +290,13 @@ add_action( 'woocommerce_archive_description', function () {
 	if ( $f['karat'] ) {
 		$chips[] = array( nozar_child_fa_digits( implode( '، ', $f['karat'] ) ) . ' عیار', $mk( 'nz_karat' ) );
 	}
+	foreach ( nozar_child_tax_filters() as $param => $tx ) {
+		$v = nozar_child_tax_filter_value( $param );
+		$t = $v ? get_term_by( 'slug', $v, $tx ) : false;
+		if ( $t ) {
+			$chips[] = array( $t->name, $mk( $param ) );
+		}
+	}
 
 	$sorts  = nozar_child_sorts();
 	$karats = nozar_child_karat_values();
@@ -279,7 +309,7 @@ add_action( 'woocommerce_archive_description', function () {
 	echo '<div class="nz-sortbar"><span class="nz-sortbar__l">مرتب‌سازی:</span><nav class="nz-sortbar__chips" aria-label="مرتب‌سازی">';
 	foreach ( $sorts as $key => $label ) {
 		$args = array();
-		foreach ( array( 'nz_wmin', 'nz_wmax', 'nz_pmin', 'nz_pmax' ) as $k ) {
+		foreach ( nozar_child_keep_keys() as $k ) {
 			if ( isset( $_GET[ $k ] ) && '' !== $_GET[ $k ] ) { // phpcs:ignore WordPress.Security.NonceVerification
 				$args[ $k ] = sanitize_text_field( wp_unslash( $_GET[ $k ] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 			}
@@ -308,6 +338,11 @@ add_action( 'woocommerce_archive_description', function () {
 	if ( 'menu_order' !== $ob ) {
 		echo '<input type="hidden" name="orderby" value="' . esc_attr( $ob ) . '">';
 	}
+	foreach ( array_keys( nozar_child_tax_filters() ) as $param ) {
+		if ( nozar_child_tax_filter_value( $param ) ) {
+			echo '<input type="hidden" name="' . esc_attr( $param ) . '" value="' . esc_attr( nozar_child_tax_filter_value( $param ) ) . '">';
+		}
+	}
 	echo '<fieldset><legend>قیمت (میلیون تومان)</legend><div class="nz-filter__row"><label><span>از</span><input type="number" name="nz_pmin" inputmode="decimal" step="0.1" min="0" value="' . esc_attr( '' !== $f['pmin'] ? $f['pmin'] : '' ) . '"></label><label><span>تا</span><input type="number" name="nz_pmax" inputmode="decimal" step="0.1" min="0" value="' . esc_attr( '' !== $f['pmax'] ? $f['pmax'] : '' ) . '"></label></div></fieldset>';
 	echo '<fieldset><legend>وزن (گرم)</legend><div class="nz-filter__row"><label><span>از</span><input type="number" name="nz_wmin" inputmode="decimal" step="0.01" min="0" value="' . esc_attr( '' !== $f['wmin'] ? $f['wmin'] : '' ) . '"></label><label><span>تا</span><input type="number" name="nz_wmax" inputmode="decimal" step="0.01" min="0" value="' . esc_attr( '' !== $f['wmax'] ? $f['wmax'] : '' ) . '"></label></div></fieldset>';
 	if ( count( $karats ) > 1 ) {
@@ -327,6 +362,9 @@ add_action( 'woocommerce_no_products_found', function () {
 	}
 	$f        = nozar_child_active_filters();
 	$filtered = ( '' !== $f['wmin'] || '' !== $f['wmax'] || '' !== $f['pmin'] || '' !== $f['pmax'] || $f['karat'] );
+	foreach ( array_keys( nozar_child_tax_filters() ) as $param ) {
+		$filtered = $filtered || (bool) nozar_child_tax_filter_value( $param );
+	}
 	echo '<div class="nz-empty"><p class="nz-empty__t">' . ( $filtered ? 'محصولی با این فیلترها پیدا نشد.' : 'هنوز محصولی در این دسته نیست.' ) . '</p>';
 	if ( $filtered ) {
 		echo '<a class="nz-btn-ink" href="' . esc_url( nozar_child_archive_url() ) . '">حذف فیلترها</a>';

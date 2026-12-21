@@ -1014,3 +1014,63 @@ body .nozar-to a.nozar-to__dl{color:#7A5C30;font-weight:600}
 
 /* 0.13.8 product cards everywhere (try-on page, related, etc.): no hover cart/compare/quick-view/wishlist overlay, same as the shop */
 .wd-product .wd-add-btn,.wd-product .wrapp-swatches,.wd-product .wd-compare-btn,.wd-product .wd-quick-view-btn,.wd-product .wd-wishlist-btn,.wd-product .wd-buttons{display:none !important}
+
+/* ---- 0.15.0 kids section (design/kids-mockup.html) ---- */
+.nz-kids{--kd:#F4E2D2;--kd-2:#7A5C30;--kd-bg:linear-gradient(140deg,#FBEFE7,#F4E2D2)}
+.nz-kids--girl{--kd:#F7E1E3;--kd-2:#B85F6E;--kd-bg:linear-gradient(140deg,#FCEDEE,#F5DADD)}
+.nz-kids--boy{--kd:#DEE9F2;--kd-2:#4E7898;--kd-bg:linear-gradient(140deg,#EAF1F7,#D9E6F0)}
+.nz-kids--baby{--kd:#E0EDE1;--kd-2:#4F7F5B;--kd-bg:linear-gradient(140deg,#EEF5EE,#DDEBDE)}
+.nz-kd-i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nz-kd-hero{position:relative;display:flex;align-items:center;gap:12px;margin:4px 0 18px;padding:20px 18px;border-radius:26px;background:var(--kd-bg);overflow:hidden;min-height:150px}
+.nz-kd-hero__txt{flex:1;min-width:0;position:relative;z-index:1}
+.nz-kd-pill{display:inline-block;background:rgba(255,255,255,.8);color:var(--kd-2);border-radius:999px;font-size:11px;padding:3px 10px;margin-bottom:8px}
+.nz-kd-hero__t{margin:0 0 4px;font-size:21px;line-height:1.55;font-weight:800;color:var(--nz-ink)}
+.nz-kd-hero__s{margin:0;font-size:13px;line-height:1.9;color:var(--nz-muted)}
+.nz-kd-hero__art{width:118px;height:118px;flex:none}
+.nz-kd-h{margin:20px 0 10px;font-size:15.5px;font-weight:800;color:var(--nz-ink)}
+.nz-kd-h--in{margin:0 0 8px;font-size:13.5px}
+.nz-kd-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nz-kd-cat{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:124px;padding:14px;border-radius:22px;color:var(--nz-ink) !important;text-decoration:none !important}
+.nz-kd-cat b{display:block;font-size:15px}.nz-kd-cat small{display:block;font-size:11.5px;color:var(--nz-ink-2);margin-top:2px;line-height:1.7}
+.nz-kd-cat__ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center}
+.nz-kd-cat--girl{background:#F7E1E3}.nz-kd-cat--girl .nz-kd-cat__ic{color:#B85F6E}
+.nz-kd-cat--boy{background:#DEE9F2}.nz-kd-cat--boy .nz-kd-cat__ic{color:#4E7898}
+.nz-kd-cat--baby{background:#E0EDE1;grid-column:span 2;min-height:84px;flex-direction:row;align-items:center;justify-content:flex-start}.nz-kd-cat--baby .nz-kd-cat__ic{color:#4F7F5B}
+.nz-kd-box{margin:0 0 14px;padding:13px 14px;background:#fff;border-radius:20px}
+.nz-kd-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.nz-kd-chips::-webkit-scrollbar{display:none}
+.nz-kd-chip{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border:1px solid var(--nz-border);border-radius:999px;background:#fff;color:var(--nz-ink-2) !important;font-size:12.5px;text-decoration:none !important;white-space:nowrap}
+.nz-kd-chip.is-on{background:#6B4A33;border-color:#6B4A33;color:#F3E6D0 !important}
+.nz-kd-occs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nz-kd-occ{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 12px;background:#fff;border-radius:20px;border:1px solid transparent;color:var(--nz-ink) !important;font-size:12px;text-align:center;text-decoration:none !important}
+.nz-kd-occ.is-on{border-color:#6B4A33}
+.nz-kd-occ__ic{width:42px;height:42px;border-radius:50%;background:var(--nz-surface);color:var(--nz-gold-text);display:grid;place-items:center}
+.nz-kd-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:18px 0 6px;padding:12px 6px;background:#fff;border-radius:20px;font-size:11px;line-height:1.6;text-align:center;color:var(--nz-ink-2)}
+.nz-kd-trust span{display:flex;flex-direction:column;align-items:center;gap:4px}.nz-kd-trust .nz-kd-i{color:var(--nz-gold-text)}
+.nz-kids--root .nz-subcats{display:none}
+.nz-kd-tip{display:flex;gap:10px;align-items:flex-start;margin:18px 0;padding:12px 14px;border-radius:18px;background:var(--kd);font-size:12.5px;line-height:1.9;color:var(--nz-ink-2)}
+.nz-kd-tip .nz-kd-i{color:var(--kd-2)}
+.nz-kd-badge{position:absolute;top:8px;right:8px;z-index:3;background:rgba(255,255,255,.92);color:#7A5C30;border-radius:999px;padding:2px 9px;font-size:10.5px;line-height:1.8;pointer-events:none}
+.nz-kids .nz-kd-badge{color:var(--kd-2)}
+.wd-product .product-element-top{position:relative}
+.nz-kd-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.nz-kd-tag{display:inline-block;border-radius:999px;padding:3px 11px;font-size:11.5px;background:#fff;color:var(--nz-ink-2);border:1px solid var(--nz-border)}
+.nz-kd-tag--safe{background:#E0EDE1;border-color:#E0EDE1;color:#4F7F5B}
+.nz-kd-tag--age{background:var(--kd);border-color:transparent;color:var(--kd-2)}
+.nz-kd-gift{width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid var(--nz-border);border-radius:18px;background:#fff}
+.nz-kd-gift legend{padding:0 6px;font-size:13.5px;font-weight:700;color:var(--nz-ink)}
+.nz-kd-gopt{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-size:13px;color:var(--nz-ink);cursor:pointer}
+.nz-kd-gopt span{flex:1}.nz-kd-gopt span small{color:var(--nz-muted);font-size:11px}
+.nz-kd-gopt>small{color:var(--nz-gold-text);font-size:12px;white-space:nowrap}
+.nz-kd-gopt input{accent-color:#6B4A33;width:18px;height:18px;margin:0}
+.nz-kd-gopt--card{border-top:1px dashed var(--nz-border);margin-top:4px;padding-top:4px}
+.nz-kd-size{margin:14px 0;background:#fff;border-radius:18px;padding:0 14px}
+.nz-kd-size summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--nz-ink)}
+.nz-kd-size table{width:100%;font-size:12px;margin:0 0 8px;border-collapse:collapse}
+.nz-kd-size th,.nz-kd-size td{padding:7px 4px;border-bottom:1px solid var(--nz-ivory);text-align:right}
+.nz-kd-size p{font-size:11.5px;color:var(--nz-muted);margin:0 0 12px;line-height:1.9}
+@media(min-width:768px){
+.nz-kd-hero{padding:28px 32px;min-height:190px}.nz-kd-hero__t{font-size:26px}.nz-kd-hero__art{width:160px;height:160px}
+.nz-kd-cats{grid-template-columns:repeat(3,1fr)}.nz-kd-cat--baby{grid-column:auto;flex-direction:column;align-items:stretch;justify-content:space-between;min-height:124px}
+.nz-kd-occs{grid-template-columns:repeat(6,1fr)}.nz-kd-trust{max-width:640px}
+}

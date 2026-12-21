@@ -48,3 +48,10 @@
 
 ## 0.13.5: virtual try-on page
 - Page «پرو مجازی» (id 208) content replaced (`design/tryon-page-0.13.5.html`): hero with photo, 3 step cards, try-on products (shortcode), photo tips, privacy card. Theme page title hidden on this page (`body.page-id-208`); our own h1 is the only h1 (`inc/headings.php` now demotes the theme's `entry-title` h1 whenever a page has two).
+
+## 0.15.0 — Kids section
+- Two product taxonomies registered by the child theme: «سن مناسب» (`nz_age`: نوزاد، ۱–۳، ۴–۷، ۸–۱۲) and «مناسبت» (`nz_occasion`). The owner ticks them in the product editor. They live in the theme: switching theme hides them (data stays in the DB).
+- Kids tree is found by the top-level category named «طلا کودک»; girl/boy/baby by the words دختر / پسر / نوزاد in its child categories.
+- Filters `?nz_age=` and `?nz_occ=` are generic taxonomy filters in inc/shop.php (kept on sort, shown as chips).
+- Product page: age tags, gift box / card choice (adds the existing add-on products as separate cart lines), size guide (approximate values).
+- Not built: name engraving (needs a price decision), chain length choice (needs variable products), WoodMart sticky add-to-cart is a theme setting.
