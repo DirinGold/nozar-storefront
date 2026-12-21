@@ -1,66 +1,226 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>Kids mockup</title>
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موکاپ بخش کودک</title>
+<meta name="claude:search" content="Mobile mockup of a children gold jewelry section for a Persian store: the kids landing page, girls, boys and newborn category pages, and a kids product page. Warm cream and cedar brand colors with soft pastel accents and drawn line icons. Right-to-left layout in phone frames.">
 <style>
-:root{--iv:#F7F1E8;--sf:#FBF8F3;--bd:#E3D8C6;--ink:#1E1D1B;--ink2:#4A4640;--mu:#77716A;--gold:#B39260;--gt:#7A5C30;--cedar:#6B4A33;--pink:#F6DDE0;--pink2:#C9707E;--blue:#DCE8F2;--blue2:#5C86A8;--mint:#DCEBDD;--mint2:#5E8F6A}
-*{box-sizing:border-box;margin:0}body{font-family:"Vazirmatn","Noto Sans Arabic",Tahoma,sans-serif;background:#d9d2c6;padding:24px;display:flex;gap:24px;justify-content:center;align-items:flex-start;color:var(--ink2)}
-.ph{width:390px;background:var(--iv);border-radius:28px;overflow:hidden;box-shadow:0 8px 30px #0003;padding-bottom:20px}
-.lab{font-size:12px;text-align:center;color:#fff;background:#6B4A33;padding:6px}
-.pad{padding:0 16px}h1{font-size:23px;color:var(--ink);line-height:1.5;margin:18px 0 6px}h2{font-size:16px;color:var(--ink);margin:22px 16px 10px}
-p{font-size:13px;line-height:1.9;color:var(--mu)}
-.hero{margin:12px 16px 0;border-radius:26px;background:linear-gradient(135deg,#FBEFE6,#F6E3D6);padding:20px;position:relative;overflow:hidden}
-.hero .bl{position:absolute;left:-20px;top:-20px;width:110px;height:110px;border-radius:50%;background:#fff6;}
-.hero .bl2{position:absolute;left:40px;bottom:-30px;width:80px;height:80px;border-radius:50%;background:var(--pink)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
-.c{border-radius:24px;padding:16px 14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
-.c b{font-size:15px;color:var(--ink)}.c small{font-size:11px;color:var(--ink2)}.c.w{grid-column:span 2;min-height:84px;flex-direction:row;align-items:center}
-.ic{width:44px;height:44px;border-radius:50%;background:#fff9;display:grid;place-items:center;font-size:22px}
-.chips{display:flex;gap:8px;overflow:hidden;padding:0 16px}.chip{white-space:nowrap;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:8px 14px;font-size:12px;color:var(--ink2)}
-.chip.on{background:var(--cedar);color:#F3E6D0;border-color:var(--cedar)}
-.trust{display:flex;justify-content:space-between;margin:16px 16px 0;background:#fff;border-radius:20px;padding:12px;font-size:11px;text-align:center;gap:6px}
-.trust i{display:block;font-style:normal;font-size:18px}
-.occ{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}.occ div{background:#fff;border-radius:20px;padding:14px 6px;text-align:center;font-size:12px;color:var(--ink)}.occ i{display:block;font-style:normal;font-size:24px;margin-bottom:4px}
+:root{--iv:#F7F1E8;--sf:#FBF8F3;--bd:#E3D8C6;--ink:#1E1D1B;--ink2:#4A4640;--mu:#77716A;--gold:#B39260;--gt:#7A5C30;--ced:#6B4A33;--cream:#F3E6D0;
+--pk:#F7E1E3;--pk2:#B85F6E;--bl:#DEE9F2;--bl2:#4E7898;--mn:#E0EDE1;--mn2:#4F7F5B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Vazirmatn","Noto Sans Arabic",Tahoma,sans-serif;background:#D8D0C3;padding:28px 20px 60px;color:var(--ink2)}
+.intro{max-width:1100px;margin:0 auto 26px;background:var(--sf);border-radius:20px;padding:18px 22px;font-size:14px;line-height:2}
+.intro b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:flex-start}
+.fr{width:390px}.lab{font-size:13px;color:#fff;background:var(--ced);border-radius:14px 14px 0 0;padding:8px 14px;display:flex;justify-content:space-between}
+.lab span{opacity:.75}
+.ph{background:var(--iv);border-radius:0 0 30px 30px;overflow:hidden;box-shadow:0 10px 30px #0002;padding-bottom:22px;position:relative}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--sf);border-bottom:1px solid var(--bd);font-weight:800;color:var(--ced)}
+.top small{font-weight:400;color:var(--mu);font-size:11px}
+.rate{background:var(--ced);color:var(--cream);font-size:11.5px;text-align:center;padding:6px}
+.crumb{font-size:11px;color:var(--mu);padding:10px 16px 0}
+h1{font-size:22px;color:var(--ink);line-height:1.55}h2{font-size:15.5px;color:var(--ink);margin:22px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+h2 a{font-size:11.5px;color:var(--gt);font-weight:400;text-decoration:none}
+p{font-size:12.5px;line-height:1.95;color:var(--mu)}
+.hero{margin:12px 16px 0;border-radius:28px;padding:20px 18px;position:relative;overflow:hidden;min-height:170px}
+.hero .txt{position:relative;z-index:2;max-width:62%}
+.hero .art{position:absolute;left:10px;bottom:10px;width:132px;height:132px;z-index:1}
+.pill{display:inline-block;background:#fffc;border-radius:999px;font-size:10.5px;padding:4px 10px;color:var(--ink2);margin-bottom:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.cat{border-radius:24px;padding:14px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink)}
+.cat b{font-size:15px}.cat small{display:block;font-size:11px;color:var(--ink2);margin-top:2px}
+.cat .ic{width:46px;height:46px;border-radius:50%;background:#fffb;display:grid;place-items:center}
+.cat.wide{grid-column:span 2;min-height:88px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+.cat .go{margin-right:auto;font-size:18px;opacity:.5}
+.chips{display:flex;gap:8px;overflow:hidden;padding:0 16px}
+.chip{white-space:nowrap;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:8px 14px;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.chip.on{background:var(--ced);color:var(--cream);border-color:var(--ced)}
+.chip svg.i{width:16px;height:16px}
+.occ{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
+.occ div{background:#fff;border-radius:20px;padding:14px 4px 12px;text-align:center;font-size:11.5px;color:var(--ink)}
+.occ .ic{width:42px;height:42px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--sf);color:var(--gt)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 16px 0;background:#fff;border-radius:20px;padding:12px 6px;font-size:10.5px;text-align:center;gap:4px;color:var(--ink2)}
+.trust svg{display:block;margin:0 auto 4px;color:var(--gt)}
 .pg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
-.p{background:#fff;border-radius:22px;overflow:hidden;position:relative}.p .im{height:130px;background:linear-gradient(135deg,#F3E8D8,#EADBC4);display:grid;place-items:center;font-size:38px}
-.p .t{padding:10px 12px 12px;font-size:12px;color:var(--ink)}.p .pr{font-size:12px;color:var(--gt);font-weight:700;margin-top:4px}
-.bd{position:absolute;top:8px;right:8px;background:var(--mint);color:var(--mint2);font-size:10px;border-radius:999px;padding:3px 9px}
-.flt{display:flex;gap:8px;padding:0 16px;margin-top:12px}.flt span{flex:1;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:9px;font-size:12px;text-align:center}
-.age{margin:14px 16px 0;background:#fff;border-radius:20px;padding:12px}.age .chips{padding:8px 0 0;flex-wrap:wrap}
-.btn{display:block;margin:14px 16px 0;background:var(--cedar);color:#F3E6D0;border-radius:999px;text-align:center;padding:13px;font-size:14px}
-.note{margin:14px 16px 0;background:var(--mint);border-radius:18px;padding:12px;font-size:12px;color:#3d5f47}
-.tag{display:inline-block;background:#fff;border-radius:999px;font-size:11px;padding:4px 10px;margin-left:4px;color:var(--ink2)}
+.p{background:#fff;border-radius:22px;overflow:hidden;position:relative}
+.p .im{height:138px;display:grid;place-items:center}
+.p .im svg{width:84px;height:84px}
+.p .t{padding:9px 12px 12px;font-size:12px;color:var(--ink);line-height:1.7}
+.p .w{font-size:10.5px;color:var(--mu)}.p .pr{font-size:12.5px;color:var(--gt);font-weight:800}
+.bd{position:absolute;top:8px;right:8px;font-size:10px;border-radius:999px;padding:3px 9px;background:#fffd}
+.fbar{display:flex;gap:8px;padding:0 16px;margin-top:12px}
+.fbar span{flex:1;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:9px 4px;font-size:11.5px;text-align:center}
+.box{margin:14px 16px 0;background:#fff;border-radius:20px;padding:13px 14px}
+.box b{font-size:13px;color:var(--ink)}
+.box .chips{padding:8px 0 0;flex-wrap:wrap}
+.tip{margin:14px 16px 0;border-radius:18px;padding:12px 14px;font-size:12px;line-height:1.9;display:flex;gap:10px;align-items:flex-start}
+.btn{display:block;background:var(--ced);color:var(--cream);border-radius:999px;text-align:center;padding:13px;font-size:14px;font-weight:700}
+.btn.o{background:#fff;color:var(--ced);border:1px solid var(--ced)}
+/* product */
+.gal{margin:12px 16px 0;height:300px;border-radius:28px;display:grid;place-items:center;position:relative}
+.gal svg.big{width:170px;height:170px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:6px;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:#0002}.dots i:first-child{background:var(--ced);width:18px;border-radius:9px}
+.fav{position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink2)}
+.thumbs{display:flex;gap:8px;padding:10px 16px 0}.thumbs div{width:58px;height:58px;border-radius:16px;background:#fff;border:1px solid var(--bd)}.thumbs div:first-child{border-color:var(--ced)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tag{font-size:11px;border-radius:999px;padding:4px 10px;background:#fff;color:var(--ink2)}
+.price{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px}
+.price .v{font-size:21px;color:var(--gt);font-weight:800}.price small{font-size:10.5px;color:var(--mu)}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 16px 0}
+.spec div{background:#fff;border-radius:16px;padding:10px 6px;text-align:center;font-size:10.5px;color:var(--mu)}.spec b{display:block;font-size:13px;color:var(--ink)}
+.sz{display:flex;gap:8px;margin-top:8px}.sz span{flex:1;text-align:center;border:1px solid var(--bd);border-radius:14px;padding:8px 2px;font-size:11.5px}.sz span.on{border-color:var(--ced);background:var(--sf);color:var(--ced);font-weight:700}
+.eng{display:flex;justify-content:space-between;align-items:center;margin-top:8px;border:1px dashed var(--bd);border-radius:14px;padding:9px 12px;font-size:12px;color:var(--mu)}
+.gift{display:flex;gap:10px;align-items:center;margin-top:8px}
+.gift .bx{width:52px;height:52px;border-radius:14px;background:var(--sf);display:grid;place-items:center;color:var(--gt)}
+.chk{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--ced);margin-right:auto;display:grid;place-items:center;color:var(--ced);font-size:13px}
+.acc{margin:10px 16px 0;background:#fff;border-radius:18px}
+.acc div{display:flex;justify-content:space-between;padding:13px 14px;font-size:12.5px;color:var(--ink);border-bottom:1px solid var(--iv)}.acc div:last-child{border:0}
+.sticky{position:sticky;bottom:0;margin:16px 0 -22px;background:var(--sf);border-top:1px solid var(--bd);padding:10px 16px 14px;display:flex;gap:10px;align-items:center}
+.sticky .btn{flex:1}.sticky .pp{font-size:14px;color:var(--gt);font-weight:800;line-height:1.3}.sticky .pp small{display:block;font-size:10px;color:var(--mu);font-weight:400}
+.ex{position:absolute;inset:auto 0 0 0}
+.note{max-width:1100px;margin:26px auto 0;background:var(--sf);border-radius:20px;padding:18px 22px;font-size:13.5px;line-height:2.1}
+.note h3{font-size:15px;color:var(--ink);margin-bottom:6px}
+.note li{margin-right:18px}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="bow" viewBox="0 0 24 24"><path d="M12 12 4 7v10l8-5Zm0 0 8-5v10l-8-5Z"/><circle cx="12" cy="12" r="1.8"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5Z"/><path d="m17 4 .5 1.5L19 6l-1.5.5L17 8l-.5-1.5L15 6l1.5-.5Z"/></symbol>
+<symbol id="paci" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 12c0-1.5 3-2.5 7-2.5s7 1 7 2.5-3 3.5-7 3.5-7-2-7-3.5Z"/><path d="M12 16v4"/><circle cx="12" cy="21" r=".8"/></symbol>
+<symbol id="cake" viewBox="0 0 24 24"><path d="M4 20h16v-7H4Z"/><path d="M4 16c2 1.2 3.3 1.2 5.3 0s3.4-1.2 5.4 0 3.3 1.2 5.3 0"/><path d="M8 13V9m4 4V9m4 4V9"/><path d="M8 6.5v.5m4-.5v.5m4-.5v.5"/></symbol>
+<symbol id="tooth" viewBox="0 0 24 24"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4 2 7 .5 3 1 6.5 2.8 6.5S10 16 12 16s2.4 5 4.2 5 2.3-3.5 2.8-6.5c.5-3 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4Z"/><path d="M3 7h18v4H3Z"/><path d="M12 7v13"/><path d="M12 7C10 3 6.5 4 8 7m4 0c2-4 5.5-3 4 0"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".8"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 5c3-1.3 5.5-1.3 8 0v15c-2.5-1.3-5-1.3-8 0Z"/><path d="M20 5c-3-1.3-5.5-1.3-8 0v15c2.5-1.3 5-1.3 8 0Z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="medal" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="m9 3 3 5 3-5"/><path d="M10.5 14h3"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+<symbol id="ruler" viewBox="0 0 24 24"><path d="m3 15 12-12 6 6-12 12Z"/><path d="m7 11 2 2m1-5 2 2m1-5 2 2"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3Zm11 4h4l3 3v3h-7Z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+<!-- product drawings -->
+<symbol id="p-heart" viewBox="0 0 100 100"><path d="M18 14c8 22 20 34 32 38M82 14c-8 22-20 34-32 38" stroke="#B39260" stroke-width="2.2" fill="none"/><path d="M50 82s-17-10-17-23a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 13-17 23-17 23Z" fill="#D9B97E" stroke="#A88246" stroke-width="2"/><path d="M42 60c1-3 3-4 5-4" stroke="#fff8" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="p-star" viewBox="0 0 100 100"><g fill="#D9B97E" stroke="#A88246" stroke-width="2"><path d="m30 30 5 10 11 1.4-8 7.4 2.2 11L30 54.4l-10 5.4 2.2-11-8-7.4 11-1.4Z"/><path d="m70 40 5 10 11 1.4-8 7.4 2.2 11L70 64.4l-10 5.4 2.2-11-8-7.4 11-1.4Z"/></g></symbol>
+<symbol id="p-bangle" viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="32" ry="30" fill="none" stroke="#C9A66B" stroke-width="7"/><ellipse cx="50" cy="52" rx="32" ry="30" fill="none" stroke="#E8D3A6" stroke-width="2" stroke-dasharray="3 9"/><circle cx="50" cy="22" r="6" fill="#F3C9CF" stroke="#A88246" stroke-width="2"/></symbol>
+<symbol id="p-bow" viewBox="0 0 100 100"><path d="M50 50 22 34v32Zm0 0 28-16v32Z" fill="#D9B97E" stroke="#A88246" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="50" r="7" fill="#E8CF9C" stroke="#A88246" stroke-width="2"/><path d="M47 57 40 76m13-19 7 19" stroke="#A88246" stroke-width="2.5"/></symbol>
+<symbol id="p-paci" viewBox="0 0 100 100"><circle cx="50" cy="28" r="11" fill="none" stroke="#A88246" stroke-width="3"/><path d="M24 50c0-6 11-10 26-10s26 4 26 10-11 13-26 13-26-7-26-13Z" fill="#D9B97E" stroke="#A88246" stroke-width="2"/><path d="M50 63v12" stroke="#A88246" stroke-width="3"/><circle cx="50" cy="80" r="6" fill="#E8CF9C" stroke="#A88246" stroke-width="2"/></symbol>
+<symbol id="p-eye" viewBox="0 0 100 100"><path d="M50 12v14" stroke="#B39260" stroke-width="2"/><circle cx="50" cy="56" r="26" fill="#D9B97E" stroke="#A88246" stroke-width="2"/><circle cx="50" cy="56" r="17" fill="#3F6FA0"/><circle cx="50" cy="56" r="10" fill="#fff"/><circle cx="50" cy="56" r="5" fill="#1E3550"/></symbol>
+<symbol id="p-plate" viewBox="0 0 100 100"><path d="M50 10v10" stroke="#B39260" stroke-width="2"/><rect x="26" y="22" width="48" height="64" rx="24" fill="#D9B97E" stroke="#A88246" stroke-width="2"/><path d="M38 44h24M36 54h28M38 64h24" stroke="#8A6A38" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="p-car" viewBox="0 0 100 100"><path d="M18 62h64v-8l-10-4-8-12H38l-10 12-10 4Z" fill="#D9B97E" stroke="#A88246" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="64" r="8" fill="#E8CF9C" stroke="#A88246" stroke-width="2"/><circle cx="68" cy="64" r="8" fill="#E8CF9C" stroke="#A88246" stroke-width="2"/><path d="M42 41h16v9H38Z" fill="#DEE9F2"/></symbol>
+<symbol id="p-anchor" viewBox="0 0 100 100"><path d="M50 12v12" stroke="#B39260" stroke-width="2"/><circle cx="50" cy="30" r="6" fill="none" stroke="#A88246" stroke-width="3"/><path d="M50 36v44M38 46h24M24 62c2 12 14 18 26 18s24-6 26-18" fill="none" stroke="#C9A66B" stroke-width="5" stroke-linecap="round"/></symbol>
+</defs></svg>
 
-<div><div class="lab">۱) صفحه «طلا کودک»</div><div class="ph">
-<div class="hero"><div class="bl"></div><div class="bl2"></div><span class="tag">عیار ۱۸ · جعبه هدیه</span>
-<h1 style="margin-top:10px">طلا کودک؛ هدیه‌ای که با او بزرگ می‌شود</h1><p>طرح‌های ایمن و ظریف، با قفل مطمئن و لبه‌های نرم.</p></div>
+<div class="intro"><b>موکاپ بخش کودک — نسخه ۲.</b> چهار صفحه دسته (طلا کودک، دخترانه، پسرانه، نوزاد) و صفحه محصول کودک، همه با عرض موبایل (۳۹۰ پیکسل). طرح‌ها و قیمت‌ها نمونه‌اند؛ نقاشی‌ها جای عکس واقعی هستند.</div>
+
+<div class="row">
+
+<!-- 1 LANDING -->
+<div class="fr"><div class="lab">۱) طلا کودک <span>دسته اصلی</span></div><div class="ph">
+<div class="rate">نرخ لحظه‌ای طلای ۱۸ عیار: ۶٬۱۹۷٬۲۰۰ تومان</div>
+<div class="crumb">خانه › طلا کودک</div>
+<div class="hero" style="background:linear-gradient(140deg,#FBEFE7,#F4E2D2)">
+<div class="txt"><span class="pill">عیار ۱۸ · جعبه هدیه رایگان</span><h1>هدیه‌ای که با او بزرگ می‌شود</h1><p>طرح‌های ظریف و ایمن، از تولد تا نوجوانی.</p></div>
+<svg class="art" viewBox="0 0 100 100"><circle cx="52" cy="52" r="44" fill="#F7E1E3"/><circle cx="20" cy="22" r="10" fill="#DEE9F2"/><circle cx="86" cy="86" r="8" fill="#E0EDE1"/><use href="#p-heart"/></svg></div>
 <h2>برای چه کسی؟</h2>
-<div class="cards">
-<div class="c" style="background:var(--pink)"><div class="ic">🎀</div><div><b>دخترانه</b><br><small>گردنبند، گوشواره، دستبند</small></div></div>
-<div class="c" style="background:var(--blue)"><div class="ic">⭐</div><div><b>پسرانه</b><br><small>دستبند، گردنبند، سنجاق</small></div></div>
-<div class="c w" style="background:var(--mint)"><div class="ic">🍼</div><div style="margin-right:12px"><b>نوزاد</b><br><small>سنجاق سینه و هدیه تولد</small></div></div></div>
-<h2>انتخاب بر اساس سن</h2>
+<div class="g2">
+<div class="cat" style="background:var(--pk)"><div class="ic" style="color:var(--pk2)"><svg class="i"><use href="#bow"/></svg></div><div><b>دخترانه</b><small>گردنبند، گوشواره، دستبند</small></div></div>
+<div class="cat" style="background:var(--bl)"><div class="ic" style="color:var(--bl2)"><svg class="i"><use href="#star"/></svg></div><div><b>پسرانه</b><small>دستبند، پلاک، سنجاق</small></div></div>
+<div class="cat wide" style="background:var(--mn)"><div class="ic" style="color:var(--mn2)"><svg class="i"><use href="#moon"/></svg></div><div><b>نوزاد</b><small>سنجاق سینه، چشم‌نظر، وان‌یکاد</small></div><span class="go">‹</span></div></div>
+<h2>سن کودک</h2>
 <div class="chips"><span class="chip">نوزاد</span><span class="chip">۱ تا ۳ سال</span><span class="chip">۴ تا ۷ سال</span><span class="chip">۸ تا ۱۲ سال</span></div>
-<h2>مناسبت</h2>
-<div class="occ"><div><i>🎂</i>تولد</div><div><i>👶</i>تولد نوزاد</div><div><i>🎁</i>عیدی</div></div>
-<div class="trust"><span><i>✔</i>عیار ۱۸</span><span><i>🎀</i>جعبه و کارت هدیه</span><span><i>🛡</i>ایمن برای پوست حساس</span></div>
-<h2>منتخب‌ها</h2><div class="pg"><div class="p"><span class="bd">مناسب نوزاد</span><div class="im">🍼</div><div class="t">پستانک‌آویز طلا<div class="pr">۴٬۸۰۰٬۰۰۰ تومان</div></div></div><div class="p"><div class="im">📿</div><div class="t">گردنبند ستاره<div class="pr">۶٬۲۰۰٬۰۰۰ تومان</div></div></div></div>
+<h2>به مناسبت</h2>
+<div class="occ">
+<div><span class="ic"><svg class="i"><use href="#moon"/></svg></span>تولد نوزاد</div>
+<div><span class="ic"><svg class="i"><use href="#tooth"/></svg></span>دندونی</div>
+<div><span class="ic"><svg class="i"><use href="#cake"/></svg></span>جشن تولد</div>
+<div><span class="ic"><svg class="i"><use href="#book"/></svg></span>جشن تکلیف</div>
+<div><span class="ic"><svg class="i"><use href="#medal"/></svg></span>جشن مدرسه</div>
+<div><span class="ic"><svg class="i"><use href="#gift"/></svg></span>عیدی</div></div>
+<h2>بودجه</h2>
+<div class="chips"><span class="chip">زیر ۳ میلیون</span><span class="chip">۳ تا ۶ میلیون</span><span class="chip">بالای ۶ میلیون</span></div>
+<div class="trust"><span><svg class="i"><use href="#shield"/></svg>قفل ایمن، بدون لبه تیز</span><span><svg class="i"><use href="#gift"/></svg>جعبه و کارت هدیه</span><span><svg class="i"><use href="#medal"/></svg>عیار ۱۸ و ضمانت</span></div>
+<h2>محبوب‌ترین‌ها <a>همه ›</a></h2>
+<div class="pg">
+<div class="p"><span class="bd" style="color:var(--mn2)">نوزاد</span><div class="im" style="background:var(--mn)"><svg><use href="#p-eye"/></svg></div><div class="t">سنجاق چشم‌نظر<div class="w">۱٫۲ گرم</div><div class="pr">۳٬۹۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><span class="bd" style="color:var(--pk2)">۴–۷ سال</span><div class="im" style="background:var(--pk)"><svg><use href="#p-heart"/></svg></div><div class="t">گردنبند قلب<div class="w">۲٫۱ گرم</div><div class="pr">۵٬۱۰۰٬۰۰۰ تومان</div></div></div></div>
 </div></div>
 
-<div><div class="lab">۲) صفحه «طلا بچه‌گانه دخترانه»</div><div class="ph">
-<div class="hero" style="background:linear-gradient(135deg,#FBE8EA,#F6DDE0)"><div class="bl"></div><span class="tag">دخترانه</span><h1 style="margin-top:10px;font-size:20px">برای دختر کوچولوی شما</h1><p>گردنبند و گوشواره‌های ظریف برای هر سن.</p></div>
-<div class="chips" style="margin-top:14px"><span class="chip on">همه</span><span class="chip">گردنبند</span><span class="chip">گوشواره</span><span class="chip">دستبند</span><span class="chip">سنجاق سینه</span></div>
-<div class="age"><b style="font-size:13px;color:var(--ink)">سن کودک</b><div class="chips"><span class="chip on">همه</span><span class="chip">نوزاد</span><span class="chip">۱–۳</span><span class="chip">۴–۷</span><span class="chip">۸–۱۲</span></div></div>
-<div class="flt"><span>بودجه ▾</span><span>وزن طلا ▾</span><span>مرتب‌سازی ▾</span></div>
-<div class="pg" style="margin-top:14px"><div class="p"><span class="bd" style="background:var(--pink);color:var(--pink2)">۴–۷ سال</span><div class="im">📿</div><div class="t">گردنبند قلب<div class="pr">۵٬۱۰۰٬۰۰۰ تومان</div></div></div><div class="p"><div class="im">✨</div><div class="t">گوشواره ستاره<div class="pr">۳٬۴۰۰٬۰۰۰ تومان</div></div></div><div class="p"><div class="im">🎀</div><div class="t">دستبند پاپیون<div class="pr">۴٬۲۰۰٬۰۰۰ تومان</div></div></div><div class="p"><div class="im">🦋</div><div class="t">سنجاق پروانه<div class="pr">۲٬۹۰۰٬۰۰۰ تومان</div></div></div></div>
-<div class="note">راهنما: برای دور مچ ۱۲ تا ۱۴ سانت، زنجیر ۱۳ سانتی مناسب است.</div>
+<!-- 2 GIRLS -->
+<div class="fr"><div class="lab">۲) دخترانه <span>زیردسته</span></div><div class="ph">
+<div class="crumb">خانه › طلا کودک › دخترانه</div>
+<div class="hero" style="background:linear-gradient(140deg,#FCEDEE,#F5DADD);min-height:140px">
+<div class="txt"><span class="pill" style="color:var(--pk2)">دخترانه</span><h1 style="font-size:19px">برای دختر کوچولوی شما</h1><p>ظریف، سبک و مناسب هر روز.</p></div>
+<svg class="art" style="width:110px;height:110px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff8"/><use href="#p-bow"/></svg></div>
+<div class="chips" style="margin-top:14px"><span class="chip on">همه</span><span class="chip">گردنبند</span><span class="chip">گوشواره</span><span class="chip">دستبند</span><span class="chip">سنجاق</span></div>
+<div class="box"><b>سن کودک</b><div class="chips"><span class="chip on">همه</span><span class="chip">نوزاد</span><span class="chip">۱–۳</span><span class="chip">۴–۷</span><span class="chip">۸–۱۲</span></div></div>
+<div class="fbar"><span>بودجه ▾</span><span>وزن ▾</span><span>مرتب‌سازی ▾</span></div>
+<p style="padding:10px 16px 0;font-size:11.5px">۱۲ محصول</p>
+<div class="pg" style="margin-top:6px">
+<div class="p"><span class="bd" style="color:var(--pk2)">۴–۷ سال</span><div class="im" style="background:var(--pk)"><svg><use href="#p-heart"/></svg></div><div class="t">گردنبند قلب<div class="w">۲٫۱ گرم</div><div class="pr">۵٬۱۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><span class="bd" style="color:var(--pk2)">۱–۳ سال</span><div class="im" style="background:#FBF0EC"><svg><use href="#p-star"/></svg></div><div class="t">گوشواره میخی ستاره<div class="w">۰٫۹ گرم</div><div class="pr">۲٬۴۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><div class="im" style="background:#FBF0EC"><svg><use href="#p-bangle"/></svg></div><div class="t">النگو پاپیون<div class="w">۳٫۴ گرم</div><div class="pr">۷٬۸۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><div class="im" style="background:var(--pk)"><svg><use href="#p-bow"/></svg></div><div class="t">سنجاق پاپیون<div class="w">۱٫۴ گرم</div><div class="pr">۳٬۳۰۰٬۰۰۰ تومان</div></div></div></div>
+<div class="tip" style="background:var(--pk)"><svg class="i" style="color:var(--pk2);flex:none"><use href="#ruler"/></svg><span>برای گوشواره کودک زیر ۳ سال، مدل میخی پیچی ایمن‌تر از آویز است.</span></div>
 </div></div>
 
-<div><div class="lab">۳) صفحه محصول کودک</div><div class="ph">
-<div style="margin:12px 16px 0;height:230px;border-radius:26px;background:linear-gradient(135deg,#F3E8D8,#EADBC4);display:grid;place-items:center;font-size:70px">📿</div>
-<div class="pad"><h1 style="font-size:19px">گردنبند قلب کودک ۱۸ عیار</h1>
-<span class="tag" style="background:var(--mint);color:var(--mint2)">ایمن برای کودک</span><span class="tag">۴–۷ سال</span><span class="tag">۲٫۱ گرم</span>
-<div style="font-size:20px;color:var(--gt);font-weight:800;margin:12px 0">۵٬۱۰۰٬۰۰۰ تومان</div></div>
-<div class="age"><b style="font-size:13px;color:var(--ink)">سایز پیشنهادی</b><p style="margin-top:4px">طول زنجیر ۳۵ سانتی‌متر، مناسب ۴ تا ۷ سال.</p></div>
-<div class="age" style="background:#FBEFE6"><b style="font-size:13px;color:var(--ink)">🎁 هدیه می‌دهید؟</b><p style="margin-top:4px">جعبه هدیه و کارت تبریک را به سبد اضافه کنید.</p></div>
-<span class="btn">افزودن به سبد خرید</span>
+<!-- 3 BOYS -->
+<div class="fr"><div class="lab">۳) پسرانه <span>زیردسته</span></div><div class="ph">
+<div class="crumb">خانه › طلا کودک › پسرانه</div>
+<div class="hero" style="background:linear-gradient(140deg,#EAF1F7,#D9E6F0);min-height:140px">
+<div class="txt"><span class="pill" style="color:var(--bl2)">پسرانه</span><h1 style="font-size:19px">برای پسر کوچولوی شما</h1><p>پلاک و دستبندهای ساده و محکم.</p></div>
+<svg class="art" style="width:110px;height:110px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff8"/><use href="#p-car"/></svg></div>
+<div class="chips" style="margin-top:14px"><span class="chip on">همه</span><span class="chip">دستبند</span><span class="chip">گردنبند و پلاک</span><span class="chip">سنجاق</span></div>
+<div class="box"><b>سن کودک</b><div class="chips"><span class="chip on">همه</span><span class="chip">نوزاد</span><span class="chip">۱–۳</span><span class="chip">۴–۷</span><span class="chip">۸–۱۲</span></div></div>
+<div class="fbar"><span>بودجه ▾</span><span>وزن ▾</span><span>مرتب‌سازی ▾</span></div>
+<p style="padding:10px 16px 0;font-size:11.5px">۸ محصول</p>
+<div class="pg" style="margin-top:6px">
+<div class="p"><span class="bd" style="color:var(--bl2)">۴–۷ سال</span><div class="im" style="background:var(--bl)"><svg><use href="#p-car"/></svg></div><div class="t">پلاک ماشین<div class="w">۱٫۸ گرم</div><div class="pr">۴٬۲۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><div class="im" style="background:#EEF3F7"><svg><use href="#p-anchor"/></svg></div><div class="t">پلاک لنگر<div class="w">۲٫۰ گرم</div><div class="pr">۴٬۷۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><span class="bd" style="color:var(--bl2)">۸–۱۲ سال</span><div class="im" style="background:#EEF3F7"><svg><use href="#p-plate"/></svg></div><div class="t">پلاک اسم (حکاکی)<div class="w">۲٫۵ گرم</div><div class="pr">۵٬۹۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><div class="im" style="background:var(--bl)"><svg><use href="#p-star"/></svg></div><div class="t">دستبند ستاره<div class="w">۲٫۲ گرم</div><div class="pr">۵٬۰۰۰٬۰۰۰ تومان</div></div></div></div>
+<div class="tip" style="background:var(--bl)"><svg class="i" style="color:var(--bl2);flex:none"><use href="#shield"/></svg><span>دستبندهای پسرانه با قفل کشویی هستند تا در بازی باز نشوند.</span></div>
 </div></div>
+
+<!-- 4 NEWBORN -->
+<div class="fr"><div class="lab">۴) نوزاد <span>زیردسته</span></div><div class="ph">
+<div class="crumb">خانه › طلا کودک › نوزاد</div>
+<div class="hero" style="background:linear-gradient(140deg,#EEF5EE,#DDEBDE);min-height:140px">
+<div class="txt"><span class="pill" style="color:var(--mn2)">نوزاد</span><h1 style="font-size:19px">اولین هدیه طلا</h1><p>برای تولد، دندونی و دیدار اول.</p></div>
+<svg class="art" style="width:110px;height:110px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff8"/><use href="#p-paci"/></svg></div>
+<div class="chips" style="margin-top:14px"><span class="chip on">همه</span><span class="chip">سنجاق سینه</span><span class="chip">چشم‌نظر</span><span class="chip">وان‌یکاد</span><span class="chip">پستانک‌آویز</span></div>
+<div class="fbar"><span>بودجه ▾</span><span>دختر / پسر ▾</span><span>مرتب‌سازی ▾</span></div>
+<div class="pg" style="margin-top:14px">
+<div class="p"><span class="bd" style="color:var(--mn2)">پرفروش</span><div class="im" style="background:var(--mn)"><svg><use href="#p-eye"/></svg></div><div class="t">سنجاق چشم‌نظر<div class="w">۱٫۲ گرم</div><div class="pr">۳٬۹۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><div class="im" style="background:#F2F7F2"><svg><use href="#p-paci"/></svg></div><div class="t">پستانک‌آویز<div class="w">۱٫۵ گرم</div><div class="pr">۴٬۸۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><div class="im" style="background:#F2F7F2"><svg><use href="#p-plate"/></svg></div><div class="t">سنجاق وان‌یکاد<div class="w">۱٫۶ گرم</div><div class="pr">۴٬۱۰۰٬۰۰۰ تومان</div></div></div>
+<div class="p"><div class="im" style="background:var(--mn)"><svg><use href="#p-star"/></svg></div><div class="t">سنجاق ستاره<div class="w">۱٫۰ گرم</div><div class="pr">۲٬۹۰۰٬۰۰۰ تومان</div></div></div></div>
+<div class="box" style="background:#FBEFE6"><b>هدیه دیدار نوزاد</b><p style="margin-top:4px">همه محصولات این بخش با جعبه هدیه و کارت تبریک دست‌نویس قابل ارسال‌اند.</p><span class="btn o" style="margin-top:10px;padding:10px;font-size:13px">انتخاب جعبه هدیه</span></div>
+</div></div>
+
+<!-- 5 PRODUCT -->
+<div class="fr"><div class="lab">۵) صفحه محصول کودک <span>نمونه: گردنبند قلب</span></div><div class="ph" style="padding-bottom:22px">
+<div class="crumb">خانه › طلا کودک › دخترانه › گردنبند</div>
+<div class="gal" style="background:linear-gradient(140deg,#FCEDEE,#F3E2D4)"><span class="fav"><svg class="i" style="width:20px;height:20px"><use href="#heart"/></svg></span><svg class="big"><use href="#p-heart"/></svg><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+<div class="thumbs"><div></div><div></div><div></div><div></div></div>
+<div style="padding:14px 16px 0"><h1 style="font-size:19px">گردنبند قلب کودک ۱۸ عیار</h1>
+<div class="tags"><span class="tag" style="background:var(--mn);color:var(--mn2)">✓ ایمن برای کودک</span><span class="tag" style="background:var(--pk);color:var(--pk2)">۴ تا ۷ سال</span><span class="tag">دخترانه</span></div>
+<div class="price"><div><small>قیمت امروز</small><div class="v">۵٬۱۰۰٬۰۰۰ تومان</div></div><small>با نرخ لحظه‌ای طلا</small></div></div>
+<div class="spec"><div><b>۲٫۱ گرم</b>وزن</div><div><b>۱۸</b>عیار</div><div><b>۱۸٪</b>اجرت</div></div>
+<div class="box"><b>طول زنجیر</b><div class="sz"><span>۳۰ س‌م<br><small>۱–۳ سال</small></span><span class="on">۳۵ س‌م<br><small>۴–۷ سال</small></span><span>۴۰ س‌م<br><small>۸–۱۲ سال</small></span></div>
+<div class="eng"><span><svg class="i" style="width:16px;height:16px;vertical-align:-3px"><use href="#pen"/></svg> حک اسم پشت پلاک (اختیاری)</span><span>نام کودک…</span></div></div>
+<div class="box"><b>هدیه می‌دهید؟</b>
+<div class="gift"><span class="bx"><svg class="i"><use href="#gift"/></svg></span><div style="font-size:12px;color:var(--ink)">جعبه هدیه کلاسیک<br><small style="color:var(--mu)">۱۵۰٬۰۰۰ تومان</small></div><span class="chk">✓</span></div>
+<div class="gift"><span class="bx"><svg class="i"><use href="#pen"/></svg></span><div style="font-size:12px;color:var(--ink)">کارت تبریک دست‌نویس<br><small style="color:var(--mu)">رایگان</small></div><span class="chk"></span></div></div>
+<div class="trust"><span><svg class="i"><use href="#shield"/></svg>قفل فنری ایمن</span><span><svg class="i"><use href="#truck"/></svg>ارسال بیمه‌شده</span><span><svg class="i"><use href="#medal"/></svg>فاکتور و ضمانت</span></div>
+<div class="acc"><div>جزئیات قیمت <span>›</span></div><div>راهنمای سایز کودک <span>›</span></div><div>نگهداری و تمیزکاری <span>›</span></div></div>
+<h2>ست کنید <a>همه ›</a></h2>
+<div class="pg"><div class="p"><div class="im" style="background:#FBF0EC;height:110px"><svg><use href="#p-star"/></svg></div><div class="t">گوشواره ستاره<div class="pr">۲٬۴۰۰٬۰۰۰</div></div></div><div class="p"><div class="im" style="background:#FBF0EC;height:110px"><svg><use href="#p-bangle"/></svg></div><div class="t">النگو پاپیون<div class="pr">۷٬۸۰۰٬۰۰۰</div></div></div></div>
+<div class="sticky"><div class="pp">۵٬۲۵۰٬۰۰۰<small>با جعبه هدیه</small></div><span class="btn">افزودن به سبد</span></div>
+</div></div>
+</div>
+
+<div class="note"><h3>چه چیزی نسبت به نسخه قبل عوض شد</h3><ul>
+<li>ایموجی حذف شد؛ آیکون‌ها خطی و هم‌شکل‌اند و محصولات نقاشی شده‌اند (جای عکس).</li>
+<li>هر سه زیردسته (دخترانه، پسرانه، نوزاد) صفحه جدا دارند؛ رنگ هر کدام فقط در بنر، کاشی و نکته پایین صفحه است.</li>
+<li>مناسبت‌های ایرانی: تولد نوزاد، دندونی، جشن تکلیف، جشن مدرسه، عیدی.</li>
+<li>نوزاد فیلتر سن ندارد (همه‌اش نوزاد است) و به‌جایش «دختر / پسر» دارد.</li>
+<li>صفحه محصول: طول زنجیر بر اساس سن، حک اسم (اختیاری)، جعبه و کارت هدیه همان‌جا، و نوار ثابت «افزودن به سبد» پایین صفحه.</li>
+<li>«جزئیات قیمت» بسته است تا مشتری با عدد شلوغ نشود.</li></ul></div>
 </body></html>
