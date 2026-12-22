@@ -1,0 +1,135 @@
+/* Gold-rate board and price calculator (0.16.0). Tokens come from nozar.css. */
+body.nz-gold-page .wd-page-title{display:none !important}
+body.nz-gold-page :is(.site-content,.wd-content-area,main#main-content){padding-top:0 !important;margin-top:0 !important}
+.nz-g{color:var(--nz-ink);font-size:15px;line-height:1.8}
+.nz-g *{box-sizing:border-box}
+.nz-g :is(h1,h2,p,dl,dd,dt,ul,table){margin:0;padding:0;letter-spacing:0}
+.nz-g [hidden]{display:none !important}
+.nz-g h2{font-size:19px;font-weight:600;line-height:1.6;color:var(--nz-ink)}
+.nz-g-in{max-width:1120px;margin-inline:auto}
+.nz-g-note{font-size:13px;color:#6B655E;line-height:1.9}
+.nz-g :is(button,input){font-family:inherit}
+.nz-g :is(button,a,input):focus-visible,.nz-g-chart:focus-visible{outline:2px solid #B39260;outline-offset:2px}
+.nz-g .is-up{color:#2B6A43}.nz-g .is-down{color:#A5382A}
+.nz-g-link{display:inline-flex;align-items:center;min-height:44px;color:var(--nz-gold-text);font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.nz-g .nz-g-more{display:block;min-height:44px;margin:12px 0 0;padding:0 20px;border:1px solid #D9CBB2;border-radius:999px;background:var(--nz-surface);color:var(--nz-ink);font-size:14px;font-weight:600;cursor:pointer}
+
+/* board */
+.nz-g-band{margin:0 calc(50% - 50vw) !important;padding:28px 16px 20px;background:#2A1F18;color:#F3E6D0}
+.nz-g-band h1{font-size:22px;font-weight:600;line-height:1.6;color:#F3E6D0}
+.nz-g-band h2{font-size:15px;font-weight:500;color:#F3E6D0}
+.nz-g-unit{margin-top:14px !important;font-size:14px;color:#CDBCA3}
+.nz-g-now{display:flex;align-items:baseline;gap:8px;font-size:15px;color:#CDBCA3}
+.nz-g-now strong{font-size:clamp(42px,12.5vw,84px);font-weight:600;line-height:1.25;color:#F0D49C}
+.nz-g-band .nz-g-delta{font-size:14.5px;font-weight:500;color:#CDBCA3}
+.nz-g-band .nz-g-delta.is-up{color:#93D3A2}.nz-g-band .nz-g-delta.is-down{color:#F5A996}
+.nz-g-time{display:flex;align-items:center;gap:8px;margin-top:10px !important;font-size:13px;color:#CDBCA3}
+.nz-g-time i{width:8px;height:8px;border-radius:50%;background:#93D3A2}
+.is-off .nz-g-time i{background:#F5A996}
+.nz-g-chartbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:26px}
+.nz-g-tabs{display:flex;gap:2px}
+.nz-g .nz-g-tabs button{min-height:44px;min-width:44px;padding:0 11px;border:0;border-radius:999px;background:none;color:#CDBCA3;font-size:13.5px;font-weight:500;cursor:pointer}
+.nz-g .nz-g-tabs button:hover{color:#fff}
+.nz-g .nz-g-tabs button[aria-pressed=true]{background:#F3E6D0;color:#2A1F18}
+.nz-g-chart{position:relative;direction:ltr;height:250px;margin-top:8px;touch-action:pan-y;border-radius:8px}
+.nz-g-chart svg{display:block;width:100%;height:100%}
+.nz-g-chart text{fill:#CDBCA3;font-size:12px}
+.nz-g-chart .g{stroke:rgba(243,230,208,.14)}
+.nz-g-chart .l{fill:none;stroke:#E8C98E;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.nz-g-chart circle{fill:#E8C98E;stroke:#2A1F18;stroke-width:2}
+.nz-g-chart .h line{stroke:#F3E6D0;stroke-opacity:.5}
+.nz-g-tip{position:absolute;pointer-events:none;direction:rtl;padding:6px 12px;border-radius:8px;background:#FBF8F3;color:#1E1D1B;font-size:13px;line-height:1.7;white-space:nowrap}
+.nz-g-tip b{display:block;font-size:15px;font-weight:600}
+.nz-g-tip span{color:#6B655E}
+.nz-g .nz-g-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;direction:rtl;padding:0 24px;text-align:center;font-size:14px;color:#CDBCA3}
+.nz-g-days dl{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--nz-border)}
+.nz-g-days dl>div{padding:16px 0}
+.nz-g-days dl>div:nth-child(even){padding-inline-start:16px;border-inline-start:1px solid var(--nz-border)}
+.nz-g-days dl>div:nth-child(n+3){border-top:1px solid var(--nz-border)}
+.nz-g-days dt,.nz-g-eq dt{font-size:13.5px;font-weight:400;color:#6B655E}
+.nz-g-days dd{font-size:17px;font-weight:500}
+.nz-g-days .is-main dd{font-size:22px;font-weight:600}
+.nz-g-two{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-block:32px 48px}
+.nz-g .nz-g-table{width:100%;font-variant-numeric:tabular-nums;margin-top:8px;border-collapse:collapse;font-size:12.5px}
+.nz-g .nz-g-table :is(th,td){padding:11px 2px;border:0;border-bottom:1px solid var(--nz-border);background:none;text-align:start;font-size:inherit;font-weight:400;white-space:nowrap;text-transform:none;color:var(--nz-ink-2)}
+.nz-g .nz-g-table thead th{color:#6B655E}
+.nz-g .nz-g-table tbody td:nth-child(2){font-weight:600;color:var(--nz-ink)}
+.nz-g .nz-g-table td.is-up{color:#2B6A43}.nz-g .nz-g-table td.is-down{color:#A5382A}
+.nz-g-two aside{align-self:start;padding:20px;border-radius:16px;background:var(--nz-surface-2)}
+.nz-g-eq{margin:6px 0 12px !important}
+.nz-g-eq>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #DACDB8}
+.nz-g-eq dd{font-weight:600}
+.nz-g-links{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:14px !important}
+
+/* calculator */
+#nz-gold-calc{padding:28px 0 48px}
+.nz-c-head{max-width:640px;margin-bottom:22px}
+.nz-c-head h1{margin-bottom:6px !important;font-size:28px;font-weight:600;line-height:1.5;color:var(--nz-ink)}
+.nz-c-head p{color:var(--nz-ink-2)}
+.nz-c-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.nz-c-form{margin:0}
+.nz-c-ratehead{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.nz-c-form label{margin:0;font-size:14px;font-weight:500;color:var(--nz-ink)}
+.nz-c-ratehead button{min-height:44px;padding:0;border:0;background:none;color:var(--nz-gold-text);font-size:13.5px;font-weight:600;cursor:pointer}
+.nz-c-input{position:relative;display:block}
+.nz-g .nz-c-input input{width:100%;height:50px;margin:0;padding:0 14px 0 58px;border:1px solid #D9CBB2;border-radius:12px;background:#fff;box-shadow:none;color:var(--nz-ink);font-size:18px;font-weight:600;text-align:right}
+.nz-g .nz-c-input input:focus{border-color:var(--nz-gold-text);outline:2px solid rgba(122,92,48,.25);outline-offset:0}
+.nz-g .nz-c-input input[aria-invalid=true]{border-color:#A5382A}
+.nz-c-input i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:#6B655E;pointer-events:none}
+.nz-g .nz-c-input--big input{height:64px;font-size:27px}
+#nz-c-slider{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;padding:0;border:0;background:none;cursor:pointer;direction:rtl}
+#nz-c-slider::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to left,#B39260 var(--p),#E3D8C6 var(--p))}
+#nz-c-slider::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to left,#B39260 var(--p),#E3D8C6 var(--p))}
+#nz-c-slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border:3px solid #FBF8F3;border-radius:50%;background:#1E1D1B;box-shadow:0 1px 5px rgba(30,20,10,.35)}
+#nz-c-slider::-moz-range-thumb{width:20px;height:20px;border:3px solid #FBF8F3;border-radius:50%;background:#1E1D1B;box-shadow:0 1px 5px rgba(30,20,10,.35)}
+.nz-c-ends{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#6B655E}
+.nz-c-ends [data-c=diff]{font-weight:600;color:var(--nz-gold-text);text-align:center}
+.nz-c-ends.is-off :is([data-c=min],[data-c=max]){display:none}
+.nz-c-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:20px 0 10px}
+.nz-c-field label{display:block;margin-bottom:4px}
+.nz-g .nz-c-error{margin-top:8px;font-size:14px;font-weight:500;color:#A5382A}
+.nz-c-bill{align-self:start;padding:20px;border:1px solid var(--nz-border);border-radius:20px;background:var(--nz-surface)}
+.nz-c-totallabel{font-size:14px;color:#6B655E}
+.nz-c-total{display:flex;align-items:baseline;gap:8px;color:#6B655E}
+.nz-c-total output{font-size:clamp(32px,9.5vw,46px);font-weight:600;line-height:1.35;color:var(--nz-ink)}
+.nz-c-bar{display:flex;gap:2px;height:14px;margin:14px 0 8px;border-radius:4px;overflow:hidden}
+.nz-c-bar i{flex:0 1 0;min-width:3px;background:var(--c)}
+[data-part=raw]{--c:#B8862F}[data-part=making]{--c:#A63D2A}[data-part=profit]{--c:#009696}[data-part=tax]{--c:#6B3FA0}
+.nz-c-bill dl>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--nz-border)}
+.nz-c-bill dt{display:flex;align-items:center;gap:8px;font-weight:400;color:var(--nz-ink-2)}
+.nz-c-bill dt::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.nz-c-bill dd{font-weight:600}
+.nz-c-per{margin-top:12px !important;font-size:13.5px;color:var(--nz-ink-2)}
+.nz-c-products{margin-top:40px}
+.nz-c-products ul{display:grid;grid-template-columns:minmax(0,1fr);margin-top:10px;list-style:none;column-gap:40px}
+.nz-c-products li{margin:0;border-bottom:1px solid var(--nz-border)}
+.nz-c-products a{display:flex;align-items:center;gap:12px;padding:12px 0;color:var(--nz-ink);text-decoration:none}
+.nz-c-pic{flex:none;width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--nz-surface-2)}
+.nz-c-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.nz-c-products b{display:block;font-size:14px;font-weight:600;line-height:1.7}
+.nz-c-products small{display:block;font-size:12.5px;color:#6B655E}
+.nz-c-products small.is-up{color:#2B6A43}.nz-c-products small.is-down{color:#A5382A}
+.nz-c-name{flex:1;min-width:0}
+.nz-c-price{flex:none;text-align:end}
+.nz-c-board{margin-top:20px !important}
+
+@media(min-width:768px){
+	.nz-g-band{padding:44px 24px 28px}
+	.nz-g-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+	.nz-g-band h1{font-size:28px}
+	.nz-g-chart{height:330px}
+	.nz-g-days dl{grid-template-columns:repeat(4,1fr)}
+	.nz-g-days dl>div{padding:22px 0}
+	.nz-g-days dl>div:nth-child(n){border-top:0}
+	.nz-g-days dl>div:nth-child(n+2){padding-inline-start:24px;border-inline-start:1px solid var(--nz-border)}
+	.nz-g-days dd,.nz-g-days .is-main dd{font-size:24px}
+	.nz-g .nz-g-table{font-size:15px}
+	.nz-c-head h1{font-size:36px}
+	.nz-c-products ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:960px){
+	.nz-g-two{grid-template-columns:minmax(0,1fr) 340px;gap:56px}
+	#nz-gold-calc{padding-top:44px}
+	.nz-c-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+	.nz-c-bill{padding:28px}
+}

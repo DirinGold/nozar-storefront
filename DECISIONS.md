@@ -55,3 +55,10 @@
 - Filters `?nz_age=` and `?nz_occ=` are generic taxonomy filters in inc/shop.php (kept on sort, shown as chips).
 - Product page: age tags, gift box / card choice (adds the existing add-on products as separate cart lines), size guide (approximate values).
 - Not built: name engraving (needs a price decision), chain length choice (needs variable products), WoodMart sticky add-to-cart is a theme setting.
+
+## 0.16.0: gold-rate board and price calculator (built, not installed yet)
+- Two shortcodes in `inc/gold.php`: `[nz_gold_board]` (page «تابلوی نرخ لحظه‌ای طلا») and `[nz_gold_calc]` (page «محاسبه‌گر قیمت طلا»). Each goes alone in its own WordPress page.
+- Rate, profit and tax defaults are read from Gold Engine (`Nozar_Rate_Provider::current()`, `Nozar_Pricing::policy_from_settings()`). When the engine has no confirmed rate, no live rate is shown.
+- Gold Engine stores only the latest rate, so the theme records each new one in the option `nz_gold_history` (400 days, plus 48 hours of intraday points). History starts on the day of installation; nothing is invented for earlier days. Test-mode (mock) rates are not recorded.
+- The calculator uses the engine's formula and rounding (compared on 3000 random cases, no difference). Changing the rate there recalculates a what-if list of the shop's products inside that page only; real prices, cart and orders are not touched.
+- Coin prices are not shown: Gold Engine has no source for them. 24k and mesghal are derived from the 18k rate.
