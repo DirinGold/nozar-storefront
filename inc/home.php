@@ -421,27 +421,17 @@ function nozar_child_home_card( $id ) {
 	$num    = function ( $n, $d ) {
 		return nozar_child_fa_digits( rtrim( rtrim( number_format( (float) $n, $d, '.', '' ), '0' ), '.' ) );
 	};
-	$facts  = array();
-	$terms = wp_get_post_terms( $id, 'product_cat', array( 'fields' => 'names' ) );
-	$cats   = is_wp_error( $terms ) ? '' : implode( ' ', $terms );
-	foreach ( nozar_child_product_types() as $word ) {
-		if ( false !== mb_strpos( $cats, $word ) ) {
-			$facts[] = $word;
-			break;
-		}
-	}
-	$facts[] = 'وزن ' . $num( $p->get_meta( '_nozar_weight' ), 3 ) . ' گرم';
-	$making  = $p->get_meta( '_nozar_making_percent' );
-	if ( '' !== $making && null !== $making ) {
-		$facts[] = 'اجرت ' . $num( $making, 2 ) . '٪';
-	}
+	// Homepage cards only: disclose the stored weight, not the category or making fee.
+	// An absent weight is not represented as a fictitious zero.
+	$weight = $p->get_meta( '_nozar_weight' );
+	$fact = is_numeric( $weight ) && (float) $weight > 0 ? 'وزن ' . $num( $weight, 3 ) . ' گرم' : '';
 	$price = (float) $p->get_price();
 	$url   = esc_url( $p->get_permalink() );
 	$can   = $price > 0 && $p->is_purchasable() && $p->is_in_stock() && $p->is_type( 'simple' );
 	return '<li class="nz-n-card"><a class="nz-n-card__p" href="' . $url . '" tabindex="-1" aria-hidden="true">' . $p->get_image( 'woocommerce_thumbnail', array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(min-width:1025px) 25vw, (min-width:768px) 30vw, 40vw' ) ) . '</a>'
-		. '<div class="nz-n-card__b"><p class="nz-n-facts"><span>' . implode( '</span><span>', array_map( 'esc_html', $facts ) ) . '</span></p>'
+		. '<div class="nz-n-card__b">' . ( $fact ? '<p class="nz-n-facts"><span>' . esc_html( $fact ) . '</span></p>' : '' )
 		. '<h3><a href="' . $url . '">' . esc_html( $p->get_name() ) . '</a></h3><p class="nz-n-state">' . ( $p->is_featured() ? 'منتخب نوزر' : 'موجود' ) . '</p>'
-		. '<div class="nz-n-buy"><p>' . ( $price > 0 ? '<small>قیمت نهایی با مالیات</small><strong>' . esc_html( nozar_child_fa_digits( number_format( $price, 0, '.', '٬' ) ) ) . '</strong> <span>تومان</span>' : '<small>قیمت لحظه‌ای فعلاً در دسترس نیست</small>' ) . '</p>'
+		. '<div class="nz-n-buy"><p>' . ( $price > 0 ? '<strong>' . esc_html( nozar_child_fa_digits( number_format( $price, 0, '.', '٬' ) ) ) . '</strong> <span>تومان</span>' : '<small>قیمت لحظه‌ای فعلاً در دسترس نیست</small>' ) . '</p>'
 		. ( $can ? '<a class="nz-n-add add_to_cart_button ajax_add_to_cart product_type_simple" href="' . esc_url( $p->add_to_cart_url() ) . '" data-quantity="1" data-product_id="' . (int) $id . '" data-product_sku="' . esc_attr( $p->get_sku() ) . '" rel="nofollow" aria-label="' . esc_attr( 'افزودن ' . $p->get_name() . ' به سبد خرید' ) . '">افزودن</a>' : '' )
 		. '</div></div></li>';
 }

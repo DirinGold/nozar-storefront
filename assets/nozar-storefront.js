@@ -10,8 +10,8 @@
 		const parent = document.querySelector('.whb-header');
 		const bottom = document.querySelector('#nz-sf-bottom');
 		const menu = document.querySelector('#nz-sf-menu');
-		if (!header || !parent || !menu || !bottom || typeof menu.showModal !== 'function') return;
-		parent.before(header);
+		if (!header || (!parent && !header.hasAttribute('data-nz-server-rendered')) || !menu || !bottom || typeof menu.showModal !== 'function') return;
+		if (parent) parent.before(header); // Legacy fallback only.
 		header.hidden = false;
 		bottom.hidden = false;
 		document.body.classList.add('nz-sf-active');
@@ -29,6 +29,38 @@
 		function placeSearch() { (mobile.matches ? slot : desk).append(form); }
 		placeSearch();
 		mobile.addEventListener('change', function () { if (menu.open) menu.close(); placeSearch(); });
+		// Native details supports click, touch and keyboard without JavaScript.
+		// Hover is an enhancement only for a fine pointer on desktop.
+		const mega = header.querySelector('.nz-sf-mega');
+		if (mega) {
+			const summary = mega.querySelector('summary');
+			const fine = window.matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine)');
+			let timer;
+			const cancel = () => window.clearTimeout(timer);
+			mega.addEventListener('pointerenter', () => {
+				cancel();
+				if (fine.matches) timer = window.setTimeout(() => { mega.open = true; }, 170);
+			});
+			mega.addEventListener('pointerleave', () => {
+				cancel();
+				if (fine.matches) timer = window.setTimeout(() => {
+					if (!mega.contains(document.activeElement) || document.activeElement === summary) mega.open = false;
+				}, 220);
+			});
+			mega.addEventListener('focusout', e => {
+				if (!mega.contains(e.relatedTarget) && !mega.matches(':hover')) { cancel(); mega.open = false; }
+			});
+			summary.addEventListener('click', cancel);
+			mega.addEventListener('keydown', e => {
+				if (e.key === 'Escape' && mega.open) {
+					e.preventDefault(); cancel(); mega.open = false; summary.focus();
+				}
+			});
+			document.addEventListener('pointerdown', e => {
+				if (!mega.contains(e.target)) { cancel(); mega.open = false; }
+			});
+			mobile.addEventListener('change', () => { cancel(); mega.open = false; });
+		}
 		let previous = null;
 		function close() { if (menu.open) menu.close(); }
 		document.addEventListener('click', function (e) {

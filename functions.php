@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.18.1' );
+define( 'NOZAR_CHILD_VERSION', '0.19.1' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -31,17 +31,31 @@ add_action( 'wp_head', function () {
 }, 1 );
 
 /**
- * Speed: Slider Revolution and WPBakery assets are not used on product, cart and checkout pages.
+ * Speed: retain existing product/cart/checkout exclusions; extend only to the native Nozar homepage.
  * Set the NOZAR_KEEP_BUILDER_ASSETS constant (wp-config.php) to true to turn this off if something breaks.
  */
+/** Avoid dropping builders if the home content is replaced with builder shortcodes/blocks. */
+function nozar_child_native_home() {
+	if ( ! is_front_page() ) return false;
+	$page = get_queried_object();
+	$content = $page instanceof WP_Post ? $page->post_content : '';
+	return has_shortcode( $content, 'nz_home_hero' ) && has_shortcode( $content, 'nz_home_products' )
+		&& ! preg_match( '/(?:\[(?:vc_|wpb_|rev_slider|revslider|rs_)[^\]]*|wp:.*(?:revslider|wpbakery))/i', $content );
+}
 $nozar_drop_builder_assets = function () {
 	if ( defined( 'NOZAR_KEEP_BUILDER_ASSETS' ) && NOZAR_KEEP_BUILDER_ASSETS ) {
 		return;
 	}
-	if ( ! function_exists( 'is_product' ) || ! ( is_product() || is_cart() || is_checkout() ) ) {
+	$native_home = nozar_child_native_home();
+	if ( ! function_exists( 'is_product' ) || ! ( is_product() || is_cart() || is_checkout() || $native_home ) ) {
 		return;
 	}
-	foreach ( array( 'sr7css', 'tp-tools', 'sr7', 'js_composer_front', 'vc_woocommerce-add-to-cart-js', 'wpb_composer_front_js' ) as $handle ) {
+	$handles = array( 'sr7css', 'tp-tools', 'sr7', 'js_composer_front', 'vc_woocommerce-add-to-cart-js', 'wpb_composer_front_js' );
+	if ( $native_home ) {
+		// Additional actual Revolution style handles observed on staging 0.18.1.
+		$handles = array_merge( $handles, array( 'revslider-material-icons', 'revslider-basics-css', 'revbuilder-ddTP' ) );
+	}
+	foreach ( $handles as $handle ) {
 		wp_dequeue_style( $handle );
 		wp_dequeue_script( $handle );
 	}
@@ -50,6 +64,10 @@ $nozar_drop_builder_assets = function () {
 add_action( 'wp_enqueue_scripts', $nozar_drop_builder_assets, 100 );
 add_action( 'wp_print_styles', $nozar_drop_builder_assets, 100 );
 add_action( 'wp_print_scripts', $nozar_drop_builder_assets, 100 );
+// Footer dequeue is scoped to the native homepage; existing product behavior stays intact.
+add_action( 'wp_print_footer_scripts', function () use ( $nozar_drop_builder_assets ) {
+	if ( nozar_child_native_home() ) $nozar_drop_builder_assets();
+}, 1 );
 
 /**
  * Buy row: add-to-cart (about 60%) + Try-On (about 40%) side by side, without touching the Try-On plugin.
@@ -183,67 +201,28 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 1000 );
 
 /**
- * 0.8.2: gold-rate strip (home, shop, category pages).
- * The number must come from Gold Engine. No public function/option of the plugin is known to this theme, so the
- * value is read through a filter: add_filter( 'nozar_child_gold_rate_18', fn() => <toman per gram> ) from a
- * Gold Engine accessor. Without it a clearly marked placeholder is printed. Nothing is computed or hardcoded here.
- */
-/**
- * 0.12.3: read the 18k gram rate from Gold Engine itself, without touching its code and without knowing its internals.
- * Gold Engine prints «قیمت روز طلا: X تومان / هر گرم طلای ۱۸ عیار» on the product page (woocommerce_single_product_summary,
- * priority 4). We run the callbacks other plugins registered on that exact hook/priority for an 18k product, capture
- * what they print and take the number from it. Nothing is computed or stored here except a 60 s cache of what was read.
- * If the plugin prints nothing (rate unavailable, fail-closed) there is no number and the strip shows its placeholder.
+ * 0.19: read the same authoritative provider used by the rate board (inc/gold.php).
+ * Do not invoke product summary callbacks outside a product request or cache their HTML.
+ * No rate is synthesized, and this display accessor never supplies WooCommerce prices.
  */
 function nozar_child_read_gold_rate_18() {
-	$cached = get_transient( 'nz_rate18' );
-	if ( false !== $cached ) {
-		return $cached ? (float) $cached : null;
+	if ( ! class_exists( 'Nozar_Rate_Provider' ) ) {
+		return null;
 	}
-	$value = null;
-	global $wp_filter, $product, $post;
-	$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids', 'meta_key' => '_nozar_karat', 'meta_value' => '18', 'no_found_rows' => true ) );
-	if ( $ids && isset( $wp_filter['woocommerce_single_product_summary'] ) && isset( $wp_filter['woocommerce_single_product_summary']->callbacks[4] ) ) {
-		$saved_product = $product;
-		$saved_post    = $post;
-		$post          = get_post( $ids[0] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-		setup_postdata( $post );
-		$product = wc_get_product( $ids[0] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-		foreach ( $wp_filter['woocommerce_single_product_summary']->callbacks[4] as $cb ) {
-			$fn = $cb['function'];
-			try {
-				$ref  = is_array( $fn ) ? new ReflectionMethod( $fn[0], $fn[1] ) : new ReflectionFunction( $fn );
-				$file = str_replace( '\\', '/', (string) $ref->getFileName() );
-			} catch ( Throwable $e ) {
-				continue;
-			}
-			if ( false !== strpos( $file, '/plugins/woocommerce/' ) || false !== strpos( $file, '/themes/' ) ) {
-				continue; // only other plugins' callbacks (Gold Engine), never WooCommerce / WoodMart / this theme
-			}
-			ob_start();
-			try {
-				call_user_func( $fn );
-			} catch ( Throwable $e ) {
-				ob_end_clean();
-				continue;
-			}
-			$html = ob_get_clean();
-			$text = strtr( wp_strip_all_tags( $html ), array( '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9', '٬' => ',' ) );
-			if ( false !== strpos( $text, 'قیمت روز طلا' ) && false !== strpos( $text, '18' ) && preg_match( '/(\d[\d,]{5,})\s*تومان/u', $text, $m ) ) {
-				$value = (float) str_replace( ',', '', $m[1] );
-				break;
-			}
-		}
-		$product = $saved_product; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-		$post    = $saved_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-		if ( $saved_post instanceof WP_Post ) {
-			setup_postdata( $saved_post );
-		} else {
-			wp_reset_postdata();
-		}
+	$current = Nozar_Rate_Provider::current();
+	return is_array( $current ) && isset( $current['rate'] ) && is_numeric( $current['rate'] ) && (float) $current['rate'] > 0
+		? (float) $current['rate'] : null;
+}
+
+/** Historical observation for the top strip only; never feed this into pricing or cart. */
+function nozar_child_last_display_rate() {
+	$history = get_option( 'nz_gold_history', array() );
+	$ticks = isset( $history['ticks'] ) && is_array( $history['ticks'] ) ? $history['ticks'] : array();
+	$last = $ticks ? end( $ticks ) : null;
+	if ( ! is_array( $last ) || ! isset( $last[0], $last[1] ) || ! is_numeric( $last[0] ) || ! is_numeric( $last[1] ) || $last[0] <= 0 || $last[0] > time() || $last[1] <= 0 ) {
+		return null;
 	}
-	set_transient( 'nz_rate18', $value ? $value : 0, $value ? 60 : 30 );
-	return $value;
+	return $last;
 }
 add_filter( 'nozar_child_gold_rate_18', function ( $v ) {
 	return null === $v ? nozar_child_read_gold_rate_18() : $v;
@@ -262,7 +241,14 @@ add_action( 'wp_body_open', function () {
 		$num = '';
 		$cls = 'nz-rate-strip nz-rate-strip--placeholder';
 	}
-	echo '<div class="' . esc_attr( $cls ) . '">' . $icon . '<span class="nz-rate-strip__a">' . ( $num ? 'نرخ روز طلا: ' . $num . ' تومان' : 'نرخ طلا در حال حاضر در دسترس نیست' ) . '</span><span class="nz-rate-strip__sep"></span><span class="nz-rate-strip__b">هر گرم ۱۸ عیار</span></div>';
+	// A stale observation has its own explicit wording and Tehran timestamp.
+	$label = $num ? 'نرخ روز طلا: ' . $num . ' تومان' : 'نرخ طلا در حال حاضر در دسترس نیست';
+	if ( ! $num && ( $last = nozar_child_last_display_rate() ) ) {
+		$label = 'آخرین نرخ ثبت‌شده: ' . nozar_child_fa_digits( number_format( (float) $last[1], 0, '.', '٬' ) ) . ' تومان (غیرلحظه‌ای)';
+		$label .= ' · ' . nozar_child_fa_digits( wp_date( 'Y/m/d H:i', (int) $last[0], new DateTimeZone( 'Asia/Tehran' ) ) );
+		$cls .= ' nz-rate-strip--historical';
+	}
+	echo '<div class="' . esc_attr( $cls ) . '">' . $icon . '<span class="nz-rate-strip__a">' . esc_html( $label ) . '</span><span class="nz-rate-strip__sep"></span><span class="nz-rate-strip__b">هر گرم ۱۸ عیار</span></div>';
 }, 1 );
 
 // 0.8.2: «عیار · وزن» under the price on product cards (read-only Gold Engine meta, display only).

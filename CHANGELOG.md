@@ -29,3 +29,10 @@
 - Repair broken WoodMart wishlist attachment setting by creating a real wishlist page (DB configuration recorded separately). Existing wishlist and share link verified.
 - 0.18.1 live QA refinement: hide mobile controls on desktop, size icon buttons, separate mobile hero image from copy, reorder category menu, fix icon accessibility names and skip links, hide obsolete mobile drawer from accessibility tree.
 - Deployed 0.18.1 to staging, verified desktop and 320px preview, existing product price, cart, menu, search, wishlist and assistant launch. No checkout submission or pricing/Gold Engine/plugin changes. See design/storefront-0.18.1-deployment.md for scope, rollback and remaining checks.
+
+
+## 0.19.1 — 2026-12-24
+- Home-only weight metadata, actual price retained; desktop hover/click/keyboard mega menu built from WooCommerce categories.
+- Native homepage response replacement removes duplicate parent navigation/footer credits and title before delivery; guarded fallback and scoped builder asset exclusions. Fix obsolete WoodMart mobile-navigation script on successful replacement.
+- Read-only canonical rate accessor and clearly timestamped historical display fallback; no pricing, checkout or product-detail logic changes.
+- Deployed 0.19.0 and 0.19.1 on staging; desktop, home search, price parity, category link and menu verified. No actual-device mobile or checkout test; one admin-session Revolution style remains. See design/storefront-0.19.1-deployment.md for full validation and rollback.

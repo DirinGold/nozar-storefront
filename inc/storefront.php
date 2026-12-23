@@ -65,8 +65,11 @@ function nz_sf_link( $url, $label, $class = '', $icon = '' ) {
 	return '<a class="' . esc_attr( $class ) . '" aria-label="' . esc_attr( $label ) . '" href="' . esc_url( $url ) . '">' . ( $icon ? nz_sf_icon( $icon ) : '' ) . '<span>' . esc_html( $label ) . '</span></a>';
 }
 function nz_sf_terms( $parent = 0 ) {
+	// Both desktop and mobile menus use the same request-local taxonomy data.
+	static $cache = array();
+	if ( isset( $cache[ $parent ] ) ) return $cache[ $parent ];
 	$t = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $parent, 'hide_empty' => false, 'exclude' => array( absint( get_option( 'default_product_cat' ) ) ) ) );
-	return is_wp_error( $t ) ? array() : $t;
+	return $cache[ $parent ] = is_wp_error( $t ) ? array() : $t;
 }
 function nz_sf_cart_badge() {
 	$n = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
@@ -79,8 +82,8 @@ add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
 function nz_sf_search() {
 	return '<form class="nz-sf-search" role="search" action="' . esc_url( home_url( '/' ) ) . '" method="get"><label class="screen-reader-text" for="nz-sf-q">جست‌وجوی محصولات</label><input id="nz-sf-q" name="s" type="search" placeholder="جست‌وجوی محصول" required autocomplete="off" maxlength="80"><input type="hidden" name="post_type" value="product"><button type="submit" aria-label="جست‌وجو">' . nz_sf_icon( 'search' ) . '</button></form>';
 }
-/** Header is moved into the parent header's exact location by the deferred script.
- * Parent markup is retained as a fallback and for WoodMart's cart/wishlist JS.
+/** Render once. On the native homepage the response adapter places the shell before
+ * delivery; on other pages and unexpected parent markup the 0.18 fallback stays available.
  */
 add_action( 'wp_footer', function () {
 	if ( ! nz_sf_enabled() ) return;
@@ -100,7 +103,7 @@ add_action( 'wp_footer', function () {
 		if ( false !== strpos( $t->name, 'فانتزی' ) ) $collections = get_term_link( $t );
 	}
 	?>
-	<header id="nz-sf-header" class="nz-sf-header" dir="rtl" tabindex="-1" hidden>
+	<!--nz-sf-header-start--><header id="nz-sf-header" class="nz-sf-header" dir="rtl" tabindex="-1" hidden>
 		<div class="nz-sf-top">
 			<button class="nz-sf-mobile nz-sf-icon" type="button" data-nz-open="categories" aria-label="منوی دسته‌بندی‌ها" aria-expanded="false" aria-controls="nz-sf-menu"><?php echo nz_sf_icon( 'menu' ); ?></button>
 			<a class="nz-sf-brand" href="<?php echo esc_url( $u['home'] ); ?>" aria-label="نوزر – خانه"><span lang="fa">نوزر</span><small lang="en" dir="ltr">NOZAR</small></a>
@@ -113,10 +116,23 @@ add_action( 'wp_footer', function () {
 			</div>
 		</div>
 		<nav class="nz-sf-nav" id="nz-sf-nav" aria-label="منوی اصلی" tabindex="-1">
-			<button type="button" data-nz-open="categories" aria-controls="nz-sf-menu" aria-expanded="false">خرید طلا <?php echo nz_sf_icon( 'grid' ); ?></button>
+			<details class="nz-sf-mega">
+				<summary>خرید طلا <span aria-hidden="true">⌄</span></summary>
+				<div class="nz-sf-mega-panel">
+					<div class="nz-sf-mega-top"><?php echo nz_sf_link( $u['shop'], 'مشاهده همه محصولات', '', 'grid' ); ?></div>
+					<div class="nz-sf-mega-grid">
+						<?php foreach ( $cats as $t ) : ?>
+							<div class="nz-sf-mega-group">
+								<?php echo nz_sf_link( get_term_link( $t ), $t->name, 'nz-sf-mega-title' ); ?>
+								<?php foreach ( nz_sf_terms( $t->term_id ) as $k ) echo nz_sf_link( get_term_link( $k ), nozar_child_cat_short( $k->name, $t->name ) ); ?>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			</details>
 			<?php echo nz_sf_link( $collections, 'مجموعه‌ها' ) . nz_sf_link( $u['gift'], 'هدیه' ) . nz_sf_link( $low, 'کم‌اجرت' ) . nz_sf_link( $u['try'], 'پرو مجازی' ) . nz_sf_link( $u['guide'], 'راهنمای خرید' ); ?>
 		</nav>
-	</header>
+	</header><!--nz-sf-header-end-->
 	<dialog id="nz-sf-menu" class="nz-sf-dialog" dir="rtl" aria-labelledby="nz-sf-menu-title">
 		<div class="nz-sf-dialog-head"><h2 id="nz-sf-menu-title">خرید طلا</h2><button class="nz-sf-icon" type="button" data-nz-close aria-label="بستن منو"><?php echo nz_sf_icon( 'close' ); ?></button></div>
 		<div id="nz-sf-search-slot"></div>
@@ -149,7 +165,7 @@ function nz_sf_footer_html() {
 	return '<div class="nz-sf-footer" dir="rtl"><div class="nz-sf-footer-brand"><b>نوزر</b><p>انتخاب طلا، با آگاهی و سلیقه شما.</p></div><div><h2>خرید</h2>' . nz_sf_link( $u['shop'], 'همه محصولات' ) . nz_sf_link( $u['gift'], 'انتخاب هدیه' ) . nz_sf_link( $u['try'], 'پرو مجازی' ) . '</div><div><h2>راهنما و حساب</h2>' . nz_sf_link( $u['guide'], 'راهنمای خرید' ) . nz_sf_link( $u['rate'], 'تابلوی نرخ طلا' ) . nz_sf_link( $u['calc'], 'محاسبه‌گر' ) . nz_sf_link( $u['account'], 'پیگیری سفارش‌ها' ) . nz_sf_link( $privacy, 'حریم خصوصی' ) . '</div><p class="nz-sf-copyright">© نوزر · تمامی حقوق محفوظ است.</p></div>';
 }
 add_action( 'wp_footer', function () {
-	if ( nz_sf_enabled() ) echo '<template id="nz-sf-footer-template">' . nz_sf_footer_html() . '</template>';
+	if ( nz_sf_enabled() ) echo '<!--nz-sf-footer-start--><template id="nz-sf-footer-template">' . nz_sf_footer_html() . '</template><!--nz-sf-footer-end-->';
 }, 16 );
 
 /** Gift navigation is generated only for catalog terms assigned to products. */
@@ -185,3 +201,5 @@ add_action( 'wp_enqueue_scripts', function () {
 	// Configure the header rate link using a published page, never a hard-coded post ID.
 	wp_add_inline_script( 'nozar-storefront', 'window.nzSfRateUrl=' . wp_json_encode( nz_sf_urls()['rate'] ) . ';', 'before' );
 }, 1002 );
+
+require_once __DIR__ . '/storefront-response.php';
