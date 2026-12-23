@@ -184,3 +184,21 @@ body.home .entry-content > .nz-h-gift{margin-top:12px}
  .nz-n-card__b{padding:12px}
  .nz-n-tools{grid-template-columns:minmax(0,1fr) 220px}
 }
+
+/* 0.17.2: WoodMart/browser search styles can reset input to content-box.
+   Keep the input's padding inside its grid cell, align both controls, and
+   let the smallest phones stack the controls rather than clip the labels. */
+.nz-n-products .nz-n-tools{align-items:center;min-width:0}
+.nz-n-products .nz-n-tools>label{min-width:0;max-width:100%;width:100%;margin:0}
+.nz-n-products .nz-n-tools :is(input[type=search],select){
+ box-sizing:border-box !important;display:block;width:100%;min-width:0;max-width:100%;height:44px;
+ margin:0;line-height:normal;font-size:13px;
+}
+.nz-n-products .nz-n-tools input[type=search]{padding:0 30px 0 8px;text-overflow:ellipsis}
+.nz-n-products .nz-n-tools .nz-n-si{top:50%;transform:translateY(-50%)}
+@media(max-width:767px){
+ .nz-n-products .nz-n-tools{grid-template-columns:minmax(0,1fr) minmax(0,124px)}
+}
+@media(max-width:340px){
+ .nz-n-products .nz-n-tools{grid-template-columns:minmax(0,1fr)}
+}

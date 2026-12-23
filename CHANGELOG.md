@@ -15,3 +15,8 @@
 - Header retains live gold rate, product cards retain the actual final price. Removed duplicate rate and homepage budget section (the shop's underlying filter remains intact).
 - Installed on the test site, including page 168 content from design/home-0.17.1.html. Verified six links, no duplicate rate/budget/shop CTA, zero section margins, hidden BR nodes and ascending price sorting. Desktop browser measured category section from 763px to 316px; product section from 1254px to 685px. Mobile actual-device visual verification and complete checkout are pending. JavaScript syntax and ZIP integrity checked; independent PHP lint unavailable locally.
 - Rollback: reinstall 0.17.0 package and restore design/home-0.17.0.html to the homepage, or use the WordPress page revision. Gold Engine and product-page logic unchanged.
+
+## 0.17.2 — 2026-12-23
+- Fix overlapping homepage product search and sort controls. Live DOM showed input content-box sizing added 38px beyond its track. Enforce scoped border-box, 44px equal heights, bounded labels, short placeholder, and stacked controls at viewport widths <=340px. No CSS outside homepage product tools affected.
+- Fix product detail spec chips: use centered inline-flex for all four chips, consistent box sizing and minimum heights; remove double category-link padding and inherited mobile min-height mismatch. Product title, pricing and purchase logic unchanged.
+- Installed on the staging site; measured desktop control gap 6px and no overlap; WordPress mobile preview at 320px showed both controls 275px wide and 44px high, no overlap. Product chips measured 44px each on mobile, text center offsets within 1px. ZIP integrity passes. WordPress page content unchanged. Physical device verification not performed.

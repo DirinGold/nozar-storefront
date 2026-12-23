@@ -4,7 +4,7 @@ Theme URI:    https://test.irnshop.com
 Description:  Child theme of WoodMart for the Nozar gold storefront. CSS and small hooks only; no pricing logic.
 Author:       Nozar
 Template:     woodmart
-Version:      0.17.1
+Version:      0.17.2
 Text Domain:  nozar-child
 */
 /* Styles live in assets/nozar.css (enqueued from functions.php) so they load after WoodMart's own CSS. */

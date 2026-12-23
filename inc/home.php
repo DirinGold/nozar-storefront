@@ -497,7 +497,7 @@ add_shortcode( 'nz_home_products', function ( $atts ) {
 	}
 	return '<section class="nz-n-sec nz-n-products" data-api="' . esc_url( rest_url( 'nozar/v1/products' ) ) . '">'
 		. '<h2>' . esc_html( $a['title'] ) . '</h2>'
-		. '<form class="nz-n-tools" role="search"><label class="nz-n-search"><span class="screen-reader-text">جست‌وجوی محصول</span>' . nozar_child_svg( '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/>', 'nz-n-si' ) . '<input type="search" id="nz-n-q" placeholder="جست‌وجوی نام یا کد محصول" autocomplete="off" maxlength="60" enterkeyhint="search"></label>'
+		. '<form class="nz-n-tools" role="search"><label class="nz-n-search"><span class="screen-reader-text">جست‌وجوی محصول</span>' . nozar_child_svg( '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/>', 'nz-n-si' ) . '<input type="search" id="nz-n-q" placeholder="نام یا کد محصول" autocomplete="off" maxlength="60" enterkeyhint="search"></label>'
 		. '<label class="nz-n-sort"><span class="screen-reader-text">مرتب‌سازی</span><select id="nz-n-sort">' . $opts . '</select></label></form>'
 		. '<div class="nz-n-tabs" role="group" aria-label="نوع محصول">' . $tabs . '</div><p class="nz-n-status" role="status"></p>'
 		. '<ul class="nz-n-grid" tabindex="0" aria-label="محصولات قابل پیمایش افقی">' . $first['html'] . '</ul>'

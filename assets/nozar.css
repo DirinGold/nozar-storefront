@@ -1082,3 +1082,20 @@ body .nozar-to a.nozar-to__dl{color:#7A5C30;font-weight:600}
 .nz-kids:not(.nz-kids--root) .nz-subcats li{flex:none}
 .nz-kids:not(.nz-kids--root) .nz-subcat{flex-direction:row;min-height:40px;padding:0 15px;border:1px solid var(--nz-border);border-radius:999px;background:#fff;font-size:12.5px;white-space:nowrap}
 .nz-kids:not(.nz-kids--root) .nz-subcat__img{display:none}
+
+/* 0.17.2: equal-height product-spec chips. The category anchor's mobile
+   min-height previously stretched the other chips while their text stayed
+   at the top. Center every chip and put the link padding inside its border. */
+body.single-product .summary-inner > .nz-spec{align-items:stretch}
+body.single-product .summary-inner > .nz-spec > span{
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;
+ box-sizing:border-box;min-height:34px;line-height:1.55;
+}
+body.single-product .summary-inner > .nz-spec > .nz-spec__cat{padding:0}
+body.single-product .summary-inner > .nz-spec > .nz-spec__cat > a{
+ display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;min-height:32px;
+}
+@media(max-width:1024px){
+ body.single-product .summary-inner > .nz-spec > span{min-height:44px}
+ body.single-product .summary-inner > .nz-spec > .nz-spec__cat > a{min-height:42px}
+}
