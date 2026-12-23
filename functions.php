@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.17.2' );
+define( 'NOZAR_CHILD_VERSION', '0.18.1' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -259,10 +259,10 @@ add_action( 'wp_body_open', function () {
 		$num = esc_html( nozar_child_fa_digits( number_format( (float) $rate, 0, '.', '٬' ) ) );
 		$cls = 'nz-rate-strip';
 	} else {
-		$num = '[نرخ روز]';
+		$num = '';
 		$cls = 'nz-rate-strip nz-rate-strip--placeholder';
 	}
-	echo '<div class="' . esc_attr( $cls ) . '">' . $icon . '<span class="nz-rate-strip__a">نرخ روز طلا: ' . $num . ' تومان</span><span class="nz-rate-strip__sep"></span><span class="nz-rate-strip__b">هر گرم ۱۸ عیار</span></div>';
+	echo '<div class="' . esc_attr( $cls ) . '">' . $icon . '<span class="nz-rate-strip__a">' . ( $num ? 'نرخ روز طلا: ' . $num . ' تومان' : 'نرخ طلا در حال حاضر در دسترس نیست' ) . '</span><span class="nz-rate-strip__sep"></span><span class="nz-rate-strip__b">هر گرم ۱۸ عیار</span></div>';
 }, 1 );
 
 // 0.8.2: «عیار · وزن» under the price on product cards (read-only Gold Engine meta, display only).
@@ -324,3 +324,4 @@ require_once get_stylesheet_directory() . '/inc/headings.php';
 require_once get_stylesheet_directory() . '/inc/orders.php';
 require_once get_stylesheet_directory() . '/inc/gold.php';
 require_once get_stylesheet_directory() . '/inc/home.php';
+require_once get_stylesheet_directory() . '/inc/storefront.php';

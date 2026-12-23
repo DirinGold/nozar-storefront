@@ -20,3 +20,12 @@
 - Fix overlapping homepage product search and sort controls. Live DOM showed input content-box sizing added 38px beyond its track. Enforce scoped border-box, 44px equal heights, bounded labels, short placeholder, and stacked controls at viewport widths <=340px. No CSS outside homepage product tools affected.
 - Fix product detail spec chips: use centered inline-flex for all four chips, consistent box sizing and minimum heights; remove double category-link padding and inherited mobile min-height mismatch. Product title, pricing and purchase logic unchanged.
 - Installed on the staging site; measured desktop control gap 6px and no overlap; WordPress mobile preview at 320px showed both controls 275px wide and 44px high, no overlap. Product chips measured 44px each on mobile, text center offsets within 1px. ZIP integrity passes. WordPress page content unchanged. Physical device verification not performed.
+
+
+## 0.18.0 / 0.18.1 — 2026-12-23
+- Add an isolated Nozar storefront shell (temporary typographic wordmark, compact header, real taxonomy-based navigation, responsive native dialog/search, intuitive five-item bottom bar, and WooCommerce AJAX cart count). Parent DOM retained as progressive fallback; rollback flag documented.
+- Move the trust section below discovery and gift guidance; preserve the exact featured product shortcode and all product-card/product-detail CSS/JS and pricing. Link only genuine populated occasion/low-fee terms; no unverified promises.
+- Replace parent footer credit with actual purchase/help/account links; add clickable rate board, purchase FAQ and assistant entry. Keep the existing assistant plugin and avoid floating overlay on eligible mobile pages.
+- Repair broken WoodMart wishlist attachment setting by creating a real wishlist page (DB configuration recorded separately). Existing wishlist and share link verified.
+- 0.18.1 live QA refinement: hide mobile controls on desktop, size icon buttons, separate mobile hero image from copy, reorder category menu, fix icon accessibility names and skip links, hide obsolete mobile drawer from accessibility tree.
+- Deployed 0.18.1 to staging, verified desktop and 320px preview, existing product price, cart, menu, search, wishlist and assistant launch. No checkout submission or pricing/Gold Engine/plugin changes. See design/storefront-0.18.1-deployment.md for scope, rollback and remaining checks.
