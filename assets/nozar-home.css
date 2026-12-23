@@ -1,4 +1,4 @@
-/* Home page sections (0.17.0). Tokens come from nozar.css. */
+/* Home page sections (0.17.1). Tokens come from nozar.css. */
 .nz-n-hero,.nz-n-trust,.nz-n-sec{color:var(--nz-ink);line-height:1.8}
 :is(.nz-n-hero,.nz-n-trust,.nz-n-sec) *{box-sizing:border-box}
 :is(.nz-n-hero,.nz-n-trust,.nz-n-sec) :is(h1,h2,h3,p,ul){margin:0;padding:0;letter-spacing:0}
@@ -126,3 +126,61 @@
 	.nz-n-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.nz-n-cat__p img,.nz-n-grid,.nz-n-dots button::before{transition:none}}
+
+/* 0.17.1 — home only. WoodMart adds 20px section margins and wpautop
+   inserts line breaks between adjacent shortcode outputs. Remove both sources
+   instead of compensating with negative margins or changing global spacing. */
+body.home .entry-content > :is(.nz-n-hero,.nz-n-trust,.nz-n-sec,.nz-h-sec,.nz-h-try,.nz-h-gift){margin-block:0}
+body.home .entry-content > :is(.nz-n-hero,.nz-n-trust,.nz-n-sec) + br{display:none}
+body.home .entry-content > :is(.nz-n-sec,.nz-h-sec){padding-top:18px}
+body.home .entry-content > .nz-h-try{margin-top:18px}
+body.home .entry-content > .nz-h-gift{margin-top:12px}
+.nz-n-trust{padding-top:6px}
+.nz-n-trust article{padding:10px;gap:8px;align-items:flex-start}
+.nz-n-trust .nz-n-ico{width:34px;height:34px;padding:7px;border-radius:9px}
+.nz-n-trust h2{font-size:14px}
+.nz-n-trust p{font-size:12px;line-height:1.55}
+.nz-n-trust article a{min-height:28px;font-size:12px}
+.nz-n-nav .nz-n-dots button{height:24px}
+.nz-n-tabs{margin:8px 0 10px;padding:2px 0;gap:6px}
+.nz-n-sec .nz-n-tabs button{min-height:40px;padding-inline:12px;font-size:13px}
+.nz-n-cats{gap:10px 8px}
+.nz-n-cat__p{margin-bottom:4px;border-radius:12px}
+.nz-n-cat b{font-size:13px;line-height:1.45}
+.nz-n-more-dots{font-size:27px;letter-spacing:5px;color:var(--nz-gold-text)}
+.nz-n-tools{gap:6px;margin-top:8px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.nz-n-sec .nz-n-tools :is(input,select){height:42px;font-size:13px;min-width:0}
+.nz-n-sec .nz-n-tools input{padding:0 30px 6px 6px}
+.nz-n-si{right:8px;top:12px;width:17px;height:17px}
+.nz-n-sec .nz-n-tools select{padding-inline:7px 23px}
+.nz-n-status:empty{display:none}
+/* A native RTL rail shows two full portrait cards and half of the next one.
+   Keep the final price untruncated and preserve the WooCommerce add action. */
+.nz-n-grid{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:thin;padding-block:2px 5px !important;min-width:0}
+.nz-n-card{flex:0 0 calc((100% - 16px)/2.5);min-width:0;scroll-snap-align:start;border-radius:10px}
+.nz-n-card__p{aspect-ratio:1}
+.nz-n-card__b{padding:7px;gap:3px}
+.nz-n-card h3{font-size:12px;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nz-n-facts{font-size:10px;line-height:1.5}
+.nz-n-facts span{display:inline-block}
+.nz-n-facts span+span::before{margin-inline:2px}
+.nz-n-state{font-size:11px}
+.nz-n-buy{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding-top:4px}
+.nz-n-buy>p{font-size:10px}
+.nz-n-buy small{font-size:10px;line-height:1.5}
+.nz-n-buy strong{font-size:13px;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nz-n-buy>p>span{display:block;font-size:11px}
+.nz-n-buy .nz-n-add{min-height:40px;min-width:0;padding:0 5px;font-size:12px;border-radius:8px}
+.nz-n-foot{padding-top:8px !important}
+.nz-n-foot:has(> .nz-n-morebtn[hidden]){display:none}
+@media(min-width:768px){
+ body.home .entry-content > :is(.nz-n-sec,.nz-h-sec){padding-top:24px}
+ .nz-n-catsec .nz-n-cats:not(.is-single){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .nz-n-card{flex-basis:calc((100% - 24px)/4)}
+ .nz-n-card h3{font-size:15px}
+ .nz-n-facts,.nz-n-state,.nz-n-buy small{font-size:12px}
+ .nz-n-buy strong{font-size:18px}
+ .nz-n-buy>p>span{display:inline}
+ .nz-n-card__b{padding:12px}
+ .nz-n-tools{grid-template-columns:minmax(0,1fr) 220px}
+}

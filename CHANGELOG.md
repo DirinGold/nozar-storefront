@@ -7,3 +7,11 @@
 - WordPress homepage (ID 168) content is tracked in design/home-0.17.0.html; deploy separately in the code editor. Try-on copy accurately says upload a photo, not live camera.
 - Installed on test.irnshop.com and verified home, search/filter/sort and matching product-page price. Full checkout and independent PHP lint not performed. No parent theme, plugins, or pricing logic changed.
 - Build: stage only child theme runtime files (.htaccess, functions.php, style.css, assets/, fonts/, inc/) in nozar-child/ and ZIP. Keep design and repository documentation outside theme ZIP.
+
+## 0.17.1 — 2026-12-23
+- User feedback: excessive mobile spacing, oversized product cards and redundant navigation/rate/budget sections. Root cause confirmed in live DOM: WoodMart 20px section margin, automatic BR nodes between shortcodes and large per-section padding. Scoped CSS override removes these without affecting shop/product pages.
+- Women's home tab shows ring, bracelet, necklace, earring, pendant and a More card pointing to the women's category archive. No standalone all-women link. Other tabs unchanged.
+- Compact portrait cards in a native RTL horizontal rail: mobile basis calculated for 2.5 cards; four desktop cards; thumbnail-sized images, visible final price/toman and WooCommerce add-to-cart action. Search/filter/sort resets rail position. Removed redundant detail and shop links; retained pagination when needed.
+- Header retains live gold rate, product cards retain the actual final price. Removed duplicate rate and homepage budget section (the shop's underlying filter remains intact).
+- Installed on the test site, including page 168 content from design/home-0.17.1.html. Verified six links, no duplicate rate/budget/shop CTA, zero section margins, hidden BR nodes and ascending price sorting. Desktop browser measured category section from 763px to 316px; product section from 1254px to 685px. Mobile actual-device visual verification and complete checkout are pending. JavaScript syntax and ZIP integrity checked; independent PHP lint unavailable locally.
+- Rollback: reinstall 0.17.0 package and restore design/home-0.17.0.html to the homepage, or use the WordPress page revision. Gold Engine and product-page logic unchanged.

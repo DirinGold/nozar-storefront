@@ -83,7 +83,8 @@
 			.then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
 			.then(function (d) {
 				page = p;
-				if (!next) { grid.textContent = ''; }
+				// Reset the horizontal rail when search/filter/sort replaces results.
+				if (!next) { grid.textContent = ''; grid.scrollLeft = 0; }
 				grid.insertAdjacentHTML('beforeend', d.html);
 				more.hidden = !d.more;
 				status.textContent = d.total ? (term() || type ? fa.format(d.total) + ' محصول' : '') : term() ? 'محصولی با «' + term() + '» پیدا نشد. نام کوتاه‌تری بنویسید یا نوع دیگری را انتخاب کنید.' : 'فعلاً محصولی در این بخش نیست.';

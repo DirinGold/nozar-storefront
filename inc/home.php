@@ -1,6 +1,6 @@
 <?php
 /**
- * Nozar Child: home page sections (0.17.0).
+ * Nozar Child: home page sections (0.17.1).
  *
  *   [nz_home_hero]      framed slider, slides edited in wp-admin («اسلایدهای صفحه اصلی», place: بنر اول)
  *   [nz_home_trust]     small card slider, same editor (place: کارت‌های اعتماد)
@@ -317,15 +317,33 @@ add_shortcode( 'nz_home_cats', function () {
 		$on    = 0 === $i;
 		$tabs .= '<button type="button" role="tab" id="nz-ct-' . $t->term_id . '" aria-controls="nz-cp-' . $t->term_id . '" aria-selected="' . ( $on ? 'true' : 'false' ) . '"' . ( $on ? '' : ' tabindex="-1"' ) . '>' . esc_html( nozar_child_cat_short( $t->name ) ) . '</button>';
 		$cards = '';
-		foreach ( $kids ? $kids : array( $t ) as $k ) {
+		// Women's landing panel: five category shortcuts + one link to the complete archive.
+		// Resolve by category name, not IDs, so catalog ordering and migrations do not change the selection.
+		$is_women = 'زنانه' === nozar_child_cat_short( $t->name );
+		$visible = $kids ? $kids : array( $t );
+		if ( $is_women && $kids ) {
+			$visible = array();
+			foreach ( array( 'انگشتر', 'دستبند', 'گردنبند', 'گوشواره', 'آویز گردنبند و پلاک' ) as $label ) {
+				foreach ( $kids as $k ) {
+					if ( $label === nozar_child_cat_short( $k->name, $t->name ) ) {
+						$visible[] = $k;
+						break;
+					}
+				}
+			}
+		}
+		foreach ( $visible as $k ) {
 			$photo = nozar_child_cat_photo( $k );
 			$cards .= '<a class="nz-n-cat' . ( $photo ? '' : ' is-drawn' ) . '" href="' . esc_url( get_term_link( $k ) ) . '"><span class="nz-n-cat__p">'
 				. ( $photo ? $photo : '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . nozar_child_cat_drawing( $k->name ) . '</svg>' )
 				. '</span><b>' . esc_html( nozar_child_cat_short( $k->name, $t->name ) ) . '</b>'
 				. ( $k->count ? '' : '<small>به‌زودی</small>' ) . '</a>';
 		}
+		if ( $is_women && $kids ) {
+			$cards .= '<a class="nz-n-cat nz-n-cat--more" href="' . esc_url( get_term_link( $t ) ) . '" aria-label="مشاهده همه دسته‌بندی‌های طلای زنانه"><span class="nz-n-cat__p" aria-hidden="true"><span class="nz-n-more-dots">•••</span></span><b>بیشتر</b></a>';
+		}
 		$panels .= '<div role="tabpanel" id="nz-cp-' . $t->term_id . '" aria-labelledby="nz-ct-' . $t->term_id . '"' . ( $on ? '' : ' hidden' ) . '><div class="nz-n-cats' . ( $kids ? '' : ' is-single' ) . '">' . $cards . '</div>'
-			. ( $kids ? '<a class="nz-n-all" href="' . esc_url( get_term_link( $t ) ) . '">همه‌ی ' . esc_html( $t->name ) . '</a>' : '' ) . '</div>';
+			. ( $kids && ! $is_women ? '<a class="nz-n-all" href="' . esc_url( get_term_link( $t ) ) . '">همه‌ی ' . esc_html( $t->name ) . '</a>' : '' ) . '</div>';
 	}
 	return '<section class="nz-n-sec nz-n-catsec"><h2>دسته‌بندی‌ها</h2><div class="nz-n-tabs" role="tablist" aria-label="دسته‌ها" data-tabs>' . $tabs . '</div>' . $panels . '</section>';
 } );
@@ -420,11 +438,10 @@ function nozar_child_home_card( $id ) {
 	$price = (float) $p->get_price();
 	$url   = esc_url( $p->get_permalink() );
 	$can   = $price > 0 && $p->is_purchasable() && $p->is_in_stock() && $p->is_type( 'simple' );
-	return '<li class="nz-n-card"><a class="nz-n-card__p" href="' . $url . '" tabindex="-1" aria-hidden="true">' . $p->get_image( 'woocommerce_single', array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(min-width:1025px) 380px, (min-width:768px) 50vw, 100vw' ) ) . '</a>'
+	return '<li class="nz-n-card"><a class="nz-n-card__p" href="' . $url . '" tabindex="-1" aria-hidden="true">' . $p->get_image( 'woocommerce_thumbnail', array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(min-width:1025px) 25vw, (min-width:768px) 30vw, 40vw' ) ) . '</a>'
 		. '<div class="nz-n-card__b"><p class="nz-n-facts"><span>' . implode( '</span><span>', array_map( 'esc_html', $facts ) ) . '</span></p>'
 		. '<h3><a href="' . $url . '">' . esc_html( $p->get_name() ) . '</a></h3><p class="nz-n-state">' . ( $p->is_featured() ? 'منتخب نوزر' : 'موجود' ) . '</p>'
 		. '<div class="nz-n-buy"><p>' . ( $price > 0 ? '<small>قیمت نهایی با مالیات</small><strong>' . esc_html( nozar_child_fa_digits( number_format( $price, 0, '.', '٬' ) ) ) . '</strong> <span>تومان</span>' : '<small>قیمت لحظه‌ای فعلاً در دسترس نیست</small>' ) . '</p>'
-		. '<a class="nz-n-more" href="' . $url . '" aria-label="' . esc_attr( 'جزئیات ' . $p->get_name() ) . '">جزئیات</a>'
 		. ( $can ? '<a class="nz-n-add add_to_cart_button ajax_add_to_cart product_type_simple" href="' . esc_url( $p->add_to_cart_url() ) . '" data-quantity="1" data-product_id="' . (int) $id . '" data-product_sku="' . esc_attr( $p->get_sku() ) . '" rel="nofollow" aria-label="' . esc_attr( 'افزودن ' . $p->get_name() . ' به سبد خرید' ) . '">افزودن</a>' : '' )
 		. '</div></div></li>';
 }
@@ -467,7 +484,7 @@ add_shortcode( 'nz_home_products', function ( $atts ) {
 	if ( ! $first['total'] ) {
 		return '';
 	}
-	$rate = apply_filters( 'nozar_child_gold_rate_18', null );
+	// The live rate is already in the global header; keep only the actual product price here.
 	$tabs = '<button type="button" data-type="" aria-pressed="true">همه</button>';
 	foreach ( nozar_child_product_types() as $key => $label ) {
 		if ( nozar_child_home_product_ids( '', $key, 'new' ) ) {
@@ -479,11 +496,10 @@ add_shortcode( 'nz_home_products', function ( $atts ) {
 		$opts .= '<option value="' . $key . '">' . $label . '</option>';
 	}
 	return '<section class="nz-n-sec nz-n-products" data-api="' . esc_url( rest_url( 'nozar/v1/products' ) ) . '">'
-		. ( $rate ? '<p class="nz-n-live">قیمت زنده با نرخ هر گرم ' . esc_html( nozar_child_fa_digits( number_format( (float) $rate, 0, '.', '٬' ) ) ) . ' تومان</p>' : '' )
 		. '<h2>' . esc_html( $a['title'] ) . '</h2>'
 		. '<form class="nz-n-tools" role="search"><label class="nz-n-search"><span class="screen-reader-text">جست‌وجوی محصول</span>' . nozar_child_svg( '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/>', 'nz-n-si' ) . '<input type="search" id="nz-n-q" placeholder="جست‌وجوی نام یا کد محصول" autocomplete="off" maxlength="60" enterkeyhint="search"></label>'
 		. '<label class="nz-n-sort"><span class="screen-reader-text">مرتب‌سازی</span><select id="nz-n-sort">' . $opts . '</select></label></form>'
 		. '<div class="nz-n-tabs" role="group" aria-label="نوع محصول">' . $tabs . '</div><p class="nz-n-status" role="status"></p>'
-		. '<ul class="nz-n-grid">' . $first['html'] . '</ul>'
-		. '<p class="nz-n-foot"><button type="button" class="nz-n-morebtn"' . ( $first['more'] ? '' : ' hidden' ) . '>محصولات بیشتر</button><a class="nz-n-all" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">رفتن به فروشگاه</a></p></section>';
+		. '<ul class="nz-n-grid" tabindex="0" aria-label="محصولات قابل پیمایش افقی">' . $first['html'] . '</ul>'
+		. '<p class="nz-n-foot"><button type="button" class="nz-n-morebtn"' . ( $first['more'] ? '' : ' hidden' ) . '>محصولات بیشتر</button></p></section>';
 } );
