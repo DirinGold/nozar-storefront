@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.21.1' );
+define( 'NOZAR_CHILD_VERSION', '0.19.1' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -311,13 +311,3 @@ require_once get_stylesheet_directory() . '/inc/orders.php';
 require_once get_stylesheet_directory() . '/inc/gold.php';
 require_once get_stylesheet_directory() . '/inc/home.php';
 require_once get_stylesheet_directory() . '/inc/storefront.php';
-require_once get_stylesheet_directory() . '/inc/guides.php';
-/** Load the editorial skin only on WordPress posts and their archives. */
-add_action( 'wp_enqueue_scripts', function () {
-	if ( ! ( is_home() || is_singular( 'post' ) || is_category() ) ) return;
-	$file = get_stylesheet_directory() . '/assets/nozar-guides.css';
-	wp_enqueue_style( 'nozar-guides', get_stylesheet_directory_uri() . '/assets/nozar-guides.css', array( 'nozar-storefront' ), filemtime( $file ) );
-}, 1003 );
-
-
-require_once get_stylesheet_directory() . '/inc/customer.php';

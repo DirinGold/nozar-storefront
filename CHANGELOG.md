@@ -49,3 +49,8 @@
 - Add customer-service footer navigation, mobile contact/FAQ links and compact homepage layout/guide CTA. Retain all six featured products and purchasing information.
 - Prioritize the native Try-On gallery in both WoodMart Plus account menus; add prominent dashboard gallery CTA, suppress redundant recent-product list and low-value menu links without deleting endpoints or data.
 - Installed both versions on staging, verified all four pages, FAQ accordion, gallery CTA and both menus, homepage sections and links. Preserve product detail, checkout and Gold Engine. See design/storefront-0.21.1-customer.md for limitations and rollback.
+
+## Rollback to 0.19.1 — 2026-12-25
+- At the owner's request, reverted today's 0.20.0 and 0.21.1 storefront changes to the verified pre-change 0.19.1 runtime (commit e22987a04b755d3a91d8a1bbc2153b06a644db91). Previous development and release history remain intact.
+- Installed the verified 0.19.1 theme ZIP on test.irnshop.com; retained static front page ID 168 and restored the posts-page setting to none. The five pages created today (353, 356–359) were returned to draft, not deleted.
+- Live homepage verified: original three-item guide restored; no new customer-page stylesheet or footer customer-services section. No product-page templates, Gold Engine logic, plugins, orders or product records were modified by the rollback.
