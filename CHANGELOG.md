@@ -54,3 +54,8 @@
 - At the owner's request, reverted today's 0.20.0 and 0.21.1 storefront changes to the verified pre-change 0.19.1 runtime (commit e22987a04b755d3a91d8a1bbc2153b06a644db91). Previous development and release history remain intact.
 - Installed the verified 0.19.1 theme ZIP on test.irnshop.com; retained static front page ID 168 and restored the posts-page setting to none. The five pages created today (353, 356–359) were returned to draft, not deleted.
 - Live homepage verified: original three-item guide restored; no new customer-page stylesheet or footer customer-services section. No product-page templates, Gold Engine logic, plugins, orders or product records were modified by the rollback.
+
+## 0.19.1 homepage content correction — 2026-12-25
+- User identified the unwanted standalone assistant promotion and three-question purchase guide still present after rollback. Root cause: the pre-existing `[nz_home_discover]` shortcode rendered both sections as well as the gift block.
+- On staging, updated WordPress page 168 only: replaced the bundled shortcode with the currently rendered gift block (preserved its link and content). The floating AI Assistant, Try-On, category and product sections, trust cards, product data and Gold Engine remain unchanged. The exact deployed page body is in `design/home-0.19.1-corrected.html`.
+- Verified anonymously on the live desktop homepage after clearing WordPress object cache: both unwanted sections absent, gift section present. The existing theme still contains three guide-anchor links in its header/dialog/footer; removing those requires a separate deployed theme adjustment. No source-runtime changes in this commit.
