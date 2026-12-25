@@ -64,4 +64,10 @@
 - Restyle the logged-in account panel for mobile and desktop without changing WoodMart Plus routes, forms, orders, or Try-On data.
 - Raise «گالری من» on the dashboard and in the account menu. On phones, replace the side drawer tab with an in-page account menu.
 - Remove «اطلاعیه‌ها» and «کدهای تخفیف» from the main account panel and menu. Their endpoints stay available, and both links are shown on the account-details page.
-- Login/register, product pages, checkout, Gold Engine pricing, and plugins are unchanged. Staging install and a logged-in visual check are still required before this is treated as live.
+- Login/register, product pages, checkout, Gold Engine pricing, and plugins are unchanged. Staging later received this version from the owner ZIP install.
+
+## 0.19.3 — 2026-12-25
+- Restyle the logged-in account panel to the existing Nozar account language: ivory ground, surface cards, 16px radius, gold text links, and the same ink buttons.
+- Keep the live palette unchanged: `#F7F1E8`, `#FBF8F3`, `#EFE6D8`, `#E3D8C6`, `#1E1D1B`, `#4A4640`, `#77716A`, `#B39260`, `#7A5C30`.
+- Raise «گالری من» as a quiet card with a gold rule, and show the mobile account menu as one list under it. Notices and discount codes stay off the main panel.
+- Login/register, product pages, checkout, Gold Engine pricing, and plugins are unchanged. A new staging install is required before this restyle is live.
