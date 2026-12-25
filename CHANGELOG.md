@@ -43,3 +43,9 @@
 - Point the storefront's «راهنمای طلا» links at the configured WordPress Posts page. The existing homepage FAQ remains a separate purchase FAQ.
 - On test.irnshop.com, publish the empty «راهنمای طلا» page and assign it as Settings > Reading > Posts page. Confirm the live archive, empty state, header link and footer link render with theme 0.20.0.
 - No article text or extra categories seeded; article and category templates require actual editorial content for full end-to-end validation. See design/storefront-0.20.0-guides.md.
+
+## 0.21.0 / 0.21.1 — 2026-12-25
+- Add four editable informational pages with shared RTL template and initial copy; one-time authenticated setup creates only missing pages. Sample terms are clearly provisional and are not assigned to checkout.
+- Add customer-service footer navigation, mobile contact/FAQ links and compact homepage layout/guide CTA. Retain all six featured products and purchasing information.
+- Prioritize the native Try-On gallery in both WoodMart Plus account menus; add prominent dashboard gallery CTA, suppress redundant recent-product list and low-value menu links without deleting endpoints or data.
+- Installed both versions on staging, verified all four pages, FAQ accordion, gallery CTA and both menus, homepage sections and links. Preserve product detail, checkout and Gold Engine. See design/storefront-0.21.1-customer.md for limitations and rollback.

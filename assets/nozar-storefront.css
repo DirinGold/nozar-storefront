@@ -43,7 +43,7 @@
 .nz-sf-category-groups details[open] summary span{transform:rotate(45deg)}
 .nz-sf-category-groups details a{border-top:1px solid var(--nz-sf-line);font-weight:400}
 .nz-sf-menu-tools{display:flex;flex-wrap:wrap;border-top:1px solid var(--nz-sf-line)}
-.nz-sf-footer{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px;max-width:1280px;margin:auto;padding:30px 24px 12px;border-top:1px solid var(--nz-sf-line);background:var(--nz-sf-paper)}
+.nz-sf-footer{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:20px;max-width:1280px;margin:auto;padding:30px 24px 12px;border-top:1px solid var(--nz-sf-line);background:var(--nz-sf-paper)}
 .nz-sf-footer b{font-size:27px;font-weight:600}
 .nz-sf-footer h2{font-size:15px;margin:0 0 6px;font-weight:600}
 .nz-sf-footer a{display:block;color:var(--nz-sf-muted);font-size:13px;line-height:2.4}

@@ -34,6 +34,10 @@ function nz_sf_urls() {
 		'calc' => nz_sf_page( 'محاسبه‌گر قیمت طلا' ),
 		'guide' => function_exists( 'nz_guides_index_url' ) ? nz_guides_index_url() : home_url( '/#nz-guide' ),
 		'gift' => home_url( '/#nz-gifts' ),
+		'about' => nz_sf_page( 'درباره ما', 'about' ),
+		'contact' => nz_sf_page( 'تماس با ما', 'contact' ),
+		'faq' => nz_sf_page( 'سؤالات متداول', 'faq' ),
+		'terms' => nz_sf_page( 'قوانین و مقررات', 'terms' ),
 	);
 	if ( ! $urls['wishlist'] && function_exists( 'woodmart_get_opt' ) ) {
 		$id = absint( woodmart_get_opt( 'wishlist_page' ) );
@@ -146,7 +150,7 @@ add_action( 'wp_footer', function () {
 					</details>
 				<?php endforeach; ?>
 			</div>
-			<div class="nz-sf-menu-tools"><?php echo nz_sf_link( $u['try'], 'پرو مجازی' ) . nz_sf_link( $u['rate'], 'تابلوی نرخ طلا' ) . nz_sf_link( $u['calc'], 'محاسبه‌گر قیمت' ) . nz_sf_link( $u['guide'], 'راهنمای طلا' ) . nz_sf_link( $u['account'], 'حساب کاربری' ); ?></div>
+			<div class="nz-sf-menu-tools"><?php echo nz_sf_link( $u['try'], 'پرو مجازی' ) . nz_sf_link( $u['rate'], 'تابلوی نرخ طلا' ) . nz_sf_link( $u['calc'], 'محاسبه‌گر قیمت' ) . nz_sf_link( $u['guide'], 'راهنمای طلا' ) . nz_sf_link( $u['account'], 'حساب کاربری' ) . nz_sf_link( $u['contact'], 'تماس با ما' ) . nz_sf_link( $u['faq'], 'سؤالات متداول' ); ?></div>
 		</div>
 	</dialog>
 	<nav class="nz-sf-bottom" id="nz-sf-bottom" aria-label="پیمایش موبایل" hidden dir="rtl">
@@ -162,7 +166,7 @@ add_action( 'wp_footer', function () {
 function nz_sf_footer_html() {
 	$u = nz_sf_urls();
 	$privacy = 'publish' === get_post_status( absint( get_option( 'wp_page_for_privacy_policy' ) ) ) ? get_privacy_policy_url() : '';
-	return '<div class="nz-sf-footer" dir="rtl"><div class="nz-sf-footer-brand"><b>نوزر</b><p>انتخاب طلا، با آگاهی و سلیقه شما.</p></div><div><h2>خرید</h2>' . nz_sf_link( $u['shop'], 'همه محصولات' ) . nz_sf_link( $u['gift'], 'انتخاب هدیه' ) . nz_sf_link( $u['try'], 'پرو مجازی' ) . '</div><div><h2>راهنما و حساب</h2>' . nz_sf_link( $u['guide'], 'راهنمای طلا' ) . nz_sf_link( $u['rate'], 'تابلوی نرخ طلا' ) . nz_sf_link( $u['calc'], 'محاسبه‌گر' ) . nz_sf_link( $u['account'], 'پیگیری سفارش‌ها' ) . nz_sf_link( $privacy, 'حریم خصوصی' ) . '</div><p class="nz-sf-copyright">© نوزر · تمامی حقوق محفوظ است.</p></div>';
+	return '<div class="nz-sf-footer" dir="rtl"><div class="nz-sf-footer-brand"><b>نوزر</b><p>انتخاب طلا، با آگاهی و سلیقه شما.</p></div><div><h2>خرید</h2>' . nz_sf_link( $u['shop'], 'همه محصولات' ) . nz_sf_link( $u['gift'], 'انتخاب هدیه' ) . nz_sf_link( $u['try'], 'پرو مجازی' ) . '</div><div><h2>راهنما و حساب</h2>' . nz_sf_link( $u['guide'], 'راهنمای طلا' ) . nz_sf_link( $u['rate'], 'تابلوی نرخ طلا' ) . nz_sf_link( $u['calc'], 'محاسبه‌گر' ) . nz_sf_link( $u['account'], 'پیگیری سفارش‌ها' ) . nz_sf_link( $privacy, 'حریم خصوصی' ) . '</div><div><h2>خدمات مشتریان</h2>' . nz_sf_link( $u['about'], 'درباره ما' ) . nz_sf_link( $u['contact'], 'تماس با ما' ) . nz_sf_link( $u['faq'], 'سؤالات متداول' ) . nz_sf_link( $u['terms'], 'قوانین و مقررات' ) . '</div><p class="nz-sf-copyright">© نوزر · تمامی حقوق محفوظ است.</p></div>';
 }
 add_action( 'wp_footer', function () {
 	if ( nz_sf_enabled() ) echo '<!--nz-sf-footer-start--><template id="nz-sf-footer-template">' . nz_sf_footer_html() . '</template><!--nz-sf-footer-end-->';
@@ -185,6 +189,9 @@ add_shortcode( 'nz_home_discover', function () {
 	$h .= nz_sf_link( $u['shop'], 'انتخاب هدیه', 'nz-sf-primary', 'gift' ) . '</div></section>';
 	$h .= '<section class="nz-sf-discover nz-sf-assist" hidden data-nz-assist-section><div><h2>در انتخاب طلا مردد هستید؟</h2><p>سلیقه، مناسبت یا بودجه‌تان را به دستیار نوزر بگویید.</p></div><button type="button" class="nz-sf-primary" data-nz-assistant>' . nz_sf_icon( 'chat' ) . 'گفت‌وگو با دستیار</button></section>';
 	$h .= '<section id="nz-guide" class="nz-sf-guide"><h2>راهنمای خرید طلا</h2><details><summary>قیمت محصول چگونه مشخص می‌شود؟</summary><p>در صفحه محصول، قیمت و جزئیات محاسبه قابل مشاهده است. نرخ طلا متغیر است؛ مبلغ معتبر سفارش را در سبد خرید و تسویه‌حساب بررسی کنید.</p>' . nz_sf_link( $u['calc'], 'محاسبه‌گر قیمت طلا' ) . '</details><details><summary>چگونه قبل از خرید طرح را ببینم؟</summary><p>برای محصولات پشتیبانی‌شده از پرو مجازی با عکس استفاده کنید.</p>' . nz_sf_link( $u['try'], 'پرو مجازی' ) . '</details><details><summary>سفارش خود را از کجا پیگیری کنم؟</summary><p>وارد حساب کاربری شوید و بخش سفارش‌ها را بررسی کنید.</p>' . nz_sf_link( $u['account'], 'حساب کاربری' ) . '</details></section>';
+	if ( $u['faq'] ) {
+		$h = substr( $h, 0, strpos( $h, '<section id="nz-guide"' ) ) . '<section id="nz-guide" class="nz-sf-discover nz-sf-guide"><div><h2>راهنمای خرید و نگهداری طلا</h2><p>پاسخ پرسش‌های رایج و راهنماهای کاربردی.</p></div><div class="nz-sf-pills">' . nz_sf_link( $u['guide'], 'راهنمای طلا' ) . nz_sf_link( $u['faq'], 'سؤالات متداول' ) . '</div></section>';
+	}
 	return $h;
 } );
 /** Reuses the actual WoodMart wishlist implementation; no separate wishlist data. */

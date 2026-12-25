@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.20.0' );
+define( 'NOZAR_CHILD_VERSION', '0.21.1' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -319,3 +319,5 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'nozar-guides', get_stylesheet_directory_uri() . '/assets/nozar-guides.css', array( 'nozar-storefront' ), filemtime( $file ) );
 }, 1003 );
 
+
+require_once get_stylesheet_directory() . '/inc/customer.php';
