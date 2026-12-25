@@ -59,3 +59,9 @@
 - User identified the unwanted standalone assistant promotion and three-question purchase guide still present after rollback. Root cause: the pre-existing `[nz_home_discover]` shortcode rendered both sections as well as the gift block.
 - On staging, updated WordPress page 168 only: replaced the bundled shortcode with the currently rendered gift block (preserved its link and content). The floating AI Assistant, Try-On, category and product sections, trust cards, product data and Gold Engine remain unchanged. The exact deployed page body is in `design/home-0.19.1-corrected.html`.
 - Verified anonymously on the live desktop homepage after clearing WordPress object cache: both unwanted sections absent, gift section present. The existing theme still contains three guide-anchor links in its header/dialog/footer; removing those requires a separate deployed theme adjustment. No source-runtime changes in this commit.
+
+## 0.19.2 — 2026-12-25
+- Restyle the logged-in account panel for mobile and desktop without changing WoodMart Plus routes, forms, orders, or Try-On data.
+- Raise «گالری من» on the dashboard and in the account menu. On phones, replace the side drawer tab with an in-page account menu.
+- Remove «اطلاعیه‌ها» and «کدهای تخفیف» from the main account panel and menu. Their endpoints stay available, and both links are shown on the account-details page.
+- Login/register, product pages, checkout, Gold Engine pricing, and plugins are unchanged. Staging install and a logged-in visual check are still required before this is treated as live.

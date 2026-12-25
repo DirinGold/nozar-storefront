@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOZAR_CHILD_VERSION', '0.19.1' );
+define( 'NOZAR_CHILD_VERSION', '0.19.2' );
 
 /** Brand CSS, loaded after WoodMart's stylesheets. */
 add_action( 'wp_enqueue_scripts', function () {
@@ -311,3 +311,4 @@ require_once get_stylesheet_directory() . '/inc/orders.php';
 require_once get_stylesheet_directory() . '/inc/gold.php';
 require_once get_stylesheet_directory() . '/inc/home.php';
 require_once get_stylesheet_directory() . '/inc/storefront.php';
+require_once get_stylesheet_directory() . '/inc/account.php';

@@ -1,0 +1,173 @@
+/* Logged-in account panel. Mobile first. Plugin markup stays; this layer restyles and reorders it. */
+body.plus-myaccount.logged-in {
+	background: #F7F1E8;
+}
+body.plus-myaccount.logged-in .dashboard_container {
+	max-width: 1080px;
+	gap: 12px;
+	padding: 12px 14px 28px;
+}
+body.plus-myaccount.logged-in .dashboard_main {
+	gap: 12px;
+	color: #4A4640;
+}
+body.plus-myaccount.logged-in .dashboard_main :is(h1, h2, h3, h4) {
+	color: #1E1D1B;
+	letter-spacing: 0;
+}
+body.plus-myaccount.logged-in .dashboard_side,
+body.plus-myaccount.logged-in .dashboard_side_panel,
+body.plus-myaccount.logged-in .sidebar_container {
+	background: #FBF8F3;
+	border: 1px solid #E3D8C6;
+	border-radius: 12px;
+	box-shadow: none;
+}
+body.plus-myaccount.logged-in .dashboard_menu {
+	gap: 4px;
+}
+body.plus-myaccount.logged-in .dashboard_menu__item,
+body.plus-myaccount.logged-in .wpnav-menu .dashboard_menu__item,
+body.plus-myaccount.logged-in .woocommerce-MyAccount-navigation li a {
+	min-height: 44px;
+	border-radius: 10px;
+	color: #1E1D1B;
+}
+body.plus-myaccount.logged-in .nz-account-gallery-link > a,
+body.plus-myaccount.logged-in .dashboard_menu__item.nz-account-gallery-link {
+	background: #1E1D1B;
+	color: #fff;
+}
+body.plus-myaccount.logged-in .nz-account-gallery-link a,
+body.plus-myaccount.logged-in .nz-account-gallery-link .wpnav-label {
+	color: inherit;
+}
+body.plus-myaccount.logged-in .nz-account-quiet,
+body.plus-myaccount.logged-in .nz-account-quiet-block {
+	display: none !important;
+}
+body.plus-myaccount.logged-in .nz-account-gallery {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px;
+	border-radius: 12px;
+	background: #1E1D1B;
+	color: #F7F1E8 !important;
+	text-decoration: none;
+}
+body.plus-myaccount.logged-in .nz-account-gallery strong {
+	font-size: 22px;
+	font-weight: 700;
+	color: #fff;
+}
+body.plus-myaccount.logged-in .nz-account-gallery__eyebrow,
+body.plus-myaccount.logged-in .nz-account-gallery__text {
+	font-size: 13px;
+	color: #E7D7BE;
+}
+body.plus-myaccount.logged-in .nz-account-nav {
+	display: none;
+}
+body.plus-myaccount.logged-in .nz-account-more {
+	margin: 8px 0 0;
+	font-size: 13px;
+	color: #77716A;
+}
+body.plus-myaccount.logged-in .nz-account-more a {
+	color: #7A5C30;
+}
+body.plus-myaccount.logged-in .dashboard_main > section,
+body.plus-myaccount.logged-in .woocommerce-MyAccount-content,
+body.plus-myaccount.logged-in .white_card,
+body.plus-myaccount.logged-in .dash_card,
+body.plus-myaccount.logged-in .woocommerce-orders-table,
+body.plus-myaccount.logged-in .woocommerce-Address {
+	background: #FBF8F3;
+	border: 1px solid #E3D8C6;
+	border-radius: 12px;
+	box-shadow: none;
+}
+body.plus-myaccount.logged-in .dashboard_main :is(input[type=text], input[type=email], input[type=tel], input[type=password], input[type=number], select, textarea) {
+	min-height: 48px;
+	border-radius: 10px;
+	border-color: #E3D8C6;
+	font-family: "Vazirmatn FD", Tahoma, sans-serif;
+}
+body.plus-myaccount.logged-in .dashboard_main :is(button, .button, input[type=submit]):not(.pa-eye) {
+	min-height: 44px;
+	border-radius: 10px;
+}
+
+@media (max-width: 880px) {
+	body.plus-myaccount.logged-in.nz-account-ready .dashboard_sidebar__container .btn_toggle__sidebar,
+	body.plus-myaccount.logged-in.nz-account-ready .nz-tab-label {
+		display: none !important;
+	}
+	body.plus-myaccount.logged-in .dashboard_container {
+		padding: 8px 12px 24px;
+	}
+	body.plus-myaccount.logged-in .dashboard_user__status {
+		margin: 0;
+		padding: 4px 2px 0;
+	}
+	body.plus-myaccount.logged-in.nz-account-ready .nz-account-nav {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+		order: -2;
+	}
+	body.plus-myaccount.logged-in .nz-account-nav a {
+		display: flex;
+		align-items: center;
+		min-height: 48px;
+		padding: 10px 12px;
+		border: 1px solid #E3D8C6;
+		border-radius: 10px;
+		background: #FBF8F3;
+		color: #1E1D1B;
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+	body.plus-myaccount.logged-in .nz-account-nav a[aria-current="page"] {
+		border-color: #1E1D1B;
+	}
+	body.plus-myaccount.logged-in .nz-account-nav__gallery {
+		grid-column: 1 / -1;
+		background: #1E1D1B !important;
+		border-color: #1E1D1B !important;
+		color: #fff !important;
+	}
+	body.plus-myaccount.logged-in .nz-account-gallery {
+		order: -1;
+	}
+	body.plus-myaccount.logged-in .dashboard_main {
+		display: flex;
+		flex-direction: column;
+	}
+	body.plus-myaccount.logged-in .woocommerce-orders-table,
+	body.plus-myaccount.logged-in .dashboard_main table {
+		display: block;
+		width: 100%;
+		overflow-x: auto;
+	}
+	body.plus-myaccount.logged-in .nozar-gal {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+@media (min-width: 881px) {
+	body.plus-myaccount.logged-in .dashboard_container {
+		padding: 20px 20px 36px;
+		gap: 18px;
+	}
+	body.plus-myaccount.logged-in .nz-account-nav {
+		display: none !important;
+	}
+	body.plus-myaccount.logged-in .dashboard_side,
+	body.plus-myaccount.logged-in .dashboard_side_panel {
+		padding: 16px 12px;
+	}
+}
