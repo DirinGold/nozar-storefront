@@ -32,7 +32,7 @@ function nz_sf_urls() {
 		'try' => nz_sf_page( 'پرو مجازی' ),
 		'rate' => nz_sf_page( 'تابلوی نرخ لحظه‌ای طلا' ),
 		'calc' => nz_sf_page( 'محاسبه‌گر قیمت طلا' ),
-		'guide' => home_url( '/#nz-guide' ),
+		'guide' => function_exists( 'nz_guides_index_url' ) ? nz_guides_index_url() : home_url( '/#nz-guide' ),
 		'gift' => home_url( '/#nz-gifts' ),
 	);
 	if ( ! $urls['wishlist'] && function_exists( 'woodmart_get_opt' ) ) {
@@ -130,7 +130,7 @@ add_action( 'wp_footer', function () {
 					</div>
 				</div>
 			</details>
-			<?php echo nz_sf_link( $collections, 'مجموعه‌ها' ) . nz_sf_link( $u['gift'], 'هدیه' ) . nz_sf_link( $low, 'کم‌اجرت' ) . nz_sf_link( $u['try'], 'پرو مجازی' ) . nz_sf_link( $u['guide'], 'راهنمای خرید' ); ?>
+			<?php echo nz_sf_link( $collections, 'مجموعه‌ها' ) . nz_sf_link( $u['gift'], 'هدیه' ) . nz_sf_link( $low, 'کم‌اجرت' ) . nz_sf_link( $u['try'], 'پرو مجازی' ) . nz_sf_link( $u['guide'], 'راهنمای طلا' ); ?>
 		</nav>
 	</header><!--nz-sf-header-end-->
 	<dialog id="nz-sf-menu" class="nz-sf-dialog" dir="rtl" aria-labelledby="nz-sf-menu-title">
@@ -146,7 +146,7 @@ add_action( 'wp_footer', function () {
 					</details>
 				<?php endforeach; ?>
 			</div>
-			<div class="nz-sf-menu-tools"><?php echo nz_sf_link( $u['try'], 'پرو مجازی' ) . nz_sf_link( $u['rate'], 'تابلوی نرخ طلا' ) . nz_sf_link( $u['calc'], 'محاسبه‌گر قیمت' ) . nz_sf_link( $u['guide'], 'راهنمای خرید' ) . nz_sf_link( $u['account'], 'حساب کاربری' ); ?></div>
+			<div class="nz-sf-menu-tools"><?php echo nz_sf_link( $u['try'], 'پرو مجازی' ) . nz_sf_link( $u['rate'], 'تابلوی نرخ طلا' ) . nz_sf_link( $u['calc'], 'محاسبه‌گر قیمت' ) . nz_sf_link( $u['guide'], 'راهنمای طلا' ) . nz_sf_link( $u['account'], 'حساب کاربری' ); ?></div>
 		</div>
 	</dialog>
 	<nav class="nz-sf-bottom" id="nz-sf-bottom" aria-label="پیمایش موبایل" hidden dir="rtl">
@@ -162,7 +162,7 @@ add_action( 'wp_footer', function () {
 function nz_sf_footer_html() {
 	$u = nz_sf_urls();
 	$privacy = 'publish' === get_post_status( absint( get_option( 'wp_page_for_privacy_policy' ) ) ) ? get_privacy_policy_url() : '';
-	return '<div class="nz-sf-footer" dir="rtl"><div class="nz-sf-footer-brand"><b>نوزر</b><p>انتخاب طلا، با آگاهی و سلیقه شما.</p></div><div><h2>خرید</h2>' . nz_sf_link( $u['shop'], 'همه محصولات' ) . nz_sf_link( $u['gift'], 'انتخاب هدیه' ) . nz_sf_link( $u['try'], 'پرو مجازی' ) . '</div><div><h2>راهنما و حساب</h2>' . nz_sf_link( $u['guide'], 'راهنمای خرید' ) . nz_sf_link( $u['rate'], 'تابلوی نرخ طلا' ) . nz_sf_link( $u['calc'], 'محاسبه‌گر' ) . nz_sf_link( $u['account'], 'پیگیری سفارش‌ها' ) . nz_sf_link( $privacy, 'حریم خصوصی' ) . '</div><p class="nz-sf-copyright">© نوزر · تمامی حقوق محفوظ است.</p></div>';
+	return '<div class="nz-sf-footer" dir="rtl"><div class="nz-sf-footer-brand"><b>نوزر</b><p>انتخاب طلا، با آگاهی و سلیقه شما.</p></div><div><h2>خرید</h2>' . nz_sf_link( $u['shop'], 'همه محصولات' ) . nz_sf_link( $u['gift'], 'انتخاب هدیه' ) . nz_sf_link( $u['try'], 'پرو مجازی' ) . '</div><div><h2>راهنما و حساب</h2>' . nz_sf_link( $u['guide'], 'راهنمای طلا' ) . nz_sf_link( $u['rate'], 'تابلوی نرخ طلا' ) . nz_sf_link( $u['calc'], 'محاسبه‌گر' ) . nz_sf_link( $u['account'], 'پیگیری سفارش‌ها' ) . nz_sf_link( $privacy, 'حریم خصوصی' ) . '</div><p class="nz-sf-copyright">© نوزر · تمامی حقوق محفوظ است.</p></div>';
 }
 add_action( 'wp_footer', function () {
 	if ( nz_sf_enabled() ) echo '<!--nz-sf-footer-start--><template id="nz-sf-footer-template">' . nz_sf_footer_html() . '</template><!--nz-sf-footer-end-->';
