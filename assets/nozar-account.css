@@ -1,222 +1,409 @@
-/* Logged-in account panel. Uses the live Nozar tokens only. */
-body.plus-myaccount.logged-in {
-	background: var(--nz-ivory);
+/* Approved account panel. Scoped to signed-in account pages. */
+body.plus-myaccount.logged-in.nz-lux-on {
+	background: #FAF7F2;
+	color: #49382C;
 	font-family: "Vazirmatn FD", Tahoma, sans-serif;
+	padding-bottom: 96px;
 }
-body.plus-myaccount.logged-in .dashboard_container {
-	gap: 16px;
-	padding: 12px 16px 28px;
-}
-body.plus-myaccount.logged-in .dashboard_main {
-	gap: 16px;
-	color: var(--nz-ink-2);
-}
-body.plus-myaccount.logged-in .dashboard_main :is(h1, h2, h3, h4) {
-	color: var(--nz-ink);
-	font-weight: 600;
-	letter-spacing: 0;
-}
-body.plus-myaccount.logged-in .dashboard_side,
-body.plus-myaccount.logged-in .dashboard_side_panel,
-body.plus-myaccount.logged-in .sidebar_container {
-	background: var(--nz-surface);
-	border: 1px solid var(--nz-border);
-	border-radius: 16px;
-	box-shadow: none;
-}
-body.plus-myaccount.logged-in .dashboard_menu {
-	gap: 0;
-}
-body.plus-myaccount.logged-in .dashboard_menu__item,
-body.plus-myaccount.logged-in .wpnav-menu .dashboard_menu__item,
-body.plus-myaccount.logged-in .woocommerce-MyAccount-navigation li a {
-	min-height: 48px;
-	border-radius: 0;
-	color: var(--nz-ink);
-	background: transparent;
-	box-shadow: none;
-}
-body.plus-myaccount.logged-in .dashboard_menu__item a,
-body.plus-myaccount.logged-in .wpnav-menu .dashboard_menu__item a {
-	color: var(--nz-ink);
-	font-weight: 500;
-}
-body.plus-myaccount.logged-in .dashboard_menu__item.is-active,
-body.plus-myaccount.logged-in .dashboard_menu__item.is-active a {
-	background: var(--nz-surface-2);
-	color: var(--nz-gold-text);
-}
-body.plus-myaccount.logged-in .nz-account-gallery-link > a,
-body.plus-myaccount.logged-in .dashboard_menu__item.nz-account-gallery-link,
-body.plus-myaccount.logged-in .dashboard_menu__item.nz-account-gallery-link a,
-body.plus-myaccount.logged-in .nz-account-gallery-link .wpnav-label {
-	background: transparent;
-	color: var(--nz-gold-text);
-	font-weight: 600;
-}
-body.plus-myaccount.logged-in .nz-account-quiet,
-body.plus-myaccount.logged-in .nz-account-quiet-block {
+body.plus-myaccount.logged-in.nz-lux-on #nz-sf-header,
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_sidebar__container,
+body.plus-myaccount.logged-in.nz-lux-on .nz-tab-label {
 	display: none !important;
 }
-body.plus-myaccount.logged-in .nz-account-gallery {
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux,
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_container,
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_main {
+	box-sizing: border-box;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux {
+	width: min(100%, 1120px);
+	margin: 0 auto;
+	padding: 0 16px 24px;
+	color: #49382C;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 56px;
+	margin: 0 -16px 14px;
+	padding: 0 16px;
+	border-bottom: 1px solid #E5DCD0;
+	background: #FAF7F2;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-brand {
+	color: #8A6A3B;
+	font-size: 22px;
+	font-weight: 600;
+	text-decoration: none;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: #786B5E;
+	font-size: 13px;
+	text-decoration: none;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-nav { display: none; }
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-hello {
+	margin: 0 0 12px;
+	color: #49382C;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-pair {
+	display: grid;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery,
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order,
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid a,
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-more,
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-logout {
+	background: #fff;
+	border: 1px solid #E5DCD0;
+	border-radius: 14px;
+	box-shadow: none;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery {
+	display: grid;
+	grid-template-columns: 124px minmax(0, 1fr);
+	gap: 0;
+	align-items: stretch;
+	min-height: 148px;
+	padding: 0;
+	color: #49382C;
+	text-decoration: none;
+	overflow: hidden;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery:not(.has-photo) {
+	grid-template-columns: 1fr;
+	padding: 12px;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery-copy {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 6px;
-	padding: 18px 16px 16px;
-	border: 1px solid var(--nz-border);
-	border-top: 1px solid var(--nz-gold);
-	border-radius: 16px;
-	background: var(--nz-surface);
-	color: var(--nz-ink);
-	text-decoration: none;
-	box-shadow: none;
+	justify-content: center;
+	gap: 4px;
+	padding: 14px 14px 14px 12px;
 }
-body.plus-myaccount.logged-in .nz-account-gallery__eyebrow {
-	font-size: 12.5px;
-	font-weight: 500;
-	color: var(--nz-gold-text);
-}
-body.plus-myaccount.logged-in .nz-account-gallery strong {
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery strong {
 	font-size: 20px;
 	font-weight: 600;
-	line-height: 1.5;
-	color: var(--nz-ink);
 }
-body.plus-myaccount.logged-in .nz-account-gallery__text {
-	font-size: 13.5px;
-	line-height: 1.8;
-	color: var(--nz-muted);
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery-copy > span:not(.nz-lux-gallery-btn) {
+	color: #786B5E;
+	font-size: 12.5px;
 }
-body.plus-myaccount.logged-in .nz-account-gallery__go {
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
 	margin-top: 6px;
-	padding-bottom: 2px;
-	border-bottom: 1px solid var(--nz-ink);
-	color: var(--nz-ink);
+	padding: 0 12px;
+	border-radius: 10px;
+	background: #8A6A3B;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery-photo,
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery-photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 148px;
+	object-fit: cover;
+	background: #F1EBE1;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order {
+	display: flex;
+	flex-direction: column;
+	padding: 12px;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order h2 {
+	margin: 0 0 8px;
+	color: #49382C;
+	font-size: 15px;
+	font-weight: 600;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order-row img {
+	width: 72px;
+	height: 72px;
+	object-fit: cover;
+	border-radius: 10px;
+	background: #F1EBE1;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order-row b {
+	display: block;
 	font-size: 14px;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order-row small {
+	display: -webkit-box;
+	margin-top: 2px;
+	overflow: hidden;
+	color: #786B5E;
+	font-size: 12px;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-status {
+	display: inline-flex;
+	margin-top: 4px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #F1EBE1;
+	color: #8A6A3B;
+	font-size: 12px;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-top: auto;
+	padding-top: 8px;
+	color: #8A6A3B;
+	font-size: 13px;
+	text-decoration: none;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-empty {
+	margin: 0;
+	color: #786B5E;
+	font-size: 13px;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid a,
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-more-list a,
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-logout,
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-nav a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 0 12px;
+	color: #49382C;
+	text-decoration: none;
+	font-size: 13.5px;
 	font-weight: 500;
 }
-body.plus-myaccount.logged-in .nz-account-nav {
-	display: none;
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-wallet { grid-column: 1 / -1; }
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux svg {
+	width: 20px;
+	height: 20px;
+	flex: none;
+	fill: none;
+	stroke: #8A6A3B;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
-body.plus-myaccount.logged-in .nz-account-more {
-	margin: 4px 0 0;
-	font-size: 13px;
-	color: var(--nz-muted);
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-chev {
+	width: 16px;
+	height: 16px;
+	margin-inline-start: auto;
+	stroke: #B39260;
 }
-body.plus-myaccount.logged-in .nz-account-more a {
-	color: var(--nz-gold-text);
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-more { margin-bottom: 10px; }
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-more summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 0 12px;
+	cursor: pointer;
+	font-weight: 600;
+	list-style: none;
 }
-body.plus-myaccount.logged-in .dashboard_main > section,
-body.plus-myaccount.logged-in .woocommerce-MyAccount-content,
-body.plus-myaccount.logged-in .white_card,
-body.plus-myaccount.logged-in .dash_card,
-body.plus-myaccount.logged-in .woocommerce-orders-table,
-body.plus-myaccount.logged-in .woocommerce-Address {
-	background: var(--nz-surface);
-	border: 1px solid var(--nz-border);
-	border-radius: 16px;
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-more summary .nz-lux-chev {
+	transition: transform .15s ease;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-more[open] summary .nz-lux-chev {
+	transform: rotate(-90deg);
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-more summary::-webkit-details-marker { display: none; }
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-more-list {
+	display: grid;
+	gap: 0;
+	border-top: 1px solid #E5DCD0;
+	background: #F1EBE1;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-lux-logout {
+	justify-content: center;
+	color: #786B5E;
+}
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_container {
+	max-width: 1120px !important;
+	width: 100%;
+}
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_side,
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_user__status,
+body.plus-myaccount.logged-in.nz-lux-on .woocommerce-MyAccount-navigation,
+body.plus-myaccount.logged-in.nz-lux-dashboard .dashboard_main,
+body.plus-myaccount.logged-in.nz-lux-dashboard .dashboard_container > a {
+	display: none !important;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nza-fab,
+body.plus-myaccount.logged-in.nz-lux-on .nza-bubble-text {
+	color: #49382C !important;
+}
+body.plus-myaccount.logged-in.nz-lux-on .nz-account-quiet { display: none !important; }
+
+/* Subpages keep plugin forms, restyled to the same identity. */
+body.plus-myaccount.logged-in.nz-lux-on:not(.nz-lux-dashboard) .dashboard_container {
+	width: min(100%, 1120px);
+	margin: 0 auto;
+	padding: 0 16px 24px;
+	overflow-x: clip;
+}
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_container > a {
+	display: none !important;
+}
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_main {
+	color: #49382C;
+	max-width: 100%;
+	min-width: 0;
+	overflow-x: auto;
+}
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_main table {
+	width: 100%;
+}
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_main :is(h1, h2, h3, h4) {
+	color: #49382C;
+}
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_main a:not(.button):not(.btn) {
+	color: #8A6A3B;
+}
+body.plus-myaccount.logged-in.nz-lux-on .woocommerce-MyAccount-content,
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_main > section,
+body.plus-myaccount.logged-in.nz-lux-on .woocommerce-orders-table,
+body.plus-myaccount.logged-in.nz-lux-on .woocommerce-Address,
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_side {
+	background: #fff;
+	border: 1px solid #E5DCD0;
+	border-radius: 14px;
 	box-shadow: none;
 }
-body.plus-myaccount.logged-in .dashboard_main :is(input[type=text], input[type=email], input[type=tel], input[type=password], input[type=number], select, textarea) {
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_main :is(input[type=text], input[type=email], input[type=tel], input[type=password], input[type=number], select, textarea) {
 	min-height: 48px;
+	border: 1px solid #E5DCD0;
 	border-radius: 12px;
-	border-color: var(--nz-border);
 	background: #fff;
-	color: var(--nz-ink);
+	color: #49382C;
 	font-family: "Vazirmatn FD", Tahoma, sans-serif;
 	box-shadow: none;
 }
-body.plus-myaccount.logged-in .dashboard_main :is(button, .button, input[type=submit]):not(.pa-eye) {
-	min-height: 48px;
-	border-radius: 12px;
-	background: var(--nz-ink);
-	color: #fff;
+body.plus-myaccount.logged-in.nz-lux-on .dashboard_main :is(button, .button, input[type=submit]):not(.pa-eye) {
+	min-height: 44px;
+	border: 0;
+	border-radius: 10px;
+	background: #8A6A3B !important;
+	color: #fff !important;
 	box-shadow: none;
 }
 
-@media (max-width: 880px) {
-	body.plus-myaccount.logged-in.nz-account-ready .dashboard_sidebar__container,
-	body.plus-myaccount.logged-in.nz-account-ready .dashboard_sidebar__container .btn_toggle__sidebar,
-	body.plus-myaccount.logged-in.nz-account-ready .nz-tab-label {
-		display: none !important;
+@media (min-width: 900px) {
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux {
+		display: grid;
+		grid-template-columns: 230px minmax(0, 1fr);
+		gap: 16px;
+		align-items: start;
+		padding-top: 8px;
 	}
-	body.plus-myaccount.logged-in .dashboard_container {
-		padding: 8px 16px 24px;
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-top {
+		grid-column: 1 / -1;
 	}
-	body.plus-myaccount.logged-in .dashboard_user__status {
-		margin: 0;
-		padding: 4px 0 0;
-	}
-	body.plus-myaccount.logged-in .dashboard_main {
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-nav {
 		display: flex;
 		flex-direction: column;
-	}
-	body.plus-myaccount.logged-in .nz-account-gallery {
-		order: -2;
-	}
-	body.plus-myaccount.logged-in.nz-account-ready .nz-account-nav {
-		display: flex;
-		flex-direction: column;
-		order: -1;
-		overflow: hidden;
-		background: var(--nz-surface);
-		border: 1px solid var(--nz-border);
+		grid-column: 1;
+		grid-row: 2;
+		padding: 8px;
+		background: #fff;
+		border: 1px solid #E5DCD0;
 		border-radius: 16px;
 	}
-	body.plus-myaccount.logged-in .nz-account-nav a {
-		display: flex;
-		align-items: center;
-		min-height: 48px;
-		padding: 0 16px;
-		border: 0;
-		border-bottom: 1px solid var(--nz-border);
-		border-radius: 0;
-		background: transparent;
-		color: var(--nz-ink);
-		text-decoration: none;
-		font-size: 14px;
-		font-weight: 500;
-		line-height: 1.5;
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-main {
+		grid-column: 2;
+		grid-row: 2;
 	}
-	body.plus-myaccount.logged-in .nz-account-nav a:last-child {
-		border-bottom: 0;
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-nav a[aria-current="page"] {
+		background: #F1EBE1;
+		border-radius: 10px;
+		color: #8A6A3B;
 	}
-	body.plus-myaccount.logged-in .nz-account-nav a[aria-current="page"] {
-		background: var(--nz-surface-2);
-		color: var(--nz-gold-text);
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-nav-out {
+		margin-top: 8px;
+		border-top: 1px solid #E5DCD0;
+		color: #786B5E;
 	}
-	body.plus-myaccount.logged-in .nz-account-nav__gallery {
-		color: var(--nz-gold-text);
-		font-weight: 600;
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-pair {
+		grid-template-columns: minmax(0, 1.4fr) minmax(220px, .8fr);
+		align-items: stretch;
 	}
-	body.plus-myaccount.logged-in .woocommerce-orders-table,
-	body.plus-myaccount.logged-in .dashboard_main table {
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery {
+		grid-template-columns: 46% minmax(0, 1fr);
+		min-height: 210px;
+	}
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery-photo,
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-gallery-photo img {
+		min-height: 210px;
+	}
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order-row {
+		flex-direction: row-reverse;
+	}
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-order-row img {
+		width: 92px;
+		height: 92px;
+	}
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid a[data-endpoint="orders"] { order: 1; }
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid a[data-endpoint="wd_wishlist"] { order: 2; }
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid a[data-endpoint="edit-address"] { order: 3; }
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid a[data-endpoint="edit-account"] { order: 4; }
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid a[data-endpoint="plus-invoices"] { order: 5; }
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-grid a[data-endpoint="tickets"] { order: 6; }
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-wallet { order: 7; grid-column: 3; }
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-logout { display: none; }
+	body.plus-myaccount.logged-in.nz-lux-on .nz-lux-more-list {
+		grid-template-columns: 1fr 1fr;
+		background: #fff;
+	}
+	body.plus-myaccount.logged-in.nz-lux-on.nz-lux-dashboard .dashboard_container {
+		display: block;
+	}
+	body.plus-myaccount.logged-in.nz-lux-on:not(.nz-lux-dashboard) .dashboard_container {
+		position: relative;
+		display: block;
+	}
+	body.plus-myaccount.logged-in.nz-lux-on:not(.nz-lux-dashboard) .nz-lux {
 		display: block;
 		width: 100%;
-		overflow-x: auto;
+		padding-inline: 0;
 	}
-	body.plus-myaccount.logged-in .nozar-gal {
-		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	body.plus-myaccount.logged-in.nz-lux-on:not(.nz-lux-dashboard) .nz-lux-nav {
+		position: absolute;
+		top: 72px;
+		inset-inline-start: 0;
+		width: 230px;
 	}
-}
-
-@media (min-width: 881px) {
-	body.plus-myaccount.logged-in .dashboard_container {
-		padding: 20px 16px 36px;
-		gap: 16px;
-	}
-	body.plus-myaccount.logged-in .nz-account-nav {
-		display: none !important;
-	}
-	body.plus-myaccount.logged-in .dashboard_side,
-	body.plus-myaccount.logged-in .dashboard_side_panel {
-		padding: 12px 8px;
-	}
-	body.plus-myaccount.logged-in .dashboard_menu__item {
-		border-bottom: 1px solid var(--nz-border);
-	}
-	body.plus-myaccount.logged-in .dashboard_menu__item:last-child {
-		border-bottom: 0;
+	body.plus-myaccount.logged-in.nz-lux-on:not(.nz-lux-dashboard) .dashboard_main {
+		margin-inline-start: 246px;
 	}
 }
