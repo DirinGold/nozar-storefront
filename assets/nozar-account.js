@@ -85,7 +85,7 @@
 		var card = document.createElement('a');
 		card.className = 'nz-account-gallery';
 		card.href = href;
-		card.innerHTML = '<span class="nz-account-gallery__eyebrow">پرو مجازی</span><strong>گالری من</strong><span class="nz-account-gallery__text">تصویرهای پروشده را اینجا ببینید.</span>';
+		card.innerHTML = '<span class="nz-account-gallery__eyebrow">پرو مجازی</span><strong>گالری من</strong><span class="nz-account-gallery__text">تصویرهای پروشده را اینجا ببینید.</span><span class="nz-account-gallery__go">دیدن گالری</span>';
 		var head = main.querySelector('.wpdash-hero, .main_dashboard__head, .dashboard_user__status');
 		if (head && head.parentNode === main) head.after(card);
 		else main.insertBefore(card, main.firstChild);
